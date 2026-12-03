@@ -1,0 +1,23 @@
+# El Quebrachal — contexto del cliente
+
+- **Propietario del campo:** Pedro Pinasco. Santiago del Estero.
+- **Sistema principal:** recría en **capitalización** de hacienda de otros socios (propietarios).
+- **Cría propia:** ~370 vacas (origen "Bandera"), en experimentación. Sin trabajo de manga todavía: solo suman al stock. Análisis reproductivo queda para cuando haya datos.
+- Uso en Insights: producción (no facturación).
+
+## Capitalización
+- Cada **tropa** = conjunto de animales con el mismo origen (lugar de compra) y el mismo propietario. Un propietario puede tener muchas tropas.
+- En Insights, la columna **origen** guarda el **nombre de la tropa** (E-1, IG-2, IP-8…).
+- La tabla `quebrachal_tropas.csv` relaciona tropa → propietario, origen real, estado de llegada y vendedor. Manda este archivo: si la plataforma difiere, se corrige la plataforma.
+- Pesadas: ingreso (individual), salida de invierno, a veces verano, y final. Con ellas se calculan **kilos producidos por animal**; los kilos se reparten según el porcentaje pactado con cada propietario.
+
+## Análisis pedidos
+1. Recría: stock, kilos producidos y ganancia diaria por animal, tropa y propietario; seguimiento para notificar a los socios.
+2. Vacas: stock (reproductivo más adelante).
+3. Descriptivo: origen, raza, peso de ingreso y productividad; stock actual y egresos acumulados. Más adelante, algo predictivo.
+
+## Notas de datos (03/12/2026)
+- API: `GET /app-insights/api/external/v1/establishments/{uuid}/weighings`, paginada, lenta (~14 s cada 50 filas).
+- La fecha de ingreso (`check_in_date`) estaba mal cargada (casi todo 01/12/2026); se corrige en la plataforma. El tablero asume que está bien.
+- Tropas IG-6 e IP-3 están en el Excel pero no en la API todavía.
+- Todavía no hay egresos cargados.

@@ -24,7 +24,7 @@ def get(url, token):
     })
     for intento in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=180) as r:
                 return r.status, dict(r.headers), r.read().decode("utf-8")
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")[:2000]
@@ -32,7 +32,7 @@ def get(url, token):
                 time.sleep(5 * (intento + 1))
                 continue
             return e.code, dict(e.headers), body
-        except urllib.error.URLError as e:
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
             if intento < 2:
                 time.sleep(5 * (intento + 1))
                 continue
@@ -43,7 +43,7 @@ def with_page(url, page):
     p = urllib.parse.urlparse(url)
     q = dict(urllib.parse.parse_qsl(p.query))
     q["page"] = str(page)
-    q.setdefault("per_page", "200")
+    q.setdefault("per_page", "100")
     return urllib.parse.urlunparse(p._replace(query=urllib.parse.urlencode(q)))
 
 
@@ -80,7 +80,7 @@ def next_url(payload, url, page):
 
 
 def fetch_table(name, uuid, token, outdir, log):
-    url = f"{BASE}/establishments/{uuid}/{name}?per_page=200"
+    url = f"{BASE}/establishments/{uuid}/{name}?per_page=100"
     page, allrows, first_payload = 1, [], None
     vistos = set()
     t0 = time.time()
