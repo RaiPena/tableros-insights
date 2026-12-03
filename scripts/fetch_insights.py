@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 
 BASE = "https://api.insightsit.com/app-insights/api/external/v1"
 MAX_PAGES = 400
-TIEMPO_MAX = 15 * 60  # segundos por tabla
+TIEMPO_MAX = 40 * 60  # segundos por tabla
 
 
 def get(url, token):
@@ -43,6 +43,7 @@ def with_page(url, page):
     p = urllib.parse.urlparse(url)
     q = dict(urllib.parse.parse_qsl(p.query))
     q["page"] = str(page)
+    q.setdefault("per_page", "200")
     return urllib.parse.urlunparse(p._replace(query=urllib.parse.urlencode(q)))
 
 
@@ -79,7 +80,7 @@ def next_url(payload, url, page):
 
 
 def fetch_table(name, uuid, token, outdir, log):
-    url = f"{BASE}/establishments/{uuid}/{name}"
+    url = f"{BASE}/establishments/{uuid}/{name}?per_page=200"
     page, allrows, first_payload = 1, [], None
     vistos = set()
     t0 = time.time()
