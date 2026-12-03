@@ -1,5 +1,10 @@
 {
   "nombre": "El Quebrachal",
   "establecimiento_uuid": "01a22d2d-0e08-728b-863f-effe3ce6776b",
-  "tablas": ["weighings"]
+  "tablas": [
+    "animals",
+    "weighings",
+    "deaths",
+    "check-outs"
+  ]
 }

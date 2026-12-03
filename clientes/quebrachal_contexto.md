@@ -21,3 +21,15 @@
 - La fecha de ingreso (`check_in_date`) estaba mal cargada (casi todo 01/12/2026); se corrige en la plataforma. El tablero asume que está bien.
 - Tropas IG-6 e IP-3 están en el Excel pero no en la API todavía.
 - Todavía no hay egresos cargados.
+
+## Glosario de Insights (para usar las mismas definiciones)
+- **GPV**: kg ganados entre la pesada anterior y la actual. **GDPV** = GPV / días entre pesadas (kg/día).
+- **GPVital**: kg ganados desde el primer peso registrado (peso actual − primer peso). **GDPVital** = GPVital / días en el sistema.
+- **Total kg (vida)**: suma de GPVital. **% Eficiencia**: % de animales con más de 600 g/día.
+- Mediana, cuartiles, IQR, desvío estándar: estadística habitual sobre los pesos.
+
+## Modelo del tablero
+- Unidad = **tropa** ("bolsita"): ingreso → en campo → egresados / muertos → cerrada. Campaña = año de ingreso.
+- Kg producidos **en curso** (en campo, GPVital a la fecha) y **realizados** (egresados).
+- Reparto: % de lo producido por tropa (columna de `quebrachal_tropas.csv`, valores supuestos al 03/12/2026).
+- Stock sale de la API `animals`; kilos de `weighings`; muertes de `deaths`; egresos de `check-outs`.
