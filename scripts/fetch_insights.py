@@ -13,7 +13,8 @@ import urllib.request
 from datetime import datetime, timezone
 
 BASE = "https://api.insightsit.com/app-insights/api/external/v1"
-MAX_PAGES = 500
+MAX_PAGES = 400
+TIEMPO_MAX = 15 * 60  # segundos por tabla
 
 
 def get(url, token):
@@ -21,18 +22,18 @@ def get(url, token):
         "Authorization": f"Bearer {token}",
         "Accept": "application/json",
     })
-    for intento in range(4):
+    for intento in range(3):
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=90) as r:
                 return r.status, dict(r.headers), r.read().decode("utf-8")
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", "replace")[:2000]
-            if e.code in (429, 500, 502, 503, 504) and intento < 3:
+            if e.code in (429, 500, 502, 503, 504) and intento < 2:
                 time.sleep(5 * (intento + 1))
                 continue
             return e.code, dict(e.headers), body
         except urllib.error.URLError as e:
-            if intento < 3:
+            if intento < 2:
                 time.sleep(5 * (intento + 1))
                 continue
             return 0, {}, str(e)
@@ -80,8 +81,12 @@ def next_url(payload, url, page):
 def fetch_table(name, uuid, token, outdir, log):
     url = f"{BASE}/establishments/{uuid}/{name}"
     page, allrows, first_payload = 1, [], None
-    while page <= MAX_PAGES:
+    vistos = set()
+    t0 = time.time()
+    while page <= MAX_PAGES and time.time() - t0 < TIEMPO_MAX:
+        t1 = time.time()
         status, headers, body = get(url, token)
+        print(f"{name} pag {page}: HTTP {status}, {len(body)} bytes, {time.time()-t1:.1f}s", flush=True)
         log.append({"tabla": name, "pagina": page, "status": status,
                     "bytes": len(body), "content_type": headers.get("Content-Type")})
         if status != 200:
@@ -96,7 +101,16 @@ def fetch_table(name, uuid, token, outdir, log):
         rows = rows_of(payload)
         if rows is None:
             break
+        firma = json.dumps(rows[:1], sort_keys=True)
+        if rows and firma in vistos:
+            log.append({"tabla": name, "aviso": f"pagina {page} repetida: la API no respeta ?page"})
+            break
+        vistos.add(firma)
         allrows.extend(rows)
+        if page == 1:
+            log.append({"tabla": name, "claves_respuesta": list(payload.keys()) if isinstance(payload, dict) else "lista",
+                        "meta": payload.get("meta") if isinstance(payload, dict) else None,
+                        "links": payload.get("links") if isinstance(payload, dict) else None})
         nxt = next_url(payload, url, page)
         if not nxt or not rows:
             break
