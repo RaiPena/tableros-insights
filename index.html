@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablero La Suiza-Cresud · Insights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1E88FF; --blue-dark:#1565C0; --bg:#ECEDEF; --card:#FFFFFF; --text:#1F2933;
+    --muted:#6B7280; --line:#E5E7EB; --grid:#EEF0F3;
+    --c1:#3B6E8F; --c2:#45C4C9; --c3:#F2A23A; --c4:#E8806B; --c5:#D6607F;
+    --c6:#9CC3D5; --c7:#7E57C2; --c8:#E3C48C; --c9:#8DC6B1; --c10:#C9928A; --c11:#5C8FB8; --c12:#B6A3DB;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
+  .hero{background:var(--blue);color:#fff;padding:28px 28px 92px}
+  .hero h1{margin:0;font-size:32px;font-weight:700;letter-spacing:-.3px}
+  .hero p{margin:6px 0 0;font-size:15px;opacity:.95}
+  .wrap{padding:0 28px 32px;margin-top:-68px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .kpi{background:var(--card);border-radius:14px;padding:22px 22px 20px;box-shadow:0 1px 3px rgba(16,24,40,.06);display:flex;justify-content:space-between;align-items:flex-start;min-height:126px}
+  .kpi .lbl{font-size:13px;text-transform:uppercase;letter-spacing:.2px;color:#374151}
+  .kpi .val{font-size:28px;font-weight:700;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+  .kpi .sub{font-size:13px;color:var(--muted)}
+  .ico{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .ico svg{width:22px;height:22px}
+  .section-title{font-size:18px;font-weight:700;margin:30px 2px 14px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+  .card{background:var(--card);border-radius:14px;padding:20px 22px;box-shadow:0 1px 3px rgba(16,24,40,.06);position:relative;min-width:0}
+  .card h3{margin:0 0 2px;font-size:16px;font-weight:500}
+  .card .cap{font-size:12px;color:var(--muted);margin-bottom:12px}
+  .chart{position:relative;width:100%}
+  .chart svg{display:block;width:100%;height:auto;overflow:visible}
+  .chart text{font-family:inherit;fill:#4B5563;font-size:11px}
+  .donut-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .donut-row .chart{width:190px;flex:none}
+  .legend{flex:1;min-width:150px;display:flex;flex-direction:column;gap:9px}
+  .legend .it{display:flex;align-items:center;gap:8px;font-size:14px}
+  .legend .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .legend .n{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+  .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(16,24,40,.12);border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap;display:none;z-index:5}
+  .tip b{font-weight:700}
+  .note{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.45}
+  .foot{font-size:12px;color:var(--muted);margin:26px 2px 0;line-height:1.5}
+  @media (max-width:600px){.hero{padding:22px 18px 88px}.wrap{padding:0 14px 24px}.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>La Suiza-Cresud</h1>
+  <p>Stock, pariciones y mortandad del establecimiento.</p>
+</header>
+
+<main class="wrap">
+  <div class="kpis">
+    <div class="kpi"><div><div class="lbl">Stock actual</div><div class="val" id="k-stock">—</div><div class="sub">Cabezas totales</div></div>
+      <div class="ico" style="background:#E3EEFF;color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="9" cy="12" rx="5" ry="8"/><ellipse cx="15" cy="12" rx="5" ry="8"/></svg></div></div>
+    <div class="kpi"><div><div class="lbl">Nacimientos</div><div class="val" id="k-nac">—</div><div class="sub" id="k-nac-sub">—</div></div>
+      <div class="ico" style="background:#E3F5EC;color:#2E9D6A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></div></div>
+    <div class="kpi"><div><div class="lbl">Nacidos muertos</div><div class="val" id="k-nm">—</div><div class="sub" id="k-nm-sub">—</div></div>
+      <div class="ico" style="background:#FFF1E4;color:#E07B2A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg></div></div>
+    <div class="kpi"><div><div class="lbl">Muertes</div><div class="val" id="k-mu">—</div><div class="sub" id="k-mu-sub">—</div></div>
+      <div class="ico" style="background:#FDE8EA;color:#D64550"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4 3 20h18L12 4z"/><path d="M12 10v4M12 17h.01"/></svg></div></div>
+    <div class="kpi"><div><div class="lbl">Abortos</div><div class="val" id="k-ab">—</div><div class="sub" id="k-ab-sub">—</div></div>
+      <div class="ico" style="background:#EEE8FA;color:var(--c7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/></svg></div></div>
+  </div>
+
+  <div class="section-title">Distribución de stock</div>
+  <div class="grid">
+    <div class="card"><h3>Stock por estado</h3><div class="cap">Animales en el campo</div>
+      <div class="donut-row"><div class="chart" id="ch-estado"></div><div class="legend" id="lg-estado"></div></div></div>
+    <div class="card"><h3>Stock por categoría</h3><div class="cap">Cabezas</div><div class="chart" id="ch-cat"></div></div>
+    <div class="card"><h3>Stock por rodeo</h3><div class="cap">Cabezas, de mayor a menor</div><div class="chart" id="ch-rodeo"></div></div>
+    <div class="card"><h3>Stock por origen</h3><div class="cap">Cabezas</div><div class="chart" id="ch-origen"></div>
+      <div class="note" id="nt-origen"></div></div>
+  </div>
+
+  <div class="section-title">Pariciones</div>
+  <div class="grid">
+    <div class="card"><h3>Nacimientos por mes</h3><div class="cap" id="cap-nac-mes">—</div><div class="chart" id="ch-nac-mes"></div></div>
+    <div class="card"><h3>Nacimientos por rodeo</h3><div class="cap">Rodeo registrado en el nacimiento</div><div class="chart" id="ch-nac-rodeo"></div></div>
+    <div class="card"><h3>Tipo de parto</h3><div class="cap">Registros de nacimiento</div>
+      <div class="donut-row"><div class="chart" id="ch-tipo"></div><div class="legend" id="lg-tipo"></div></div></div>
+    <div class="card"><h3>Terneros por sexo</h3><div class="cap">Registros de nacimiento</div>
+      <div class="donut-row"><div class="chart" id="ch-sexo"></div><div class="legend" id="lg-sexo"></div></div></div>
+  </div>
+
+  <div class="section-title">Mortandad</div>
+  <div class="grid">
+    <div class="card"><h3>Muertes por causa</h3><div class="cap">Animales distintos</div><div class="chart" id="ch-causa"></div>
+      <div class="note">Un mismo animal puede tener más de un registro de muerte cargado; acá se cuenta una vez por causa.</div></div>
+    <div class="card"><h3>Muertes por mes</h3><div class="cap">Animales distintos</div><div class="chart" id="ch-mu-mes"></div></div>
+  </div>
+
+  <div class="foot" id="foot"></div>
+</main>
+
+<script>
+/* ====== DATOS (los actualiza Claude desde Insights) ====== */
+const DATA = {
+  establecimiento: "La Suiza-Cresud",
+  consultado: "2026-12-03",
+  periodo: {desde: "2026-07-16", hasta: "2026-12-02"},
+  stock_total: 7804,
+  stock_estado: [["Recría",2982],["Gestación",2326],["Servicio",1834],["Engorde",245],["Vacía",202],["Parida",164],["Sin estado",50],["Abortada",1]],
+  stock_categoria: [["Vaca",3097],["Vaq Recría",1022],["Ternero",926],["Ternera",907],["Vaq 1 serv",859],["Vaq Engorde",417],["Vaca Rechazo",221],["Vaca Cut",186],["Toro",127],["Toro 1-2",20],["Toro 2-3",20],["Toro Rechazo",2]],
+  stock_rodeo: [["Preñez Cabeza",1671],["FEED LOT",1250],["Segundo Servicio",676],["Preñez Cuerpo",638],["Recría Alfalfa",609],["Preñez Cola",554],["Ensenada",522],["Carlota",426],["Recria Silo Autoconsumo",418],["Preñez IA",393],["Bull Synch",244],["TOROS LA SUIZA",163],["Suiza",161],["Lechera",32],["Preñez CUT",31],["Guachera LS",16]],
+  stock_origen: [["La Suiza",3152],["La Suiza-Cresud",1216],["La Marinette",306],["Cresud",169],["La Carlota",120],["Otros",15]],
+  origen_sin_dato: 2826,
+  nac_mes: [["2026-07",115],["2026-08",483],["2026-09",513],["2026-10",146],["2026-11",26]],
+  nac_total: 1283,
+  nac_rodeo: [["Preñez Cabeza",1160],["Preñez Cuerpo",41],["Preñez CUT",36],["Guachera LS",19],["Preñez Cola",14],["Lechera",12],["Ensenada",1]],
+  nac_tipo: [["Sin complicaciones",1236],["Nació muerto",44],["Ayuda manual",3]],
+  nac_sexo: [["Machos",658],["Hembras",625]],
+  muertes_animales: 167, muertes_registros: 184,
+  muertes_causa: [["Otras",98],["Intoxicación",31],["Consumo",14],["Respiratorio",11],["Repentina",7],["Diarrea",5],["Golpes",1]],
+  muertes_mes: [["2026-07",23],["2026-08",46],["2026-09",47],["2026-10",30],["2026-11",19],["2026-12",2]],
+  abortos_animales: 1, abortos_registros: 6
+};
+/* ========================================================= */
+
+const PAL = ["--c1","--c2","--c3","--c4","--c5","--c6","--c7","--c8","--c9","--c10","--c11","--c12"].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+const nf = n => n.toLocaleString("es-AR");
+const pf = (a,b) => (a/b*100).toLocaleString("es-AR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
+const MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const mesLbl = s => MES[+s.slice(5,7)-1]+" "+s.slice(2,4);
+const fecha = s => s.slice(8,10)+"/"+s.slice(5,7)+"/"+s.slice(0,4);
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+
+function tipFor(box){let t=box.querySelector(".tip");if(!t){t=document.createElement("div");t.className="tip";box.appendChild(t);}return t;}
+function bindTip(node, box, html){
+  const t=tipFor(box);
+  node.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect();t.innerHTML=html;t.style.display="block";
+    let x=e.clientX-r.left+12, y=e.clientY-r.top-36; if(x+t.offsetWidth>r.width) x=r.width-t.offsetWidth-4; t.style.left=x+"px"; t.style.top=Math.max(y,-10)+"px";});
+  node.addEventListener("pointerleave",()=>t.style.display="none");
+}
+function niceMax(v){const p=Math.pow(10,Math.floor(Math.log10(v)));const m=v/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;}
+
+function donut(id, lgId, rows, centerVal, centerLbl){
+  const box=document.getElementById(id); box.innerHTML="";
+  const total=rows.reduce((s,r)=>s+r[1],0), S=190, R=88, r0=62, c=S/2;
+  const svg=el("svg",{viewBox:`0 0 ${S} ${S}`,role:"img","aria-label":box.closest(".card").querySelector("h3").textContent},box);
+  let a=-Math.PI/2;
+  rows.forEach((row,i)=>{
+    const frac=row[1]/total; if(!frac) return; const a2=a+frac*2*Math.PI-0.012;
+    const large=(a2-a)>Math.PI?1:0, p=(ang,rad)=>[c+rad*Math.cos(ang),c+rad*Math.sin(ang)];
+    const [x1,y1]=p(a,R),[x2,y2]=p(a2,R),[x3,y3]=p(a2,r0),[x4,y4]=p(a,r0);
+    const path=el("path",{d:`M${x1},${y1}A${R},${R} 0 ${large} 1 ${x2},${y2}L${x3},${y3}A${r0},${r0} 0 ${large} 0 ${x4},${y4}Z`,fill:PAL[i%PAL.length]},svg);
+    bindTip(path,box,`<b>${row[0]}</b>: ${nf(row[1])} (${pf(row[1],total)})`);
+    a+=frac*2*Math.PI;
+  });
+  el("text",{x:c,y:c+4,"text-anchor":"middle",style:"font-size:24px;font-weight:700;fill:#1F2933"},svg).textContent=centerVal;
+  el("text",{x:c,y:c+22,"text-anchor":"middle",style:"font-size:10px;fill:#6B7280;letter-spacing:.5px"},svg).textContent=centerLbl;
+  const lg=document.getElementById(lgId); lg.innerHTML="";
+  rows.forEach((row,i)=>{const it=document.createElement("div");it.className="it";
+    it.innerHTML=`<span class="dot" style="background:${PAL[i%PAL.length]}"></span><span></span><span class="n"></span>`;
+    it.children[1].textContent=row[0]; it.children[2].textContent=nf(row[1]); lg.appendChild(it);});
+}
+
+function vbars(id, rows, opts={}){
+  const box=document.getElementById(id); box.innerHTML="";
+  const W=Math.max(box.clientWidth,280), H=opts.h||230, m={t:20,r:8,b:opts.rot?58:30,l:44};
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":box.closest(".card").querySelector("h3").textContent},box);
+  const max=niceMax(Math.max(...rows.map(r=>r[1]))), iw=W-m.l-m.r, ih=H-m.t-m.b, bw=iw/rows.length;
+  for(let k=0;k<=5;k++){const v=max*k/5,y=m.t+ih-ih*v/max;
+    el("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"#EEF0F3"},svg);
+    el("text",{x:m.l-8,y:y+4,"text-anchor":"end"},svg).textContent=nf(Math.round(v));}
+  rows.forEach((row,i)=>{
+    const h=ih*row[1]/max, x=m.l+i*bw+bw*0.14, w=bw*0.72, y=m.t+ih-h;
+    const col=opts.single?PAL[0]:PAL[i%PAL.length];
+    const r=el("rect",{x,y,width:w,height:Math.max(h,1),rx:3,fill:col},svg);
+    bindTip(r,box,`<b>${opts.fmt?opts.fmt(row[0]):row[0]}</b>: ${nf(row[1])}`);
+    if(opts.labels) el("text",{x:x+w/2,y:y-5,"text-anchor":"middle",style:"font-weight:500;fill:#374151"},svg).textContent=nf(row[1]);
+    const lbl=opts.fmt?opts.fmt(row[0]):row[0];
+    if(opts.rot){const t=el("text",{x:x+w/2,y:H-m.b+12,"text-anchor":"end",transform:`rotate(-40 ${x+w/2} ${H-m.b+12})`},svg);t.textContent=lbl;}
+    else el("text",{x:x+w/2,y:H-m.b+16,"text-anchor":"middle"},svg).textContent=lbl;
+  });
+}
+
+function hbars(id, rows, opts={}){
+  const box=document.getElementById(id); box.innerHTML="";
+  const W=Math.max(box.clientWidth,280), row=26, m={t:4,r:52,b:4,l:opts.l||150};
+  const H=m.t+m.b+row*rows.length;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":box.closest(".card").querySelector("h3").textContent},box);
+  const max=Math.max(...rows.map(r=>r[1])), iw=W-m.l-m.r;
+  rows.forEach((r,i)=>{
+    const y=m.t+i*row, w=Math.max(iw*r[1]/max,2), col=opts.single?PAL[0]:PAL[i%PAL.length];
+    let name=r[0]; if(name.length>22) name=name.slice(0,21)+"…";
+    el("text",{x:m.l-10,y:y+row/2+4,"text-anchor":"end"},svg).textContent=name;
+    const b=el("rect",{x:m.l,y:y+5,width:w,height:row-10,rx:3,fill:col},svg);
+    bindTip(b,box,`<b>${r[0]}</b>: ${nf(r[1])}`);
+    el("text",{x:m.l+w+6,y:y+row/2+4,style:"font-weight:500;fill:#374151"},svg).textContent=nf(r[1]);
+  });
+}
+
+function render(){
+  const D=DATA, per=`${fecha(D.periodo.desde)} al ${fecha(D.periodo.hasta)}`;
+  document.getElementById("k-stock").textContent=nf(D.stock_total);
+  document.getElementById("k-nac").textContent=nf(D.nac_total);
+  document.getElementById("k-nac-sub").textContent=per;
+  const nm=D.nac_tipo.find(r=>r[0].startsWith("Nació muerto"))[1];
+  document.getElementById("k-nm").textContent=nf(nm);
+  document.getElementById("k-nm-sub").textContent=pf(nm,D.nac_total)+" de los nacimientos";
+  document.getElementById("k-mu").textContent=nf(D.muertes_animales);
+  document.getElementById("k-mu-sub").textContent=`Animales (${nf(D.muertes_registros)} registros)`;
+  document.getElementById("k-ab").textContent=nf(D.abortos_animales);
+  document.getElementById("k-ab-sub").textContent=`Animal (${nf(D.abortos_registros)} registros)`;
+  document.getElementById("cap-nac-mes").textContent="Registros de nacimiento, "+per;
+
+  donut("ch-estado","lg-estado",D.stock_estado,nf(D.stock_total),"TOTAL");
+  vbars("ch-cat",D.stock_categoria,{rot:true,h:250});
+  hbars("ch-rodeo",D.stock_rodeo,{l:160});
+  hbars("ch-origen",D.stock_origen,{l:130,single:true});
+  document.getElementById("nt-origen").textContent=`${nf(D.origen_sin_dato)} animales no tienen origen cargado y no aparecen en el gráfico. "Otros" agrupa orígenes con menos de 10 cabezas.`;
+  vbars("ch-nac-mes",D.nac_mes,{single:true,labels:true,fmt:mesLbl});
+  hbars("ch-nac-rodeo",D.nac_rodeo,{l:120,single:true});
+  donut("ch-tipo","lg-tipo",D.nac_tipo,nf(D.nac_total),"NACIMIENTOS");
+  donut("ch-sexo","lg-sexo",D.nac_sexo,nf(D.nac_total),"TERNEROS");
+  hbars("ch-causa",D.muertes_causa,{l:110});
+  vbars("ch-mu-mes",D.muertes_mes,{single:true,labels:true,fmt:mesLbl});
+  document.getElementById("foot").textContent=`Fuente: Insights · ${D.establecimiento}. Stock al ${fecha(D.consultado)}; eventos del ${per}. Los nacimientos cuentan registros de cría, no partos.`;
+}
+render();
+let rt; window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150);});
+</script>
+</body>
+</html>
