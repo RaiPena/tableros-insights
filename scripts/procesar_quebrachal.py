@@ -13,6 +13,8 @@ import os
 import statistics as st
 from collections import defaultdict
 from datetime import date, datetime
+from zoneinfo import ZoneInfo
+TZ = ZoneInfo("America/Argentina/Buenos_Aires")
 
 CLI = "quebrachal"
 RAW = f"data/{CLI}/raw"
@@ -239,7 +241,7 @@ def main():
 
     datos = {
         "cliente": "El Quebrachal",
-        "generado": datetime.now().isoformat(timespec="minutes"),
+        "generado": datetime.now(TZ).isoformat(timespec="minutes"),
         "datos_hasta": max((a["fecha_ultimo_peso"] or "" for a in animales), default=None),
         "fuente_stock": fuente_stock,
         "eficiencia_umbral": EFICIENCIA,
