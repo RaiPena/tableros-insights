@@ -18,7 +18,7 @@ CLI = "quebrachal"
 RAW = f"data/{CLI}/raw"
 OUT = f"{CLI}/datos.json"
 EFICIENCIA = 0.6
-CAMPOS = ["tropa", "propietario", "raza", "estado", "campana", "fecha_ingreso", "peso_ingreso", "ultimo_peso",
+CAMPOS = ["tropa", "propietario", "categoria", "rodeo", "raza", "estado", "campana", "fecha_ingreso", "peso_ingreso", "ultimo_peso",
           "fecha_ultimo_peso", "n_pesadas", "kg_vida", "gdp_vida", "dias", "fecha_egreso", "muerte_fecha", "muerte_causa"]
 
 
@@ -255,7 +255,7 @@ def main():
                   "pesos": [a["ultimo_peso"] for a in vacas if a["ultimo_peso"]],
                   "peso_prom": r1(mean([a["ultimo_peso"] for a in vacas])),
                   "fecha_pesada": max((a["fecha_ultimo_peso"] or "" for a in vacas), default=None)},
-        "animales": [[a[k] for k in CAMPOS] for a in recria],
+        "animales": [[a[k] for k in CAMPOS] for a in animales],
         "animales_campos": CAMPOS,
         "control": control,
     }
