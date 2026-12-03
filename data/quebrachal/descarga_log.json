@@ -1,7 +1,179 @@
 {
  "cliente": "quebrachal",
- "bajado_utc": "2026-12-03T21:55:03.949079+00:00",
+ "bajado_utc": "2026-12-03T22:33:15.551186+00:00",
  "log": [
+  {
+   "tabla": "animals",
+   "pagina": 1,
+   "status": 200,
+   "bytes": 212522,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "claves_respuesta": [
+    "status",
+    "message",
+    "data",
+    "meta",
+    "links"
+   ],
+   "meta": {
+    "pagination": {
+     "current_page": 1,
+     "from": 1,
+     "last_page": 20,
+     "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/animals",
+     "per_page": 100,
+     "to": 100,
+     "total": 1948
+    }
+   },
+   "links": {
+    "first": "page=1",
+    "last": "page=20",
+    "prev": null,
+    "next": "page=2"
+   }
+  },
+  {
+   "tabla": "animals",
+   "pagina": 2,
+   "status": 200,
+   "bytes": 213241,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 3,
+   "status": 200,
+   "bytes": 213326,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 4,
+   "status": 200,
+   "bytes": 213317,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 5,
+   "status": 200,
+   "bytes": 213315,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 6,
+   "status": 200,
+   "bytes": 213338,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 7,
+   "status": 200,
+   "bytes": 213299,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 8,
+   "status": 200,
+   "bytes": 213294,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 9,
+   "status": 200,
+   "bytes": 213060,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 10,
+   "status": 200,
+   "bytes": 213201,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 11,
+   "status": 200,
+   "bytes": 213100,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 12,
+   "status": 200,
+   "bytes": 212809,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 13,
+   "status": 200,
+   "bytes": 212570,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 14,
+   "status": 200,
+   "bytes": 213276,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 15,
+   "status": 200,
+   "bytes": 213282,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 16,
+   "status": 200,
+   "bytes": 213253,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 17,
+   "status": 200,
+   "bytes": 212980,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 18,
+   "status": 200,
+   "bytes": 212978,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 19,
+   "status": 200,
+   "bytes": 212979,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "pagina": 20,
+   "status": 200,
+   "bytes": 102423,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "animals",
+   "filas_totales": 1948,
+   "paginas": 20
+  },
   {
    "tabla": "weighings",
    "pagina": 1,
@@ -271,6 +443,84 @@
    "tabla": "weighings",
    "filas_totales": 3326,
    "paginas": 34
+  },
+  {
+   "tabla": "deaths",
+   "pagina": 1,
+   "status": 200,
+   "bytes": 363,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "deaths",
+   "claves_respuesta": [
+    "status",
+    "message",
+    "data",
+    "meta",
+    "links"
+   ],
+   "meta": {
+    "pagination": {
+     "current_page": 1,
+     "from": null,
+     "last_page": 1,
+     "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/deaths",
+     "per_page": 100,
+     "to": null,
+     "total": 0
+    }
+   },
+   "links": {
+    "first": "page=1",
+    "last": "page=1",
+    "prev": null,
+    "next": null
+   }
+  },
+  {
+   "tabla": "deaths",
+   "filas_totales": 0,
+   "paginas": 1
+  },
+  {
+   "tabla": "check-outs",
+   "pagina": 1,
+   "status": 200,
+   "bytes": 367,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "check-outs",
+   "claves_respuesta": [
+    "status",
+    "message",
+    "data",
+    "meta",
+    "links"
+   ],
+   "meta": {
+    "pagination": {
+     "current_page": 1,
+     "from": null,
+     "last_page": 1,
+     "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/check-outs",
+     "per_page": 100,
+     "to": null,
+     "total": 0
+    }
+   },
+   "links": {
+    "first": "page=1",
+    "last": "page=1",
+    "prev": null,
+    "next": null
+   }
+  },
+  {
+   "tabla": "check-outs",
+   "filas_totales": 0,
+   "paginas": 1
   }
  ]
 }
