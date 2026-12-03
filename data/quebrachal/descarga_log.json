@@ -1,0 +1,472 @@
+{
+ "cliente": "quebrachal",
+ "bajado_utc": "2026-12-03T21:04:55.045546+00:00",
+ "log": [
+  {
+   "tabla": "weighings",
+   "pagina": 1,
+   "status": 200,
+   "bytes": 75337,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "claves_respuesta": [
+    "status",
+    "message",
+    "data",
+    "meta",
+    "links"
+   ],
+   "meta": {
+    "pagination": {
+     "current_page": 1,
+     "from": 1,
+     "last_page": 67,
+     "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/weighings",
+     "per_page": 50,
+     "to": 50,
+     "total": 3326
+    }
+   },
+   "links": {
+    "first": "page=1",
+    "last": "page=67",
+    "prev": null,
+    "next": "page=2"
+   }
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 2,
+   "status": 200,
+   "bytes": 74989,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 3,
+   "status": 200,
+   "bytes": 75088,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 4,
+   "status": 200,
+   "bytes": 75116,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 5,
+   "status": 200,
+   "bytes": 75437,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 6,
+   "status": 200,
+   "bytes": 75465,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 7,
+   "status": 200,
+   "bytes": 75468,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 8,
+   "status": 200,
+   "bytes": 75414,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 9,
+   "status": 200,
+   "bytes": 75452,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 10,
+   "status": 200,
+   "bytes": 75436,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 11,
+   "status": 200,
+   "bytes": 75423,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 12,
+   "status": 200,
+   "bytes": 75480,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 13,
+   "status": 200,
+   "bytes": 75469,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 14,
+   "status": 200,
+   "bytes": 75481,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 15,
+   "status": 200,
+   "bytes": 75438,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 16,
+   "status": 200,
+   "bytes": 75406,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 17,
+   "status": 200,
+   "bytes": 75378,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 18,
+   "status": 200,
+   "bytes": 75365,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 19,
+   "status": 200,
+   "bytes": 75425,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 20,
+   "status": 200,
+   "bytes": 75431,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 21,
+   "status": 200,
+   "bytes": 75469,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 22,
+   "status": 200,
+   "bytes": 75455,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 23,
+   "status": 200,
+   "bytes": 75421,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 24,
+   "status": 200,
+   "bytes": 75459,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 25,
+   "status": 200,
+   "bytes": 75404,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 26,
+   "status": 200,
+   "bytes": 75448,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 27,
+   "status": 200,
+   "bytes": 75432,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 28,
+   "status": 200,
+   "bytes": 75414,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 29,
+   "status": 200,
+   "bytes": 75448,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 30,
+   "status": 200,
+   "bytes": 75405,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 31,
+   "status": 200,
+   "bytes": 75378,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 32,
+   "status": 200,
+   "bytes": 74956,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 33,
+   "status": 200,
+   "bytes": 74530,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 34,
+   "status": 200,
+   "bytes": 74529,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 35,
+   "status": 200,
+   "bytes": 74528,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 36,
+   "status": 200,
+   "bytes": 74530,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 37,
+   "status": 200,
+   "bytes": 74529,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 38,
+   "status": 200,
+   "bytes": 74480,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 39,
+   "status": 200,
+   "bytes": 74531,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 40,
+   "status": 200,
+   "bytes": 75986,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 41,
+   "status": 200,
+   "bytes": 75978,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 42,
+   "status": 200,
+   "bytes": 75944,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 43,
+   "status": 200,
+   "bytes": 75963,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 44,
+   "status": 200,
+   "bytes": 76030,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 45,
+   "status": 200,
+   "bytes": 75982,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 46,
+   "status": 200,
+   "bytes": 75927,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 47,
+   "status": 200,
+   "bytes": 75979,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 48,
+   "status": 200,
+   "bytes": 76032,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 49,
+   "status": 200,
+   "bytes": 76031,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 50,
+   "status": 200,
+   "bytes": 76039,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 51,
+   "status": 200,
+   "bytes": 76084,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 52,
+   "status": 200,
+   "bytes": 76096,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 53,
+   "status": 200,
+   "bytes": 76099,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 54,
+   "status": 200,
+   "bytes": 76050,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 55,
+   "status": 200,
+   "bytes": 76027,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 56,
+   "status": 200,
+   "bytes": 75970,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 57,
+   "status": 200,
+   "bytes": 75976,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 58,
+   "status": 200,
+   "bytes": 76011,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 59,
+   "status": 200,
+   "bytes": 76064,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 60,
+   "status": 200,
+   "bytes": 75980,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 61,
+   "status": 200,
+   "bytes": 75773,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "pagina": 62,
+   "status": 200,
+   "bytes": 75790,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "filas_totales": 3100,
+   "paginas": 63
+  }
+ ]
+}
