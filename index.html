@@ -109,7 +109,7 @@ const DATA = {
   stock_categoria: [["Vaca",3097],["Vaq Recría",1022],["Ternero",926],["Ternera",907],["Vaq 1 serv",859],["Vaq Engorde",417],["Vaca Rechazo",221],["Vaca Cut",186],["Toro",127],["Toro 1-2",20],["Toro 2-3",20],["Toro Rechazo",2]],
   stock_rodeo: [["Preñez Cabeza",1671],["FEED LOT",1250],["Segundo Servicio",676],["Preñez Cuerpo",638],["Recría Alfalfa",609],["Preñez Cola",554],["Ensenada",522],["Carlota",426],["Recria Silo Autoconsumo",418],["Preñez IA",393],["Bull Synch",244],["TOROS LA SUIZA",163],["Suiza",161],["Lechera",32],["Preñez CUT",31],["Guachera LS",16]],
   stock_origen: [["La Suiza",3152],["La Suiza-Cresud",1216],["La Marinette",306],["Cresud",169],["La Carlota",120],["Otros",15]],
-  origen_sin_dato: 2826,
+  origen_sin_dato: 2826, origen_otros_txt: "orígenes con menos de 10 cabezas",
   nac_mes: [["2026-07",115],["2026-08",483],["2026-09",513],["2026-10",146],["2026-11",26]],
   nac_total: 1283,
   nac_rodeo: [["Preñez Cabeza",1160],["Preñez Cuerpo",41],["Preñez CUT",36],["Guachera LS",19],["Preñez Cola",14],["Lechera",12],["Ensenada",1]],
@@ -208,14 +208,14 @@ function render(){
   document.getElementById("k-mu").textContent=nf(D.muertes_animales);
   document.getElementById("k-mu-sub").textContent=`Animales (${nf(D.muertes_registros)} registros)`;
   document.getElementById("k-ab").textContent=nf(D.abortos_animales);
-  document.getElementById("k-ab-sub").textContent=`Animal (${nf(D.abortos_registros)} registros)`;
+  document.getElementById("k-ab-sub").textContent=D.abortos_registros? `${D.abortos_animales===1?"Animal":"Animales"} (${nf(D.abortos_registros)} registros)` : "Sin registros en el período";
   document.getElementById("cap-nac-mes").textContent="Registros de nacimiento, "+per;
 
   donut("ch-estado","lg-estado",D.stock_estado,nf(D.stock_total),"TOTAL");
   vbars("ch-cat",D.stock_categoria,{rot:true,h:250});
   hbars("ch-rodeo",D.stock_rodeo,{l:160});
   hbars("ch-origen",D.stock_origen,{l:130,single:true});
-  document.getElementById("nt-origen").textContent=`${nf(D.origen_sin_dato)} animales no tienen origen cargado y no aparecen en el gráfico. "Otros" agrupa orígenes con menos de 10 cabezas.`;
+  document.getElementById("nt-origen").textContent=`${nf(D.origen_sin_dato)} animales no tienen origen cargado y no aparecen en el gráfico. "Otros" agrupa ${D.origen_otros_txt||"el resto de los orígenes"}.`;
   vbars("ch-nac-mes",D.nac_mes,{single:true,labels:true,fmt:mesLbl});
   hbars("ch-nac-rodeo",D.nac_rodeo,{l:120,single:true});
   donut("ch-tipo","lg-tipo",D.nac_tipo,nf(D.nac_total),"NACIMIENTOS");
