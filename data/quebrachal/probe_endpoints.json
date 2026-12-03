@@ -1,0 +1,126 @@
+[
+ {
+  "endpoint": "animals",
+  "status": 200,
+  "total": 1948,
+  "columnas": [
+   "id",
+   "animal_id",
+   "establishment_id",
+   "rp",
+   "visual_tag",
+   "electronic_tag",
+   "senasa",
+   "cuig",
+   "breed_id",
+   "breed_description",
+   "color_id",
+   "color_description",
+   "origin",
+   "check_in_date",
+   "check_in_type_id",
+   "check_in_type_description",
+   "check_out_type_id",
+   "check_out_type_description",
+   "check_out_date",
+   "date_of_birth",
+   "animal_age",
+   "weight_at_birth",
+   "birth_type_id",
+   "birth_type_description",
+   "gender_id",
+   "gender_description",
+   "mother_id",
+   "mother_idv",
+   "father_id",
+   "father_alias",
+   "father_idv",
+   "donor_mother_id",
+   "current_animal_type_id",
+   "current_animal_type_description",
+   "current_rodeo_id",
+   "current_rodeo_description",
+   "current_status_id",
+   "current_status_description",
+   "last_weight_id",
+   "last_weight",
+   "last_weight_read_at",
+   "last_weighing_time_id",
+   "last_weighing_time_description",
+   "last_body_condition_id",
+   "last_body_condition_description",
+   "last_body_condition_read_at",
+   "last_pregnancy_check_id",
+   "last_pregnancy_check_description",
+   "last_pregnancy_check_read_at",
+   "last_preservice_id",
+   "last_preservice_reproductive_grade_id",
+   "last_preservice_reproductive_grade_description",
+   "last_preservice_ovarian_status_id",
+   "last_preservice_ovarian_status_description",
+   "last_preservice_read_at",
+   "last_artificial_insemination_id",
+   "last_artificial_insemination_bull_id",
+   "last_artificial_insemination_bull_alias",
+   "last_artificial_insemination_inseminator_id",
+   "last_artificial_insemination_inseminator_name",
+   "last_artificial_insemination_read_at",
+   "last_cattle_handling_name",
+   "last_cattle_handling_date",
+   "average_daily_gain_days",
+   "average_daily_gain",
+   "alerts",
+   "sync_at"
+  ]
+ },
+ {
+  "endpoint": "deaths",
+  "status": 200,
+  "total": 0,
+  "columnas": null
+ },
+ {
+  "endpoint": "check-outs",
+  "status": 200,
+  "total": 0,
+  "columnas": null
+ },
+ {
+  "endpoint": "checkouts",
+  "status": 404
+ },
+ {
+  "endpoint": "events",
+  "status": 404
+ },
+ {
+  "endpoint": "births",
+  "status": 200,
+  "total": 0,
+  "columnas": null
+ },
+ {
+  "endpoint": "treatments",
+  "status": 200,
+  "total": 0,
+  "columnas": null
+ },
+ {
+  "endpoint": "pregnancy-checks",
+  "status": 200,
+  "total": 0,
+  "columnas": null
+ },
+ {
+  "endpoint": "inseminations",
+  "status": 404
+ },
+ {
+  "endpoint": "rodeos",
+  "status": 404
+ },
+ {
+  "endpoint": "cattle-handlings",
+  "status": 404
+ }
+]
