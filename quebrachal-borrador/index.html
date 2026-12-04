@@ -84,17 +84,32 @@ details.glos dt{font-weight:500}
 .kpi .lbl{font-size:13px;letter-spacing:.2px}
 .chart text{fill:#6B7280;font-size:11.5px}
 @media (max-width:900px){.seg{display:flex;flex-wrap:nowrap;overflow-x:auto}.seg .nav{white-space:nowrap}}
+
+.top{background:#fff;border-radius:14px;margin:16px 28px 0;padding:10px 12px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top .seg{margin:0;background:#F1F3F6}
+.top .seg .nav{color:#4B5563}
+.top .seg .nav:hover{background:#E7EAEE}
+.top .seg .nav[aria-current=page]{background:#fff;color:var(--blue);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.chip{font-size:12px;color:#4B5563;background:#F1F3F6;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.top .filters{margin-top:10px;padding-top:10px;border-top:1px solid #F0F2F5}
+.top .filters label{background:#F1F3F6;color:#4B5563}
+.top .filters select{background:#fff;border:1px solid #E5E7EB}
+.wrap{margin-top:16px;max-width:none}
+.g-12{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+@media (max-width:1000px){.g-12{grid-template-columns:1fr}.top{margin:10px 12px 0}}
 </style>
 </head>
 <body>
 <div class="app">
 <div class="main">
-<header class="hero">
-  <h1 id="titulo">Campo</h1>
-  <p id="bajada">El Quebrachal · stock y producción</p><p class="upd" id="upd"></p>
-  <nav class="seg" aria-label="Secciones">
-    <button class="nav" data-p="campo">Campo</button><button class="nav" data-p="socios">Socios</button><button class="nav" data-p="tropas">Tropas</button><button class="nav" data-p="prod">Productividad</button><button class="nav" data-p="salidas">Muertes y egresos</button><button class="nav" data-p="control">Control de datos</button>
-  </nav>
+<header class="top">
+  <div class="toprow">
+    <nav class="seg" aria-label="Secciones">
+      <button class="nav" data-p="campo">Resumen</button><button class="nav" data-p="socios">Socios</button><button class="nav" data-p="tropas">Tropas</button><button class="nav" data-p="prod">Productividad</button><button class="nav" data-p="salidas">Muertes y egresos</button><button class="nav" data-p="control">Control de datos</button>
+    </nav>
+    <span class="chip" id="upd"></span>
+  </div>
   <div class="filters">
     <label>Propietario <select id="f-prop"></select></label>
     <label>Categoría <select id="f-cat"></select></label>
@@ -105,7 +120,7 @@ details.glos dt{font-weight:500}
 <main class="wrap">
 <section class="page" id="p-campo">
   <div class="kpis" id="k-campo"></div>
-  <div class="grid">
+  <div class="grid g-12">
     <div class="card"><div class="hd"><div><h3>Stock por categoría</h3><div class="sub">Animales en el campo</div></div></div><div class="donut"><div class="chart" id="ch-cat"></div><div class="lg" id="lg-cat"></div></div></div>
     <div class="card"><div class="hd"><div><h3>Stock por propietario</h3><div class="sub">Animales en el campo</div></div></div><div class="chart" id="ch-prop"></div></div>
   </div>
@@ -209,7 +224,7 @@ function donut(id,lgId,rows,center,lbl){
 
 function vbars(id,rows,o={}){
   if(!rows.length)return empty(id,o.vacio||"Sin datos");
-  const H=o.h||230,{box,W,s}=svg(id,H,o.label||""),m={t:22,r:8,b:o.rot?64:30,l:44},iw=W-m.l-m.r,ih=H-m.t-m.b,max=niceMax(Math.max(...rows.map(r=>r[1]))),bw=iw/rows.length;
+  const H=o.h||230,{box,W,s}=svg(id,H,o.label||""),m={t:22,r:8,b:o.rot?96:30,l:56},iw=W-m.l-m.r,ih=H-m.t-m.b,max=niceMax(Math.max(...rows.map(r=>r[1]))),bw=iw/rows.length;
   for(let k=0;k<=4;k++){const v=max*k/4,y=m.t+ih-ih*v/max;el("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"#EEF0F3"},s);tx(s,m.l-8,y+4,nf(v),{"text-anchor":"end"})}
   rows.forEach((r,i)=>{const h=ih*r[1]/max,x=m.l+i*bw+bw*.16,w=bw*.68,y=m.t+ih-h,lb=o.fmt?o.fmt(r[0]):r[0];
     tip(el("rect",{x,y,width:w,height:Math.max(h,1),rx:3,fill:o.color||(o.multi?PAL[i%PAL.length]:PAL[0])},s),box,`<b>${esc(lb)}</b>: ${nf(r[1])}${o.unit||""}`);
@@ -299,7 +314,7 @@ campo(g){
   kpis("k-campo",[["Stock total",nf(c.length),"Animales en el campo"],["Propietarios",nf(Object.keys(by(c,"propietario")).length),`${nf(Object.keys(by(recria(c),"tropa")).length)} tropas con animales`],
     ["Kg producidos",nf(R.kg),"Recría, desde el ingreso"],["GDP recría",nf(R.gdp,3)+" kg/día","Promedio desde el ingreso"],["Eficiencia",pc(R.efi),"Animales con más de 600 g/día"]]);
   donut("ch-cat","lg-cat",cats.map(k=>[k,bc[k].length,colCat(k)]),c.length,"Stock por categoría");
-  const bp=by(c,"propietario");vbars("ch-prop",Object.entries(bp).sort((a,b)=>b[1].length-a[1].length).map(([p,v])=>[p,v.length]),{multi:true,rot:true,h:280,unit:" animales",label:"Stock por propietario"});
+  const bp=by(c,"propietario");vbars("ch-prop",Object.entries(bp).sort((a,b)=>b[1].length-a[1].length).map(([p,v])=>[p,v.length]),{multi:true,rot:true,h:320,unit:" animales",label:"Stock por propietario"});
   const im={};g.forEach(a=>{if(a.fecha_ingreso){const k=a.fecha_ingreso.slice(0,7);im[k]=(im[k]||0)+1}});vbars("ch-ing",Object.entries(im).sort(),{fmt:mesLbl,unit:" cabezas",label:"Ingresos por mes"});
   sesiones("ch-ses")},
 socios(g){
@@ -350,8 +365,8 @@ const TIT={campo:["Campo","Stock y producción del establecimiento"],socios:["So
 let cur="campo";
 function render(){PAGES[cur](filt())}
 function go(p){cur=p;document.querySelectorAll(".nav").forEach(b=>b.dataset.p===p?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-  document.querySelectorAll(".page").forEach(s=>s.hidden=s.id!=="p-"+p);$("titulo").textContent=TIT[p][0];$("bajada").textContent=TIT[p][1];
-  document.querySelector(".filters").style.display=["control"].includes(p)?"none":"flex";history.replaceState(null,"","#"+p);render()}
+  document.querySelectorAll(".page").forEach(s=>s.hidden=s.id!=="p-"+p);
+  document.querySelector(".top .filters").style.display=["control"].includes(p)?"none":"flex";history.replaceState(null,"","#"+p);render()}
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>go(b.dataset.p));
 
 fetch("../quebrachal/datos.json?v="+Date.now()).then(r=>r.json()).then(d=>{
@@ -360,9 +375,9 @@ fetch("../quebrachal/datos.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   const cnt=by(A.filter(enCampo),"categoria");CATS=Object.keys(by(A,"categoria")).sort((a,b)=>(cnt[b]?.length||0)-(cnt[a]?.length||0));
   const opt=(id,vals,all,key)=>{const s=$(id);s.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join("");s.onchange=()=>{sel[key]=s.value;render()}};
   opt("f-prop",[...new Set(A.map(a=>a.propietario))].sort(),"Todos","prop");opt("f-cat",CATS,"Todas","cat");opt("f-camp",[...new Set(A.map(a=>a.campana).filter(Boolean))].sort(),"Todas","camp");
-  $("upd").innerHTML=`Datos al ${fecha(d.datos_hasta)} · Actualizado ${fecha(d.generado.slice(0,10))} ${d.generado.slice(11,16)} hs`;
+  $("upd").textContent=`Actualizado ${fecha(d.generado.slice(0,10))} · ${d.generado.slice(11,16)} hs`;$("upd").title=`Última pesada registrada: ${fecha(d.datos_hasta)}`;
   $("foot").textContent=`Fuente: Insights (${d.fuente_stock==="animals"?"animales, pesadas, muertes y egresos":"pesadas"}) y tabla de tropas de El Quebrachal. Definiciones según el glosario de Insights. Los % de reparto son supuestos.`;
-  const h=location.hash.slice(1);go(PAGES[h]?h:"campo")}).catch(e=>{$("bajada").textContent="No se pudieron cargar los datos ("+e.message+")"});
+  const h=location.hash.slice(1);go(PAGES[h]?h:"campo")}).catch(e=>{$("upd").textContent="No se pudieron cargar los datos"});
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>D&&render(),200)});
 </script>
 </body>
