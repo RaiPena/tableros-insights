@@ -20,7 +20,7 @@ CLI = "quebrachal"
 RAW = f"data/{CLI}/raw"
 OUT = f"{CLI}/datos.json"
 EFICIENCIA = 0.6
-CAMPOS = ["tropa", "propietario", "categoria", "rodeo", "raza", "estado", "campana", "fecha_ingreso", "peso_ingreso", "ultimo_peso",
+CAMPOS = ["caravana", "dias_campo", "tropa", "propietario", "categoria", "rodeo", "raza", "estado", "campana", "fecha_ingreso", "peso_ingreso", "ultimo_peso",
           "fecha_ultimo_peso", "n_pesadas", "kg_vida", "gdp_vida", "dias", "fecha_egreso", "muerte_fecha", "muerte_causa"]
 
 
@@ -58,6 +58,7 @@ def quart(xs):
 
 
 def main():
+    cfg_cli = json.load(open(f"clientes/{CLI}.json", encoding="utf-8"))
     tropas = {r["tropa"]: r for r in csv.DictReader(open(f"clientes/{CLI}_tropas.csv", encoding="utf-8"))}
     weig = load("weighings") or []
     anim = load("animals")
@@ -101,7 +102,7 @@ def main():
         ingreso_peso = num(first["weight"]) if first else None
         ingreso_pesada = d10(first["read_at"]) if first else None
         # fecha de ingreso: la de la ficha si es coherente; si no, la primera pesada
-        ci = d10(a.get("check_in_date"))
+        ci = d10((first or {}).get("check_in_date")) or d10(a.get("check_in_date"))
         fecha_ing = ci if ci and (not ingreso_pesada or ci <= ingreso_pesada) else (ingreso_pesada or ci)
         egreso = d10(a.get("check_out_date"))
         tipo_egr = a.get("check_out_type_description")
@@ -124,6 +125,7 @@ def main():
             "estado": estado,
             "fecha_ingreso": fecha_ing,
             "campana": (fecha_ing or "")[:4],
+            "dias_campo": (date.fromisoformat(egreso or hoy) - date.fromisoformat(fecha_ing)).days if fecha_ing else None,
             "fecha_egreso": egreso,
             "tipo_egreso": tipo_egr,
             "peso_ingreso": ingreso_peso,
@@ -212,6 +214,26 @@ def main():
     sesiones = [{"fecha": k[0], "nombre": k[1], "cabezas": len(v), "peso_prom": r1(mean(v))}
                 for k, v in sorted(ses.items())]
 
+    # --- curvas de crecimiento: peso promedio de cada tropa en cada sesión de pesada
+    ing_por_animal = {a["id"]: a["fecha_ingreso"] for a in animales}
+    cur = defaultdict(list)
+    for w in weig:
+        t = w.get("origin") or "Sin origen"
+        f = d10(w.get("cattle_handling_date") or w["read_at"])
+        fi = ing_por_animal.get(w["animal_id"])
+        dias = (date.fromisoformat(f) - date.fromisoformat(fi)).days if fi and f else None
+        cur[(t, f)].append((num(w["weight"]), dias))
+    # pesadas de una misma tropa a menos de 7 días de distancia = una misma pesada
+    curvas, grupo = [], None
+    for (t, f), v in sorted(cur.items(), key=lambda k: (k[0][0], k[0][1])):
+        if grupo and grupo["tropa"] == t and (date.fromisoformat(f) - date.fromisoformat(grupo["ultima"])).days <= 7:
+            grupo["v"] += v; grupo["ultima"] = f
+        else:
+            grupo = {"tropa": t, "fecha": f, "ultima": f, "v": list(v)}; curvas.append(grupo)
+    curvas = [{"tropa": g["tropa"], "fecha": g["fecha"], "hasta": g["ultima"], "n": len(g["v"]),
+               "peso_prom": r1(mean([x[0] for x in g["v"]])),
+               "dias_prom": r1(mean([x[1] for x in g["v"] if x[1] is not None and x[1] >= 0]), 0)} for g in curvas]
+
     # --- ingresos por mes y muertes
     ing_mes = defaultdict(int)
     for a in recria:
@@ -251,6 +273,9 @@ def main():
         "propietarios": filas_prop,
         "tropas": filas_tropa,
         "sesiones": sesiones,
+        "curvas": curvas,
+        "peso_objetivo": cfg_cli.get("peso_objetivo"),
+        "fecha_ref": hoy,
         "ingresos_mes": sorted(ing_mes.items()),
         "muertes": muertes,
         "vacas": {"cabezas": len(vacas), "en_campo": sum(a["estado"] == "En campo" for a in vacas),

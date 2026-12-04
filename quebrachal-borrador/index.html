@@ -128,6 +128,12 @@ details.glos dt{font-weight:500}
 .lg .row .n{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .lg .row .p{color:var(--muted);text-align:right;min-width:52px;font-variant-numeric:tabular-nums}
 .lg .row .x{grid-column:2/5;font-size:12px;color:var(--muted);margin-top:-4px}
+
+#ctrl-box summary{color:#B45309}
+#ctrl-box .ctrl{margin-top:8px}
+
+.gsel{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:#1E5FBF;background:#EAF3FF;border-radius:999px;padding:4px 6px 4px 12px}
+.gsel select{font:500 13px Roboto,sans-serif;padding:5px 8px;border-radius:999px;border:1px solid #C9DDFB;background:#fff}
 </style>
 </head>
 <body>
@@ -136,12 +142,13 @@ details.glos dt{font-weight:500}
 <header class="top">
   <div class="toprow">
     <nav class="seg" aria-label="Secciones">
-      <button class="nav" data-p="campo">Resumen</button><button class="nav" data-p="socios">Socios</button><button class="nav" data-p="tropas">Tropas</button><button class="nav" data-p="prod">Productividad</button><button class="nav" data-p="salidas">Muertes y egresos</button><button class="nav" data-p="control">Control de datos</button>
+      <button class="nav" data-p="campo">Resumen</button><button class="nav" data-p="tropas">Tropas</button><button class="nav" data-p="proy">Proyección</button><button class="nav" data-p="prod">Productividad</button><button class="nav" data-p="socios">Socios</button><button class="nav" data-p="salidas">Bajas</button>
     </nav>
     <span class="chip" id="upd"></span>
   </div>
   <div class="filters">
     <label>Propietario <select id="f-prop"></select></label>
+    <label>Tropa <select id="f-tropa"></select></label>
     <label>Categoría <select id="f-cat"></select></label>
     <label>Campaña <select id="f-camp"></select></label>
   </div>
@@ -155,10 +162,50 @@ details.glos dt{font-weight:500}
     <div class="card"><div class="hd"><div><h3>Stock por propietario</h3><div class="sub">Animales en el campo</div></div></div><div class="chart" id="ch-prop"></div></div>
   </div>
   <div class="grid">
+    <div class="card"><div class="hd"><div><h3>Stock por rodeo</h3><div class="sub">Animales en el campo</div></div></div><div class="chart" id="ch-rodeo"></div></div>
     <div class="card"><div class="hd"><div><h3>Ingresos por mes</h3><div class="sub">Cabezas que entraron al campo</div></div>
-      <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Cada barra son los animales que ingresaron ese mes, según su fecha de ingreso en Insights.</div></div></div><div class="chart" id="ch-ing"></div></div>
-    <div class="card"><div class="hd"><div><h3>Peso promedio en cada pesada</h3><div class="sub">Sesiones de pesada de recría</div></div>
-      <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Cada punto es una sesión de pesada; su tamaño indica cuántos animales se pesaron. Naranja: pesadas de ingreso. Azul: el resto (salida de invierno, verano, final). Cada sesión pesa animales distintos.</div></div></div><div class="chart" id="ch-ses"></div></div>
+      <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Cada barra son los animales que ingresaron ese mes, según su fecha de ingreso.</div></div></div><div class="chart" id="ch-ing"></div></div>
+  </div>
+</section>
+
+<section class="page" id="p-tropas" hidden>
+  <div class="card"><div class="hd"><div><h3>Curvas de crecimiento</h3><div class="sub">Peso promedio de cada tropa en cada pesada, según los días que lleva en el campo</div></div>
+    <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Cada línea es una tropa y cada punto una pesada. El eje horizontal son los días desde que la tropa entró al campo, así todas arrancan juntas y se comparan. Cuanto más empinada la línea, más rápido engorda. La línea punteada es el peso objetivo de salida. Usá el filtro Tropa para ver una sola.</div></div></div>
+    <div class="keys" id="keys-cur"></div><div class="chart" id="ch-cur"></div></div>
+  <div class="card"><div class="hd"><div><h3>Peso de ingreso y peso actual por tropa</h3><div class="sub">Tropas con animales en el campo · animales con 2 o más pesadas</div></div>
+    <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Punto claro: peso promedio en la primera pesada. Punto oscuro: peso promedio en la última. La línea son los kilos ganados. A la derecha, ganancia diaria promedio y días entre pesadas.</div></div></div><div class="chart" id="ch-db"></div></div>
+  <div class="grid">
+    <div class="card"><div class="hd"><div><h3>Ganancia diaria por tropa</h3><div class="sub">kg/día desde el ingreso</div></div>
+      <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Caja: el 50% central de los animales (1.er a 3.er cuartil). Raya: mediana. Bigotes: mínimo y máximo. Línea roja: 600 g/día (umbral de eficiencia).</div></div></div><div class="chart" id="ch-box"></div></div>
+    <div class="card"><div class="hd"><div><h3>Uniformidad del peso actual</h3><div class="sub">Coeficiente de variación por tropa · más bajo = lote más parejo</div></div>
+      <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Coeficiente de variación = desvío estándar del peso ÷ peso promedio. Por debajo de 10% el lote es parejo; arriba de 15%, conviene apartar los extremos.</div></div></div><div class="chart" id="ch-cv"></div></div>
+  </div>
+  <div class="card"><div class="hd"><div><h3>Animales con ganancia negativa</h3><div class="sub">Pesan hoy menos que en su primera pesada (GPVital negativo)</div></div></div><div class="tbl-wrap"><table id="tb-neg"></table></div></div>
+</section>
+
+<section class="page" id="p-proy" hidden>
+  <div class="kpis" id="k-proy"></div>
+  <div class="card"><div class="hd"><div><h3>Animales que llegan al peso objetivo, por mes</h3><div class="sub" id="sub-proy"></div><label class="gsel">Ganancia diaria a usar <select id="f-gdp"><option value="">Real de cada tropa (desde el ingreso)</option><option value="0.5">0,5 kg/día</option><option value="0.6">0,6 kg/día</option><option value="0.7">0,7 kg/día</option><option value="0.8">0,8 kg/día</option><option value="0.9">0,9 kg/día</option></select></label></div>
+    <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Para cada animal en el campo: kilos que le faltan ÷ su ganancia diaria = días hasta el peso objetivo, contados desde su última pesada. Si el animal tiene una sola pesada o ganancia cero o negativa, se usa la ganancia promedio de su tropa. Es una estimación que supone que siguen ganando al mismo ritmo.</div></div></div>
+    <div class="keys" id="keys-proy"></div><div class="chart" id="ch-proy"></div></div>
+  <div class="card"><div class="hd"><div><h3>Distribución del peso actual</h3><div class="sub">Animales en el campo por rango de peso · la línea marca el peso objetivo</div></div></div><div class="chart" id="ch-hpeso"></div></div>
+  <div class="card"><div class="hd"><div><h3>Salida estimada por tropa</h3><div class="sub">Tocá un encabezado para ordenar</div></div></div><div class="tbl-wrap"><table id="tb-proy"></table></div></div>
+</section>
+
+<section class="page" id="p-prod" hidden>
+  <div class="card"><div class="hd"><div><h3>Peso de ingreso vs. ganancia diaria</h3><div class="sub">Cada punto es un animal con 2 o más pesadas</div></div>
+    <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Si los puntos suben hacia la derecha, los que entraron más pesados ganaron más por día; si bajan, ganaron menos. La línea punteada es la tendencia. La correlación va de −1 a 1: cerca de 0, no hay relación.</div></div></div>
+    <div class="keys" id="keys-sc"></div><div class="chart" id="ch-sc"></div><div class="sub" id="sc-stat" style="margin-top:6px"></div></div>
+  <div class="card"><div class="hd"><div><h3>Días en el campo vs. kilos ganados</h3><div class="sub">Cada punto es un animal con 2 o más pesadas</div></div>
+    <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Lo esperable es que a más días, más kilos. Los puntos que quedan abajo a la derecha llevan mucho tiempo en el campo y ganaron poco: son los que conviene revisar.</div></div></div>
+    <div class="keys" id="keys-dk"></div><div class="chart" id="ch-dk"></div></div>
+  <div class="grid">
+    <div class="card"><div class="hd"><div><h3>Ganancia diaria por raza</h3><div class="sub">kg/día</div></div></div><div class="chart" id="ch-raza"></div></div>
+    <div class="card"><div class="hd"><div><h3>Ganancia diaria por vendedor</h3><div class="sub">Promedio kg/día · entre paréntesis, cantidad de animales</div></div></div><div class="chart" id="ch-vend"></div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="hd"><div><h3>Ganancia diaria por lugar de origen</h3><div class="sub">Promedio kg/día · entre paréntesis, cantidad de animales</div></div></div><div class="chart" id="ch-orig"></div></div>
+    <div class="card"><div class="hd"><div><h3>Distribución del peso de ingreso</h3><div class="sub">Animales por rango de peso en su primera pesada</div></div></div><div class="chart" id="ch-hist"></div></div>
   </div>
 </section>
 
@@ -168,28 +215,9 @@ details.glos dt{font-weight:500}
     <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Kg producidos = último peso − primer peso de cada animal (GPVital), sumado por propietario. La parte del propietario usa el % de cada tropa de la tabla de tropas.</div></div></div>
     <div class="keys"><span><i style="background:var(--c1)"></i>Parte del propietario</span><span><i style="background:var(--c2)"></i>Parte de El Quebrachal</span></div><div class="chart" id="ch-rep"></div></div>
   <div class="card"><div class="hd"><div><h3>Detalle por propietario</h3><div class="sub">Tocá un encabezado para ordenar</div></div>
-    <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Kg realizados: de animales que ya egresaron. Kg en curso: de animales que siguen en el campo, a su última pesada. GDP: kg/día desde la primera pesada (GDPVital). Eficiencia: % de animales con más de 600 g/día.</div></div></div>
+    <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Kg realizados: de animales que ya egresaron. Kg en curso: de animales que siguen en el campo, a su última pesada. GDP: kg/día desde la primera pesada (GDPVital). Eficiencia: % de animales con más de 600 g/día. Días: promedio de días en el campo.</div></div></div>
     <div class="tbl-wrap"><table id="tb-socios"></table></div></div>
-</section>
-
-<section class="page" id="p-tropas" hidden>
-  <div class="card"><div class="hd"><div><h3>Peso de ingreso y peso actual por tropa</h3><div class="sub">Tropas con animales en el campo · animales con 2 o más pesadas</div></div>
-    <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Punto claro: peso promedio en la primera pesada. Punto oscuro: peso promedio en la última. La línea son los kilos ganados. A la derecha, ganancia diaria promedio y días entre pesadas.</div></div></div><div class="chart" id="ch-db"></div></div>
-  <div class="card"><div class="hd"><div><h3>Ganancia diaria por tropa</h3><div class="sub">Tropas con animales en el campo · kg/día</div></div>
-    <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Caja: el 50% central de los animales (1.er a 3.er cuartil). Raya: mediana. Bigotes: mínimo y máximo. Línea roja: 600 g/día (umbral de eficiencia).</div></div></div><div class="chart" id="ch-box"></div></div>
   <div class="card"><div class="hd"><div><h3>Ficha de tropas</h3><div class="sub">Todas las tropas, incluidas las cerradas y las que figuran en la tabla de tropas sin animales en Insights</div></div></div><div class="tbl-wrap"><table id="tb-tropas"></table></div></div>
-</section>
-
-<section class="page" id="p-prod" hidden>
-  <div class="card"><div class="hd"><div><h3>Peso de ingreso vs. ganancia diaria</h3><div class="sub">Cada punto es un animal con 2 o más pesadas</div></div>
-    <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Si los puntos suben hacia la derecha, los que entraron más pesados ganaron más por día; si bajan, ganaron menos. La línea punteada es la tendencia. La correlación va de −1 a 1: cerca de 0, no hay relación.</div></div></div>
-    <div class="keys" id="keys-sc"></div><div class="chart" id="ch-sc"></div><div class="sub" id="sc-stat" style="margin-top:6px"></div></div>
-  <div class="grid">
-    <div class="card"><div class="hd"><div><h3>Ganancia diaria por raza</h3><div class="sub">kg/día</div></div>
-      <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Misma lectura que las cajas por tropa: la caja es el 50% central, la raya la mediana.</div></div></div><div class="chart" id="ch-raza"></div></div>
-    <div class="card"><div class="hd"><div><h3>Ganancia diaria por lugar de origen</h3><div class="sub">Promedio kg/día · entre paréntesis, cantidad de animales</div></div></div><div class="chart" id="ch-orig"></div></div>
-  </div>
-  <div class="card"><div class="hd"><div><h3>Distribución del peso de ingreso</h3><div class="sub">Animales por rango de peso en su primera pesada</div></div></div><div class="chart" id="ch-hist"></div></div>
 </section>
 
 <section class="page" id="p-salidas" hidden>
@@ -202,18 +230,17 @@ details.glos dt{font-weight:500}
   <div class="card"><div class="hd"><div><h3>Detalle de muertes</h3></div></div><div class="tbl-wrap"><table id="tb-mu"></table></div></div>
 </section>
 
-<section class="page" id="p-control" hidden>
-  <div class="card"><div class="hd"><div><h3>Diferencias entre la tabla de tropas y Insights</h3><div class="sub">Corregir en la plataforma para que los números den bien</div></div></div><div id="ctrl"></div></div>
-</section>
-
-<details class="glos"><summary>Glosario</summary><dl>
+<details class="glos" id="ctrl-box"><summary id="ctrl-sum">Control de datos</summary><div id="ctrl"></div></details>
+<details class="glos" style="margin-top:12px"><summary>Glosario</summary><dl>
 <dt>Tropa</dt><dd>Grupo de animales con el mismo propietario y origen. En Insights se carga en la columna "origen".</dd>
 <dt>Kg producidos (GPVital)</dt><dd>Último peso − primer peso registrado, por animal.</dd>
 <dt>GDP (GDPVital)</dt><dd>Kg producidos ÷ días entre la primera y la última pesada, en kg/día.</dd>
+<dt>Días en el campo</dt><dd>Días desde la fecha de ingreso hasta hoy (o hasta el egreso).</dd>
 <dt>% Eficiencia</dt><dd>Porcentaje de animales con más de 600 g/día.</dd>
+<dt>Peso objetivo</dt><dd>Peso de salida que se usa para la proyección.</dd>
+<dt>Uniformidad (CV)</dt><dd>Desvío estándar del peso ÷ peso promedio. Más bajo = lote más parejo.</dd>
 <dt>Kg en curso / realizados</dt><dd>En curso: animales que siguen en el campo. Realizados: animales egresados.</dd>
 <dt>% de lo producido</dt><dd>Parte de los kg que corresponde al propietario según la tabla de tropas.</dd>
-<dt>Campaña</dt><dd>Año de ingreso del animal.</dd>
 <dt>Mediana y cuartiles</dt><dd>Mediana: deja la mitad por debajo. 1.er y 3.er cuartil: dejan 25% y 75% por debajo.</dd>
 </dl></details>
 <div class="foot" id="foot"></div>
@@ -239,7 +266,7 @@ function empty(id,msg){$(id).innerHTML=`<div class="empty">${esc(msg)}</div>`}
 const avg=a=>{const v=a.filter(x=>x!=null&&!isNaN(x));return v.length?v.reduce((s,x)=>s+x,0)/v.length:null};
 function quart(a){const s=a.filter(x=>x!=null).sort((x,y)=>x-y);if(s.length<4)return null;const q=p=>{const i=(s.length-1)*p,lo=Math.floor(i);return s[lo]+(s[Math.ceil(i)]-s[lo])*(i-lo)};return{min:s[0],q1:q(.25),med:q(.5),q3:q(.75),max:s.at(-1),n:s.length}}
 
-let D,A,TR,EF,CATS;const sel={prop:"",cat:"",camp:""};
+let D,A,TR,EF,CATS;
 const colCat=c=>PAL[CATS.indexOf(c)%PAL.length];
 
 function donut(id,lgId,rows,center,lbl){
@@ -329,51 +356,128 @@ function table(id,cols,rows,tot,vacio){
     rs.forEach(r=>add(r));if(tot)add(tot,"tot")}draw()}
 function kpis(id,items){$(id).innerHTML=items.map(([l,v,s])=>`<div class="kpi"><div class="lbl">${esc(l)}</div><div class="val">${esc(v)}</div><div class="sub">${esc(s||"")}</div></div>`).join("")}
 
+function lineCurves(id,series,obj){ // series:[{t,pts:[{x,y,n,f}]}]
+  series=series.filter(s=>s.pts.length);if(!series.length)return empty(id,"Sin pesadas");
+  const H=360,{box,W,s}=svg(id,H,"Curvas de crecimiento por tropa"),m={t:14,r:70,b:36,l:48},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const all=series.flatMap(x=>x.pts),xh=Math.max(30,Math.ceil(Math.max(...all.map(p=>p.x))/30)*30);
+  const yl=Math.floor(Math.min(...all.map(p=>p.y))/20)*20-10,yh=Math.max(obj||0,Math.ceil(Math.max(...all.map(p=>p.y))/20)*20)+20;
+  const X=v=>m.l+iw*v/xh,Y=v=>m.t+ih-ih*(v-yl)/(yh-yl);
+  for(let v=0;v<=xh;v+=30){el("line",{x1:X(v),x2:X(v),y1:m.t,y2:m.t+ih,stroke:"#EEF0F3"},s);tx(s,X(v),H-m.b+16,v,{"text-anchor":"middle"})}
+  for(let v=Math.ceil(yl/20)*20;v<=yh;v+=20){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:"#EEF0F3"},s);tx(s,m.l-6,Y(v)+4,v,{"text-anchor":"end"})}
+  tx(s,m.l+iw/2,H-3,"Días en el campo",{"text-anchor":"middle"});tx(s,12,m.t+ih/2,"kg",{transform:`rotate(-90 12 ${m.t+ih/2})`,"text-anchor":"middle"});
+  if(obj){el("line",{x1:m.l,x2:W-m.r,y1:Y(obj),y2:Y(obj),stroke:"#D64550","stroke-dasharray":"5 4"},s);tx(s,W-m.r+4,Y(obj)+4,`Objetivo ${obj} kg`,{style:"fill:#D64550;font-weight:500"})}
+  series.forEach((sr,i)=>{const c=PAL[i%PAL.length],pts=[...sr.pts].sort((a,b)=>a.x-b.x);
+    el("path",{d:pts.map((p,k)=>(k?"L":"M")+X(p.x)+" "+Y(p.y)).join(""),fill:"none",stroke:c,"stroke-width":2.5},s);
+    pts.forEach(p=>tip(el("circle",{cx:X(p.x),cy:Y(p.y),r:5,fill:c,stroke:"#fff","stroke-width":1.5},s),box,`<b>${esc(sr.t)}</b> · ${esc(p.f)}<br>${nf(p.y,1)} kg promedio · ${nf(p.n)} animales<br>${nf(p.x)} días en el campo`));
+    const l=pts.at(-1);if(series.length<=16)tx(s,X(l.x)+8,Y(l.y)+4,sr.t,{style:`fill:${c};font-weight:600`})})}
+
+function stackV(id,rows,keys,o={}){ // rows:[label,[v...]]
+  if(!rows.length)return empty(id,o.vacio||"Sin datos");
+  const H=o.h||280,{box,W,s}=svg(id,H,o.label||""),m={t:22,r:8,b:30,l:48},iw=W-m.l-m.r,ih=H-m.t-m.b,max=niceMax(Math.max(...rows.map(r=>r[1].reduce((a,b)=>a+b,0)))),bw=iw/rows.length;
+  for(let k=0;k<=4;k++){const v=max*k/4,y=m.t+ih-ih*v/max;el("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"#EEF0F3"},s);tx(s,m.l-8,y+4,nf(v),{"text-anchor":"end"})}
+  rows.forEach((r,i)=>{const x=m.l+i*bw+bw*.16,w=bw*.68,tot=r[1].reduce((a,b)=>a+b,0);let y=m.t+ih;
+    const h=`<b>${esc(r[0])}</b>: ${nf(tot)}${o.unit||""}<br>`+r[1].map((v,k)=>v?`${esc(keys[k][0])}: ${nf(v)}`:"").filter(Boolean).join("<br>");
+    r[1].forEach((v,k)=>{if(!v)return;const hh=ih*v/max;y-=hh;tip(el("rect",{x,y,width:w,height:hh,fill:keys[k][1]},s),box,h)});
+    const step=Math.ceil(rows.length/14);if(tot&&rows.length<=24)tx(s,x+w/2,y-6,nf(tot),{"text-anchor":"middle",style:"font-weight:500;fill:#374151"});if(i%step===0||i===rows.length-1)tx(s,x+w/2,H-m.b+16,r[0],{"text-anchor":"middle"})})}
+
+function histMark(id,vals,step,mark,unit){
+  vals=vals.filter(v=>v!=null);if(!vals.length)return empty(id,"Sin datos");
+  const lo=Math.floor(Math.min(...vals,mark||Infinity)/step)*step,hi=Math.ceil((Math.max(...vals,mark||0)+.01)/step)*step,bins=[];for(let v=lo;v<hi;v+=step)bins.push([v,vals.filter(x=>x>=v&&x<v+step).length]);
+  const H=240,{box,W,s}=svg(id,H,"Distribución"),m={t:22,r:8,b:30,l:44},iw=W-m.l-m.r,ih=H-m.t-m.b,max=niceMax(Math.max(...bins.map(b=>b[1]))),bw=iw/bins.length;
+  for(let k=0;k<=4;k++){const v=max*k/4,y=m.t+ih-ih*v/max;el("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"#EEF0F3"},s);tx(s,m.l-8,y+4,nf(v),{"text-anchor":"end"})}
+  bins.forEach((b,i)=>{const h=ih*b[1]/max,x=m.l+i*bw+bw*.08,w=bw*.84,ok=mark&&b[0]>=mark;tip(el("rect",{x,y:m.t+ih-h,width:w,height:Math.max(h,b[1]?1:0),rx:3,fill:ok?PAL[8]:PAL[0]},s),box,`<b>${b[0]}–${b[0]+step} kg</b>: ${nf(b[1])}${unit}`);
+    if(b[1])tx(s,x+w/2,m.t+ih-h-5,nf(b[1]),{"text-anchor":"middle",style:"font-size:10.5px;fill:#374151"});if(i%2===0||bins.length<14)tx(s,x+w/2,H-m.b+16,b[0],{"text-anchor":"middle"})});
+  if(mark){const xm=m.l+iw*(mark-lo)/(hi-lo);el("line",{x1:xm,x2:xm,y1:m.t-8,y2:m.t+ih,stroke:"#D64550","stroke-dasharray":"5 4"},s);tx(s,xm+5,m.t-2,`Objetivo ${mark} kg`,{style:"fill:#D64550;font-weight:500"})}}
+
+function scat(id,pts,groups,o){
+  if(pts.length<5){empty(id,"Hacen falta animales con 2 pesadas");return null}
+  const H=320,{box,W,s}=svg(id,H,o.label),m={t:10,r:14,b:36,l:48},iw=W-m.l-m.r,ih=H-m.t-m.b,sx=o.sx,sy=o.sy;
+  const xl=Math.floor(Math.min(...pts.map(p=>p.x))/sx)*sx,xh=Math.ceil(Math.max(...pts.map(p=>p.x))/sx)*sx,yl=Math.floor(Math.min(...pts.map(p=>p.y))/sy)*sy,yh=Math.ceil(Math.max(...pts.map(p=>p.y))/sy)*sy;
+  const X=v=>m.l+iw*(v-xl)/(xh-xl||1),Y=v=>m.t+ih-ih*(v-yl)/(yh-yl||1);
+  for(let v=xl;v<=xh+1e-9;v+=sx){el("line",{x1:X(v),x2:X(v),y1:m.t,y2:m.t+ih,stroke:"#EEF0F3"},s);tx(s,X(v),H-m.b+16,nf(v,o.dx||0),{"text-anchor":"middle"})}
+  for(let v=yl;v<=yh+1e-9;v+=sy){el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:"#EEF0F3"},s);tx(s,m.l-6,Y(v)+4,nf(v,o.dy||0),{"text-anchor":"end"})}
+  tx(s,m.l+iw/2,H-3,o.xl,{"text-anchor":"middle"});tx(s,12,m.t+ih/2,o.yl,{transform:`rotate(-90 12 ${m.t+ih/2})`,"text-anchor":"middle"});
+  pts.forEach(p=>tip(el("circle",{cx:X(p.x),cy:Y(p.y),r:3,fill:PAL[groups.indexOf(p.g)%PAL.length],"fill-opacity":.55},s),box,o.tip(p)));
+  const mx=avg(pts.map(p=>p.x)),my=avg(pts.map(p=>p.y));let sxy=0,sxx=0,syy=0;pts.forEach(p=>{sxy+=(p.x-mx)*(p.y-my);sxx+=(p.x-mx)**2;syy+=(p.y-my)**2});
+  const b=sxx?sxy/sxx:0,a=my-b*mx;el("line",{x1:X(xl),y1:Y(a+b*xl),x2:X(xh),y2:Y(a+b*xh),stroke:"#374151","stroke-width":1.5,"stroke-dasharray":"5 4"},s);
+  return{r:sxx&&syy?sxy/Math.sqrt(sxx*syy):0,b,n:pts.length}}
+
 const enCampo=a=>a.estado==="En campo";
-function filt(){return A.filter(a=>(!sel.prop||a.propietario===sel.prop)&&(!sel.cat||a.categoria===sel.cat)&&(!sel.camp||a.campana===sel.camp))}
+const sel={prop:"",tropa:"",cat:"",camp:"",gdp:""};
+function filt(){return A.filter(a=>(!sel.prop||a.propietario===sel.prop)&&(!sel.tropa||a.tropa===sel.tropa)&&(!sel.cat||a.categoria===sel.cat)&&(!sel.camp||a.campana===sel.camp))}
 const recria=g=>g.filter(a=>a.tropa!=="Bandera");
 function res(g){const cg=g.filter(a=>a.kg_vida!=null),gd=cg.map(a=>a.gdp_vida).filter(x=>x!=null),c=g.filter(enCampo),e=g.filter(a=>a.estado==="Egresado");
   const curso=c.reduce((s,a)=>s+(a.kg_vida||0),0),real=e.reduce((s,a)=>s+(a.kg_vida||0),0);
-  return{ing:g.length,campo:c.length,egr:e.length,mu:g.filter(a=>a.estado==="Muerto").length,con2:cg.length,pIng:avg(cg.map(a=>a.peso_ingreso)),pUlt:avg(cg.map(a=>a.ultimo_peso)),dias:avg(cg.map(a=>a.dias)),curso,real,kg:curso+real,gdp:avg(gd),efi:gd.length?100*gd.filter(x=>x>EF).length/gd.length:null,gd}}
+  return{ing:g.length,campo:c.length,egr:e.length,mu:g.filter(a=>a.estado==="Muerto").length,con2:cg.length,pIng:avg(cg.map(a=>a.peso_ingreso)),pUlt:avg(cg.map(a=>a.ultimo_peso)),dias:avg(cg.map(a=>a.dias)),diasCampo:avg(c.map(a=>a.dias_campo)),curso,real,kg:curso+real,gdp:avg(gd),efi:gd.length?100*gd.filter(x=>x>EF).length/gd.length:null,gd}}
 const by=(g,k)=>g.reduce((m,a)=>((m[a[k]]=m[a[k]]||[]).push(a),m),{});
 function kgProp(g){let k=0;Object.entries(by(g,"tropa")).forEach(([t,v])=>{const p=TR[t]?.pct;if(p!=null)k+=res(v).kg*p/100});return k}
+const addDays=(d,n)=>new Date(Date.parse(d+"T00:00:00Z")+Math.round(n)*864e5).toISOString().slice(0,10);
+const diff=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/864e5);
+function proyectar(g){ // fecha estimada de salida de cada animal en el campo (recría)
+  const obj=D.peso_objetivo,c=recria(g).filter(enCampo),gt={},fijo=sel.gdp?+sel.gdp:null;
+  Object.entries(by(recria(A),"tropa")).forEach(([t,v])=>{gt[t]=avg(v.map(a=>a.gdp_vida).filter(z=>z!=null))});
+  const gg=avg(recria(A).map(a=>a.gdp_vida).filter(z=>z!=null));
+  return c.map(a=>{const est=!fijo&&gt[a.tropa]==null,gdp=fijo||(gt[a.tropa]>0?gt[a.tropa]:gg);
+    if(a.ultimo_peso==null||!gdp||gdp<=0)return{...a,salida:null};
+    const falta=Math.max(0,obj-a.ultimo_peso),f=a.ultimo_peso>=obj?D.fecha_ref:addDays(a.fecha_ultimo_peso,falta/gdp),fs=f<D.fecha_ref?D.fecha_ref:f;
+    return{...a,gdpUsado:gdp,est,falta,salida:fs,diasTot:a.fecha_ingreso?diff(fs,a.fecha_ingreso):null,listo:a.ultimo_peso>=obj}})}
+const median=a=>{const s=a.filter(x=>x!=null).sort();return s.length?s[Math.floor((s.length-1)/2)]:null};
 
 const PAGES={
 campo(g){
-  const c=g.filter(enCampo),R=res(recria(g)),bc=by(c,"categoria"),cats=CATS.filter(k=>bc[k]);
-  kpis("k-campo",[["Stock total",nf(c.length),"Animales en el campo"],["Propietarios",nf(Object.keys(by(c,"propietario")).length),`${nf(Object.keys(by(recria(c),"tropa")).length)} tropas con animales`],
-    ["Kg producidos",nf(R.kg),"Recría, desde el ingreso"],["GDP recría",nf(R.gdp,3)+" kg/día","Promedio desde el ingreso"],["Eficiencia",pc(R.efi),"Animales con más de 600 g/día"]]);
-  donut("ch-cat","lg-cat",cats.map(k=>{const pw=avg(bc[k].map(a=>a.ultimo_peso));return[k,bc[k].length,colCat(k),pw!=null?(n=>`Peso promedio ${nf(pw,0)} kg · ${nf(n)} ${n===1?"propietario":"propietarios"}`)(Object.keys(by(bc[k],"propietario")).length):"Sin pesadas"]}),c.length,"Stock por categoría");
-  const bp=by(c,"propietario");vbars("ch-prop",Object.entries(bp).sort((a,b)=>b[1].length-a[1].length).map(([p,v])=>[p,v.length]),{multi:true,rot:true,h:320,unit:" animales",label:"Stock por propietario"});
-  const im={};g.forEach(a=>{if(a.fecha_ingreso){const k=a.fecha_ingreso.slice(0,7);im[k]=(im[k]||0)+1}});vbars("ch-ing",Object.entries(im).sort(),{fmt:mesLbl,unit:" cabezas",label:"Ingresos por mes"});
-  sesiones("ch-ses")},
-socios(g){
-  g=recria(g);const bp=by(g,"propietario"),R=res(g),kp=kgProp(g);
-  const rows=Object.entries(bp).map(([p,v])=>{const r=res(v),k=kgProp(v),pcs=[...new Set(Object.keys(by(v,"tropa")).map(t=>TR[t]?.pct).filter(x=>x!=null))];
-    return{p,tropas:Object.keys(by(v,"tropa")).length,ing:r.ing,campo:r.campo,mu:r.mu,real:r.real,curso:r.curso,kg:r.kg,pct:pcs.length?pcs.map(x=>x+"%").join(", "):"—",kp:k,kq:r.kg-k,gdp:r.gdp,efi:r.efi}}).sort((a,b)=>b.kg-a.kg);
-  kpis("k-socios",[["Kg producidos",nf(R.kg),"Recría filtrada"],["Kg realizados",nf(R.real),"Animales egresados"],["Kg en curso",nf(R.curso),"Animales en el campo"],["Parte propietarios",nf(kp)+" kg",R.kg?pc(100*kp/R.kg)+" del total":""],["Parte El Quebrachal",nf(R.kg-kp)+" kg",R.kg?pc(100*(R.kg-kp)/R.kg)+" del total":""]]);
-  stackH("ch-rep",rows.filter(r=>r.kg>0).map(r=>[r.p,[r.kp,r.kq]]),[["Parte del propietario",PAL[0]],["Parte de El Quebrachal",PAL[1]]],{inner:true,unit:" kg",l:160,label:"Reparto de kg por propietario"});
-  const tot={p:"Total",pct:"",gdp:R.gdp,efi:R.efi};["tropas","ing","campo","mu","real","curso","kg","kp","kq"].forEach(k=>tot[k]=rows.reduce((s,r)=>s+r[k],0));
-  table("tb-socios",[["p","Propietario"],["tropas","Tropas",1],["ing","Ingresados",1,nf],["campo","En campo",1,nf],["mu","Muertos",1,nf],["real","Kg realizados",1,nf],["curso","Kg en curso",1,nf],["kg","Kg producidos",1,nf],["pct","% propietario"],["kp","Kg propietario",1,nf],["kq","Kg El Quebrachal",1,nf],["gdp","GDP kg/día",1,v=>nf(v,3)],["efi","Eficiencia",1,v=>pc(v)]],rows,tot)},
+  const c=g.filter(enCampo),R=res(recria(g)),bc=by(c,"categoria"),cats=CATS.filter(k=>bc[k]),neg=recria(g).filter(a=>a.kg_vida!=null&&a.kg_vida<0).length;
+  kpis("k-campo",[["Stock total",nf(c.length),"Animales en el campo"],["Tropas",nf(Object.keys(by(recria(c),"tropa")).length),`De ${nf(Object.keys(by(c,"propietario")).length)} propietarios`],
+    ["Kg producidos",nf(R.kg),"Recría, desde el ingreso"],["GDP recría",nf(R.gdp,3)+" kg/día",`Eficiencia ${pc(R.efi)}`],["Días en el campo",nf(R.diasCampo),"Promedio de la recría"],["Ganancia negativa",nf(neg),neg?"Animales · ver en Tropas":"Ningún animal"]]);
+  donut("ch-cat","lg-cat",cats.map(k=>{const pw=avg(bc[k].map(a=>a.ultimo_peso)),n=Object.keys(by(bc[k],"propietario")).length;return[k,bc[k].length,colCat(k),pw!=null?`Peso promedio ${nf(pw)} kg · ${nf(n)} ${n===1?"propietario":"propietarios"}`:"Sin pesadas"]}),c.length,"Stock por categoría");
+  vbars("ch-prop",Object.entries(by(c,"propietario")).sort((a,b)=>b[1].length-a[1].length).map(([p,v])=>[p,v.length]),{multi:true,rot:true,h:320,unit:" animales",label:"Stock por propietario"});
+  vbars("ch-rodeo",Object.entries(by(c,"rodeo")).sort((a,b)=>b[1].length-a[1].length).map(([p,v])=>[p||"Sin rodeo",v.length]),{multi:true,unit:" animales",label:"Stock por rodeo"});
+  const im={};g.forEach(a=>{if(a.fecha_ingreso){const k=a.fecha_ingreso.slice(0,7);im[k]=(im[k]||0)+1}});vbars("ch-ing",Object.entries(im).sort(),{fmt:mesLbl,unit:" cabezas",label:"Ingresos por mes"})},
 tropas(g){
-  g=recria(g);const bt=by(g,"tropa");
-  const act=Object.entries(bt).filter(([t,v])=>v.some(enCampo)).map(([t,v])=>({t,r:res(v.filter(enCampo))})).filter(x=>x.r.con2>0&&x.r.gdp!=null).sort((a,b)=>b.r.gdp-a.r.gdp);
+  g=recria(g);const bt=by(g,"tropa"),ts=new Set(Object.keys(bt));
+  const cv=D.curvas.filter(c=>ts.has(c.tropa)&&c.tropa!=="Bandera"),series=Object.entries(by(cv,"tropa")).map(([t,v])=>({t,pts:v.map(p=>({x:p.dias_prom||0,y:p.peso_prom,n:p.n,f:fecha(p.fecha)+(p.hasta!==p.fecha?" a "+fecha(p.hasta):"")}))}));
+  $("keys-cur").innerHTML="";lineCurves("ch-cur",series,D.peso_objetivo);
+  const act=Object.entries(bt).filter(([t,v])=>v.some(enCampo)).map(([t,v])=>({t,r:res(v.filter(enCampo)),v:v.filter(enCampo)})).filter(x=>x.r.con2>0&&x.r.gdp!=null).sort((a,b)=>b.r.gdp-a.r.gdp);
   dumbbell("ch-db",act.map(x=>({t:x.t,ing:x.r.pIng,ult:x.r.pUlt,gdp:x.r.gdp,dias:x.r.dias,n:x.r.con2})));
-  boxV("ch-box",act.map(x=>[x.t,quart(x.r.gd)]),{rot:act.length>14,label:"Ganancia diaria por tropa"});
-  const pill=()=>{const s=document.createElement("span");s.className="pill";s.textContent="Sin animales en Insights";return s};
-  const rows=D.tropas.filter(t=>t.tropa!=="Bandera"&&(!sel.prop||t.propietario===sel.prop)).map(t=>{const v=bt[t.tropa]||[],r=res(v);
-    return{t:t.tropa,p:t.propietario,o:t.origen,v:t.vendedor,e:t.estado_llegada,f:v.map(a=>a.fecha_ingreso).filter(Boolean).sort()[0]||null,ex:t.cabezas_excel,ing:r.ing,campo:r.campo,mu:r.mu,egr:r.egr,pI:r.pIng,pU:r.pUlt,kg:r.kg,gdp:r.gdp,efi:r.efi,pct:t.pct_propietario,kp:t.pct_propietario!=null?r.kg*t.pct_propietario/100:null,
-      est:!v.length?"—":v.some(enCampo)?"Abierta":"Cerrada"}}).filter(r=>!(sel.cat||sel.camp)||r.ing>0);
-  table("tb-tropas",[["t","Tropa"],["p","Propietario"],["o","Origen"],["v","Vendedor"],["e","Estado llegada"],["est","Situación"],["f","Ingreso",0,fecha],["ex","Cab. tabla",1,nf],["ing","Cab. Insights",1,v=>v?nf(v):pill()],["campo","En campo",1,nf],["egr","Egresados",1,nf],["mu","Muertos",1,nf],["pI","Peso ing.",1,v=>nf(v,1)],["pU","Último peso",1,v=>nf(v,1)],["kg","Kg producidos",1,nf],["gdp","GDP kg/día",1,v=>nf(v,3)],["efi","Eficiencia",1,v=>pc(v)],["pct","% prop.",1,v=>v==null?"—":v+"%"],["kp","Kg propietario",1,nf]],rows)},
+  boxV("ch-box",act.map(x=>[x.t,quart(x.r.gd)]),{rot:act.length>10,label:"Ganancia diaria por tropa"});
+  const cvs=Object.entries(bt).map(([t,v])=>{const w=v.filter(enCampo).map(a=>a.ultimo_peso).filter(x=>x!=null);if(w.length<4)return null;const m=avg(w),sd=Math.sqrt(w.reduce((s,x)=>s+(x-m)**2,0)/(w.length-1));return[t,100*sd/m]}).filter(Boolean).sort((a,b)=>a[1]-b[1]);
+  vbars("ch-cv",cvs.map(r=>[r[0],Math.round(r[1]*10)/10]),{multi:true,rot:cvs.length>10,unit:" %",label:"Uniformidad por tropa"});
+  table("tb-neg",[["caravana","Caravana"],["tropa","Tropa"],["propietario","Propietario"],["peso_ingreso","Peso ingreso",1,v=>nf(v,1)],["ultimo_peso","Último peso",1,v=>nf(v,1)],["kg_vida","Kg ganados",1,v=>nf(v,1)],["gdp_vida","GDP kg/día",1,v=>nf(v,3)],["fecha_ultimo_peso","Última pesada",0,fecha]],g.filter(a=>a.kg_vida!=null&&a.kg_vida<0).sort((a,b)=>a.kg_vida-b.kg_vida),null,"Ningún animal con ganancia negativa")},
+proy(g){
+  const P=proyectar(g).filter(a=>a.salida),obj=D.peso_objetivo,hoy=D.fecha_ref,en90=addDays(hoy,90);
+  const listos=P.filter(a=>a.listo).length,pr=P.filter(a=>!a.listo&&a.salida<=en90).length;
+  kpis("k-proy",[["Peso objetivo",obj+" kg","Peso de salida"],["Ya llegaron",nf(listos),"Animales con el peso objetivo"],["Próximos 90 días",nf(pr),"Llegarían al objetivo"],["Salida típica",P.length?fecha(median(P.map(a=>a.salida))):"—","Mediana de la fecha estimada"],["Días al salir",nf(avg(P.map(a=>a.diasTot))),"Promedio de días totales en el campo"]]);
+  $("sub-proy").textContent=`Animales en el campo · fecha estimada en que llegan a ${obj} kg${sel.gdp?` ganando ${nf(+sel.gdp,1)} kg/día`:" con la ganancia diaria promedio de su tropa"}`;
+  const props=Object.keys(by(P,"propietario")).sort(),mm={},lim=addDays(hoy,730).slice(0,7);P.forEach(a=>{let k=a.salida.slice(0,7);if(k>lim)k="zz";(mm[k]=mm[k]||{})[a.propietario]=(mm[k][a.propietario]||0)+1});
+  $("keys-proy").innerHTML=props.map((p,i)=>`<span><i style="background:${PAL[i%PAL.length]}"></i>${esc(p)}</span>`).join("");
+  stackV("ch-proy",Object.keys(mm).sort().map(k=>[k==="zz"?"Más tarde":mesLbl(k+"-01"),props.map(p=>mm[k][p]||0)]),props.map((p,i)=>[p,PAL[i%PAL.length]]),{unit:" animales",label:"Animales que llegan al objetivo por mes"});
+  histMark("ch-hpeso",recria(g).filter(enCampo).map(a=>a.ultimo_peso),20,obj," animales");
+  const rows=Object.entries(by(P,"tropa")).map(([t,v])=>({t,p:v[0].propietario,n:v.length,peso:avg(v.map(a=>a.ultimo_peso)),gdp:avg(v.map(a=>a.gdpUsado)),falta:avg(v.map(a=>a.falta)),listos:v.filter(a=>a.listo).length,
+    sal:median(v.map(a=>a.salida)),dh:avg(v.map(a=>a.dias_campo)),dt:avg(v.map(a=>a.diasTot)),est:v.filter(a=>a.est).length})).sort((a,b)=>(a.sal||"").localeCompare(b.sal||""));
+  table("tb-proy",[["t","Tropa"],["p","Propietario"],["n","En campo",1,nf],["peso","Peso actual kg",1,v=>nf(v,1)],["gdp","GDP kg/día",1,v=>nf(v,3)],["falta","Faltan kg",1,v=>nf(v,1)],["listos","Ya listos",1,nf],["sal","Salida estimada",0,fecha],["dh","Días en campo hoy",1,nf],["dt","Días totales al salir",1,nf]],rows)},
 prod(g){
   const base=recria(g),cg=base.filter(a=>a.gdp_vida!=null&&a.peso_ingreso!=null),rz=[...new Set(cg.map(a=>a.raza))].sort();
   $("keys-sc").innerHTML=rz.map((r,i)=>`<span><i style="background:${PAL[i%PAL.length]};border-radius:50%"></i>${esc(r)}</span>`).join("");
-  const sc=scatter("ch-sc",cg.map(a=>({x:a.peso_ingreso,y:a.gdp_vida,g:a.raza,t:a.tropa})),rz);
+  const sc=scat("ch-sc",cg.map(a=>({x:a.peso_ingreso,y:a.gdp_vida,g:a.raza,t:a.tropa})),rz,{label:"Peso de ingreso contra ganancia diaria",sx:20,sy:.1,dy:1,xl:"Peso de ingreso (kg)",yl:"kg/día",tip:p=>`<b>${esc(p.t)}</b> · ${esc(p.g)}<br>Ingreso ${nf(p.x)} kg · ${nf(p.y,3)} kg/día`});
   $("sc-stat").textContent=sc?`Correlación: ${nf(sc.r,2)} · tendencia: ${nf(sc.b*100,3)} kg/día por cada 100 kg más de peso de ingreso · ${nf(sc.n)} animales`:"";
+  const tps=[...new Set(cg.map(a=>a.tropa))].sort();$("keys-dk").innerHTML=tps.map((t,i)=>`<span><i style="background:${PAL[i%PAL.length]};border-radius:50%"></i>${esc(t)}</span>`).join("");
+  scat("ch-dk",cg.filter(a=>a.dias!=null).map(a=>({x:a.dias,y:a.kg_vida,g:a.tropa,t:a.caravana||a.tropa})),tps,{label:"Días en el campo contra kilos ganados",sx:30,sy:20,xl:"Días entre la primera y la última pesada",yl:"kg ganados",tip:p=>`<b>${esc(p.t)}</b> · ${esc(p.g)}<br>${nf(p.x)} días · ${nf(p.y,1)} kg`});
   boxV("ch-raza",rz.map(r=>[r,quart(cg.filter(a=>a.raza===r).map(a=>a.gdp_vida))]),{label:"Ganancia diaria por raza"});
-  const og=by(cg.map(a=>({...a,o:TR[a.tropa]?.origen||"Sin dato"})),"o");hbars("ch-orig",Object.entries(og).map(([o,v])=>[o,avg(v.map(a=>a.gdp_vida)),v.length+" an."]).sort((a,b)=>b[1]-a[1]),{l:170,r:140,fv:v=>nf(v,3)+" kg/d"});
-  const vals=base.map(a=>a.peso_ingreso).filter(v=>v!=null);if(!vals.length)return empty("ch-hist","Sin datos");
-  const st=20,lo=Math.floor(Math.min(...vals)/st)*st,hi=Math.ceil((Math.max(...vals)+.01)/st)*st,bins=[];for(let v=lo;v<hi;v+=st)bins.push([`${v}–${v+st}`,vals.filter(x=>x>=v&&x<v+st).length]);vbars("ch-hist",bins,{unit:" animales"})},
+  const gb=(k)=>Object.entries(by(cg.map(a=>({...a,_k:TR[a.tropa]?.[k]||"Sin dato"})),"_k")).map(([o,v])=>[o,avg(v.map(a=>a.gdp_vida)),v.length+" an."]).sort((a,b)=>b[1]-a[1]);
+  hbars("ch-vend",gb("vendedor"),{l:170,r:140,fv:v=>nf(v,3)+" kg/d"});hbars("ch-orig",gb("origen"),{l:170,r:140,fv:v=>nf(v,3)+" kg/d"});
+  const vals=base.map(a=>a.peso_ingreso).filter(v=>v!=null);if(!vals.length)return empty("ch-hist","Sin datos");histMark("ch-hist",vals,20,null," animales")},
+socios(g){
+  g=recria(g);const bp=by(g,"propietario"),R=res(g),kp=kgProp(g);
+  const rows=Object.entries(bp).map(([p,v])=>{const r=res(v),k=kgProp(v),pcs=[...new Set(Object.keys(by(v,"tropa")).map(t=>TR[t]?.pct).filter(x=>x!=null))];
+    return{p,tropas:Object.keys(by(v,"tropa")).length,ing:r.ing,campo:r.campo,mu:r.mu,dias:r.diasCampo,real:r.real,curso:r.curso,kg:r.kg,pct:pcs.length?pcs.map(x=>x+"%").join(", "):"—",kp:k,kq:r.kg-k,gdp:r.gdp,efi:r.efi}}).sort((a,b)=>b.kg-a.kg);
+  kpis("k-socios",[["Kg producidos",nf(R.kg),"Recría filtrada"],["Kg realizados",nf(R.real),"Animales egresados"],["Kg en curso",nf(R.curso),"Animales en el campo"],["Parte propietarios",nf(kp)+" kg",R.kg?pc(100*kp/R.kg)+" del total":""],["Parte El Quebrachal",nf(R.kg-kp)+" kg",R.kg?pc(100*(R.kg-kp)/R.kg)+" del total":""]]);
+  stackH("ch-rep",rows.filter(r=>r.kg>0).map(r=>[r.p,[r.kp,r.kq]]),[["Parte del propietario",PAL[0]],["Parte de El Quebrachal",PAL[1]]],{inner:true,unit:" kg",l:160,label:"Reparto de kg por propietario"});
+  const tot={p:"Total",pct:"",gdp:R.gdp,efi:R.efi,dias:R.diasCampo};["tropas","ing","campo","mu","real","curso","kg","kp","kq"].forEach(k=>tot[k]=rows.reduce((s,r)=>s+r[k],0));
+  table("tb-socios",[["p","Propietario"],["tropas","Tropas",1],["ing","Ingresados",1,nf],["campo","En campo",1,nf],["mu","Muertos",1,nf],["dias","Días en campo",1,nf],["real","Kg realizados",1,nf],["curso","Kg en curso",1,nf],["kg","Kg producidos",1,nf],["pct","% propietario"],["kp","Kg propietario",1,nf],["kq","Kg El Quebrachal",1,nf],["gdp","GDP kg/día",1,v=>nf(v,3)],["efi","Eficiencia",1,v=>pc(v)]],rows,tot);
+  const bt=by(g,"tropa"),pill=()=>{const s=document.createElement("span");s.className="pill";s.textContent="Sin animales en Insights";return s};
+  const tr=D.tropas.filter(t=>t.tropa!=="Bandera"&&(!sel.prop||t.propietario===sel.prop)&&(!sel.tropa||t.tropa===sel.tropa)).map(t=>{const v=bt[t.tropa]||[],r=res(v);
+    return{t:t.tropa,p:t.propietario,o:t.origen,v:t.vendedor,e:t.estado_llegada,f:v.map(a=>a.fecha_ingreso).filter(Boolean).sort()[0]||null,dias:r.diasCampo,ex:t.cabezas_excel,ing:r.ing,campo:r.campo,mu:r.mu,egr:r.egr,pI:r.pIng,pU:r.pUlt,kg:r.kg,gdp:r.gdp,efi:r.efi,pct:t.pct_propietario,kp:t.pct_propietario!=null?r.kg*t.pct_propietario/100:null,
+      est:!v.length?"—":v.some(enCampo)?"Abierta":"Cerrada"}}).filter(r=>!(sel.cat||sel.camp)||r.ing>0);
+  table("tb-tropas",[["t","Tropa"],["p","Propietario"],["o","Origen"],["v","Vendedor"],["e","Estado llegada"],["est","Situación"],["f","Ingreso",0,fecha],["dias","Días en campo",1,nf],["ex","Cab. tabla",1,nf],["ing","Cab. Insights",1,v=>v?nf(v):pill()],["campo","En campo",1,nf],["egr","Egresados",1,nf],["mu","Muertos",1,nf],["pI","Peso ing.",1,v=>nf(v,1)],["pU","Último peso",1,v=>nf(v,1)],["kg","Kg producidos",1,nf],["gdp","GDP kg/día",1,v=>nf(v,3)],["efi","Eficiencia",1,v=>pc(v)],["pct","% prop.",1,v=>v==null?"—":v+"%"],["kp","Kg propietario",1,nf]],tr)},
 salidas(g){
   const mu=g.filter(a=>a.estado==="Muerto"),eg=g.filter(a=>a.estado==="Egresado");
   kpis("k-sal",[["Muertes",nf(mu.length),g.length?pc(100*mu.length/g.length)+" de los ingresados":""],["Egresos",nf(eg.length),"Ventas y traslados"],["Kg realizados",nf(eg.reduce((s,a)=>s+(a.kg_vida||0),0)),"De animales egresados"],["En el campo",nf(g.filter(enCampo).length),"Animales"]]);
@@ -381,33 +485,33 @@ salidas(g){
   vbars("ch-mm",Object.entries(mm).sort(),{fmt:mesLbl,color:"#D64550",unit:" muertes",vacio:"Sin muertes registradas"});hbars("ch-mc",Object.entries(mc).sort((a,b)=>b[1]-a[1]),{l:130,color:"#D64550",vacio:"Sin muertes registradas"});
   const rows=Object.entries(by(g,"tropa")).map(([t,v])=>{const r=res(v);return{t,p:TR[t]?.propietario||v[0].propietario,ing:r.ing,mu:r.mu,mort:r.ing?100*r.mu/r.ing:null,egr:r.egr,campo:r.campo,real:r.real}}).sort((a,b)=>a.p.localeCompare(b.p)||a.t.localeCompare(b.t));
   table("tb-sal",[["p","Propietario"],["t","Tropa"],["ing","Ingresados",1,nf],["mu","Muertos",1,nf],["mort","Mortandad",1,v=>pc(v)],["egr","Egresados",1,nf],["campo","En campo",1,nf],["real","Kg realizados",1,nf]],rows);
-  table("tb-mu",[["muerte_fecha","Fecha",0,fecha],["propietario","Propietario"],["tropa","Tropa"],["categoria","Categoría"],["muerte_causa","Causa"],["ultimo_peso","Último peso kg",1,v=>nf(v,1)]],mu.sort((a,b)=>(b.muerte_fecha||"").localeCompare(a.muerte_fecha||"")),null,"Sin muertes registradas")},
-control(){
+  table("tb-mu",[["muerte_fecha","Fecha",0,fecha],["propietario","Propietario"],["tropa","Tropa"],["categoria","Categoría"],["muerte_causa","Causa"],["ultimo_peso","Último peso kg",1,v=>nf(v,1)]],mu.sort((a,b)=>(b.muerte_fecha||"").localeCompare(a.muerte_fecha||"")),null,"Sin muertes registradas")}};
+function control(){
   const c=D.control,li=[];
   if(c.tropas_sin_animales.length)li.push(`<b>Tropas de la tabla sin animales en Insights:</b> ${esc(c.tropas_sin_animales.join(", "))}`);
   c.diferencias_cabezas.forEach(d=>li.push(`<b>${esc(d.tropa)}:</b> la tabla de tropas dice ${nf(d.excel)} cabezas y en Insights hay ${nf(d.insights)}`));
   if(c.tropas_no_en_excel.length)li.push(`<b>Orígenes en Insights que no están en la tabla de tropas:</b> ${esc(c.tropas_no_en_excel.join(", "))}`);
   if(c.sin_origen)li.push(`<b>${nf(c.sin_origen)} animales sin origen</b> (tropa): no se pueden asignar a un propietario`);
-  if(c.sin_pesadas)li.push(`<b>${nf(c.sin_pesadas)} animales de recría sin pesadas</b>`);
   if(c.una_sola_pesada)li.push(`<b>${nf(c.una_sola_pesada)} animales de recría con una sola pesada:</b> sin producción calculable todavía`);
-  $("ctrl").innerHTML=li.length?`<ul class="ctrl">${li.map(x=>"<li>"+x+"</li>").join("")}</ul>`:'<div class="empty">Todo coincide</div>'}};
-const TIT={campo:["Campo","Stock y producción del establecimiento"],socios:["Socios","Kilos producidos por propietario y su reparto"],tropas:["Tropas","Ingreso, peso actual y ganancia de cada tropa"],prod:["Productividad","Qué se asocia a una mayor ganancia diaria"],salidas:["Muertes y egresos","Lo que salió de cada tropa"],control:["Control de datos","Diferencias entre la tabla de tropas y lo cargado en Insights"]};
+  $("ctrl-sum").textContent=li.length?`⚠ Control de datos: ${li.length} ${li.length===1?"punto":"puntos"} a revisar en Insights`:"Control de datos: todo coincide";
+  $("ctrl").innerHTML=li.length?`<ul class="ctrl">${li.map(x=>"<li>"+x+"</li>").join("")}</ul>`:""}
 let cur="campo";
 function render(){PAGES[cur](filt())}
 function go(p){cur=p;document.querySelectorAll(".nav").forEach(b=>b.dataset.p===p?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-  document.querySelectorAll(".page").forEach(s=>s.hidden=s.id!=="p-"+p);
-  document.querySelector(".top .filters").style.display=["control"].includes(p)?"none":"flex";history.replaceState(null,"","#"+p);render()}
+  document.querySelectorAll(".page").forEach(s=>s.hidden=s.id!=="p-"+p);history.replaceState(null,"","#"+p);render()}
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>go(b.dataset.p));
 
 fetch("../quebrachal/datos.json?v="+Date.now()).then(r=>r.json()).then(d=>{
-  D=d;EF=d.eficiencia_umbral;TR={};d.tropas.forEach(t=>TR[t.tropa]={propietario:t.propietario,origen:t.origen,pct:t.pct_propietario});
+  D=d;EF=d.eficiencia_umbral;TR={};d.tropas.forEach(t=>TR[t.tropa]={propietario:t.propietario,origen:t.origen,vendedor:t.vendedor,pct:t.pct_propietario});
   A=d.animales.map(r=>Object.fromEntries(d.animales_campos.map((k,i)=>[k,r[i]])));A.forEach(a=>{if(!a.categoria)a.categoria="Sin categoría"});
   const cnt=by(A.filter(enCampo),"categoria");CATS=Object.keys(by(A,"categoria")).sort((a,b)=>(cnt[b]?.length||0)-(cnt[a]?.length||0));
   const opt=(id,vals,all,key)=>{const s=$(id);s.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join("");s.onchange=()=>{sel[key]=s.value;render()}};
-  opt("f-prop",[...new Set(A.map(a=>a.propietario))].sort(),"Todos","prop");opt("f-cat",CATS,"Todas","cat");opt("f-camp",[...new Set(A.map(a=>a.campana).filter(Boolean))].sort(),"Todas","camp");
+  opt("f-prop",[...new Set(A.map(a=>a.propietario))].sort(),"Todos","prop");opt("f-tropa",[...new Set(A.map(a=>a.tropa))].sort(),"Todas","tropa");opt("f-cat",CATS,"Todas","cat");opt("f-camp",[...new Set(A.map(a=>a.campana).filter(Boolean))].sort(),"Todas","camp");
   $("upd").textContent=`Actualizado ${fecha(d.generado.slice(0,10))} · ${d.generado.slice(11,16)} hs`;$("upd").title=`Última pesada registrada: ${fecha(d.datos_hasta)}`;
-  $("foot").textContent=`Fuente: Insights (${d.fuente_stock==="animals"?"animales, pesadas, muertes y egresos":"pesadas"}) y tabla de tropas de El Quebrachal. Definiciones según el glosario de Insights. Los % de reparto son supuestos.`;
-  const h=location.hash.slice(1);go(PAGES[h]?h:"campo")}).catch(e=>{$("upd").textContent="No se pudieron cargar los datos"});
+  $("foot").textContent=`Fuente: Insights (animales, pesadas, muertes y egresos) y tabla de tropas de El Quebrachal. Definiciones según el glosario de Insights. Los % de reparto son supuestos. Peso objetivo: ${d.peso_objetivo} kg.`;
+  $("f-gdp").onchange=e=>{sel.gdp=e.target.value;render()};
+  control();const h=location.hash.slice(1);go(PAGES[h]?h:"campo")}).catch(e=>{$("upd").textContent="No se pudieron cargar los datos"});
+
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>D&&render(),200)});
 </script>
 </body>

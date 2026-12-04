@@ -6,5 +6,6 @@
     "weighings",
     "deaths",
     "check-outs"
-  ]
+  ],
+  "peso_objetivo": 360
 }
