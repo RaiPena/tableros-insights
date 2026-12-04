@@ -6,10 +6,12 @@ on:
     branches: [main]
     paths:
       - "scripts/fetch_insights.py"
+      - "scripts/procesar_quebrachal.py"
       - "clientes/quebrachal.json"
       - ".github/workflows/datos-quebrachal.yml"
   schedule:
     - cron: "17 6 * * *"   # 03:17 hora argentina
+    - cron: "43 9 * * *"   # 06:43 hora argentina (respaldo si GitHub saltea la primera)
 
 permissions:
   contents: write
