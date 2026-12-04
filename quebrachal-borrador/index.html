@@ -137,6 +137,9 @@ details.glos dt{font-weight:500}
 
 .tbl-wrap{max-height:560px;overflow:auto}
 th{position:sticky;top:0;z-index:1}
+
+.vcenter{flex:1;display:flex;align-items:center}
+.vcenter .chart{width:100%}
 </style>
 </head>
 <body>
@@ -164,8 +167,8 @@ th{position:sticky;top:0;z-index:1}
     <div class="card"><div class="hd"><div><h3>Stock por categoría</h3><div class="sub">Animales en el campo</div></div></div><div class="donut"><div class="chart" id="ch-cat"></div><div class="lg" id="lg-cat"></div></div></div>
     <div class="card"><div class="hd"><div><h3>Stock por propietario</h3><div class="sub">Animales en el campo · cada propietario tiene siempre el mismo color</div></div></div><div class="chart" id="ch-prop"></div></div>
   </div>
-  <div class="grid">
-    <div class="card"><div class="hd"><div><h3>Stock por rodeo</h3><div class="sub">Animales en el campo</div></div></div><div class="chart" id="ch-rodeo"></div></div>
+  <div class="grid g-12">
+    <div class="card"><div class="hd"><div><h3>Stock por rodeo</h3><div class="sub">Animales en el campo</div></div></div><div class="vcenter"><div class="chart" id="ch-rodeo"></div></div></div>
     <div class="card"><div class="hd"><div><h3>Ingresos por mes</h3><div class="sub">Cabezas que entraron al campo</div></div>
       <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Cada barra son los animales que ingresaron ese mes, según su fecha de ingreso.</div></div></div><div class="chart" id="ch-ing"></div></div>
   </div>
@@ -177,7 +180,7 @@ th{position:sticky;top:0;z-index:1}
     <div class="keys" id="keys-cur"></div><div class="chart" id="ch-cur"></div></div>
   <div class="card"><div class="hd"><div><h3>Peso de ingreso y peso actual por tropa</h3><div class="sub">Tropas con animales en el campo · animales con 2 o más pesadas</div></div>
     <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Punto claro: peso promedio en la primera pesada. Punto oscuro: peso promedio en la última. La línea son los kilos ganados. A la derecha, ganancia diaria promedio y días entre pesadas.</div></div></div><div class="chart" id="ch-db"></div></div>
-  <div class="card"><div class="hd"><div><h3>Ganancia diaria por tropa</h3><div class="sub">kg/día desde el ingreso · en rojo, tropas con mediana por debajo de la del campo</div></div>
+  <div class="card"><div class="hd"><div><h3>Ganancia diaria por tropa</h3><div class="sub">kg/día desde el ingreso · ordenadas de mayor a menor ganancia promedio · en rojo, tropas cuya mediana queda por debajo de la del campo</div></div>
       <div class="info"><button aria-label="Cómo leerlo">i</button><div class="pop">Caja: el 50% central de los animales (1.er a 3.er cuartil). Raya: mediana. Bigotes: mínimo y máximo. Línea roja: 600 g/día (umbral de eficiencia).</div></div></div><div class="chart" id="ch-box"></div></div>
   <div class="card"><div class="hd"><div><h3>Animales con ganancia negativa</h3><div class="sub">Pesan hoy menos que en su primera pesada (GPVital negativo)</div></div></div><div class="tbl-wrap"><table id="tb-neg"></table></div></div>
 </section>
@@ -290,9 +293,9 @@ function vbars(id,rows,o={}){
 
 function hbars(id,rows,o={}){
   if(!rows.length)return empty(id,o.vacio||"Sin datos");
-  const row=28,m={t:4,r:o.r||70,b:o.ref!=null?18:4,l:o.l||150},H=m.t+m.b+row*rows.length,{box,W,s}=svg(id,H,o.label||""),max=Math.max(...rows.map(r=>r[1]))||1,iw=W-m.l-m.r;
+  const row=o.row||28,m={t:4,r:o.r||70,b:o.ref!=null?18:4,l:o.l||150},H=m.t+m.b+row*rows.length,{box,W,s}=svg(id,H,o.label||""),max=Math.max(...rows.map(r=>r[1]))||1,iw=W-m.l-m.r;
   rows.forEach((r,i)=>{const y=m.t+i*row,w=Math.max(iw*r[1]/max,2),n=r[0].length>24?r[0].slice(0,23)+"…":r[0],v=(o.fv?o.fv(r[1]):nf(r[1]))+(r[2]?` (${r[2]})`:"");
-    tx(s,m.l-10,y+row/2+4,n,{"text-anchor":"end"});tip(el("rect",{x:m.l,y:y+6,width:w,height:row-12,rx:4,fill:o.colorFn?o.colorFn(r,i):(o.color||PAL[0])},s),box,`<b>${esc(r[0])}</b>: ${esc(v)}`);
+    tx(s,m.l-10,y+row/2+4,n,{"text-anchor":"end"});tip(el("rect",{x:m.l,y:y+row*.2,width:w,height:row*.6,rx:4,fill:o.colorFn?o.colorFn(r,i):(o.color||PAL[0])},s),box,`<b>${esc(r[0])}</b>: ${esc(v)}`);
     tx(s,m.l+w+6,y+row/2+4,v,{style:"font-weight:500;fill:#374151"})});
   if(o.ref!=null){const xr=m.l+iw*o.ref/max;el("line",{x1:xr,x2:xr,y1:0,y2:H,stroke:"#374151","stroke-dasharray":"4 4"},s);tx(s,xr+4,H-2,o.refLbl||"",{style:"font-size:11px;fill:#374151"})}}
 
@@ -434,11 +437,11 @@ const PAGES={
 campo(g){
   const c=g.filter(enCampo),R=res(recria(g)),bc=by(c,"categoria"),cats=CATS.filter(k=>bc[k]),neg=recria(g).filter(a=>a.kg_vida!=null&&a.kg_vida<0).length;
   kpis("k-campo",[["Stock total",nf(c.length),"Animales en el campo"],["Tropas",nf(Object.keys(by(recria(c),"tropa")).length),`De ${nf(Object.keys(by(c,"propietario")).length)} propietarios`],
-    ["Kg producidos",nf(R.kg),"Recría, desde el ingreso"],["GDP recría",nf(R.gdp,3)+" kg/día",`Eficiencia ${pc(R.efi)}`],["Días en el campo",nf(R.diasCampo),"Promedio de la recría"],["Ganancia negativa",nf(neg),neg?"Animales · ver en Tropas":"Ningún animal"]]);
+    ["Kg producidos",nf(R.kg),"Recría, desde el ingreso"],["GDP recría",nf(R.gdp,3)+" kg/día",`Eficiencia ${pc(R.efi)}`],["Días en el campo",nf(R.diasCampo),"Promedio de la recría"],["Ganancia negativa",nf(neg),neg?"Animales · ver en Crecimiento":"Ningún animal"]]);
   donut("ch-cat","lg-cat",cats.map(k=>{const pw=avg(bc[k].map(a=>a.ultimo_peso)),n=Object.keys(by(bc[k],"propietario")).length;return[k,bc[k].length,colCat(k),pw!=null?`Peso promedio ${nf(pw)} kg · ${nf(n)} ${n===1?"propietario":"propietarios"}`:"Sin pesadas"]}),c.length,"Stock por categoría");
   let pr=Object.entries(by(c,"propietario")).sort((a,b)=>b[1].length-a[1].length).map(([p,v])=>[p,v.length]);if(pr.length>12){const o=pr.slice(11).reduce((t,r)=>t+r[1],0);pr=[...pr.slice(0,11),["Otros",o]]}
   hbars("ch-prop",pr,{l:170,colorFn:r=>pcol(r[0]),label:"Stock por propietario"});
-  hbars("ch-rodeo",Object.entries(by(c,"rodeo")).sort((a,b)=>b[1].length-a[1].length).map(([p,v])=>[p||"Sin rodeo",v.length]),{l:140,label:"Stock por rodeo"});
+  hbars("ch-rodeo",Object.entries(by(c,"rodeo")).sort((a,b)=>b[1].length-a[1].length).map(([p,v])=>[p||"Sin rodeo",v.length]),{l:140,row:(n=>Math.max(28,Math.min(64,220/n)))(Object.keys(by(c,"rodeo")).length),label:"Stock por rodeo"});
   const im={};g.forEach(a=>{if(a.fecha_ingreso){const k=a.fecha_ingreso.slice(0,7);im[k]=(im[k]||0)+1}});let ir=Object.entries(im).sort();
   if(ir.length>24){const q={};ir.forEach(([k,v])=>{const t=k.slice(0,4)+"-T"+(Math.floor((+k.slice(5,7)-1)/3)+1);q[t]=(q[t]||0)+v});vbars("ch-ing",Object.entries(q).sort(),{fmt:t=>t.slice(5)+" "+t.slice(2,4),unit:" cabezas",label:"Ingresos por trimestre"})}
   else vbars("ch-ing",ir,{fmt:mesLbl,unit:" cabezas",label:"Ingresos por mes"})},
