@@ -1,6 +1,6 @@
 {
  "cliente": "quebrachal",
- "bajado_utc": "2026-12-03T22:33:15.551186+00:00",
+ "bajado_utc": "2026-12-04T13:08:17.428113+00:00",
  "log": [
   {
    "tabla": "animals",
@@ -89,7 +89,7 @@
    "tabla": "animals",
    "pagina": 9,
    "status": 200,
-   "bytes": 213060,
+   "bytes": 213080,
    "content_type": "application/json"
   },
   {
@@ -117,7 +117,7 @@
    "tabla": "animals",
    "pagina": 13,
    "status": 200,
-   "bytes": 212570,
+   "bytes": 212700,
    "content_type": "application/json"
   },
   {
@@ -138,7 +138,7 @@
    "tabla": "animals",
    "pagina": 16,
    "status": 200,
-   "bytes": 213253,
+   "bytes": 213255,
    "content_type": "application/json"
   },
   {
@@ -212,7 +212,7 @@
    "tabla": "weighings",
    "pagina": 2,
    "status": 200,
-   "bytes": 149830,
+   "bytes": 149982,
    "content_type": "application/json"
   },
   {

@@ -16,7 +16,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -69,7 +69,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:31:00"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0098-70fe-aa79-c3678be84966",
@@ -85,7 +85,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -138,7 +138,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:33:47"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0120-702b-bc9a-ffac6cecc9e5",
@@ -154,7 +154,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -207,7 +207,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:35:34"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-019d-70c1-850b-1c279656a990",
@@ -223,7 +223,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -276,7 +276,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:36:42"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0212-71b3-a266-cd8c43f48fe4",
@@ -292,7 +292,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -345,7 +345,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:36:49"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0285-72b6-96d9-3b51968164d3",
@@ -361,7 +361,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -414,7 +414,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:36:56"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-02f5-72a5-a2aa-6e1fb38578ce",
@@ -430,7 +430,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -483,7 +483,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:35:58"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-036e-7035-93cd-e4da69af8c1a",
@@ -499,7 +499,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -552,7 +552,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:36:01"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-03fd-715c-9486-ee38052725fa",
@@ -568,7 +568,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -621,7 +621,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:36:05"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-049b-72c1-9740-943932476a30",
@@ -637,7 +637,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -690,7 +690,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:36:08"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0515-7112-8809-8d09726ad0f3",
@@ -706,7 +706,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -759,7 +759,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:36:11"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-05ae-71b9-86bc-a021afb98cbd",
@@ -775,7 +775,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -828,7 +828,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:36:15"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-062b-72f1-91ce-bfb51434c880",
@@ -844,7 +844,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -897,7 +897,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:37:03"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-06a1-7104-b6da-b0dc628e3abb",
@@ -913,7 +913,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -966,7 +966,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:37:10"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0723-7096-bc7c-573b121596e8",
@@ -982,7 +982,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1035,7 +1035,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:37:16"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-07c5-7299-995e-13a56b1d214e",
@@ -1051,7 +1051,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1104,7 +1104,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:37:23"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-085a-7156-b843-f420e3856a7c",
@@ -1120,7 +1120,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1173,7 +1173,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:37:30"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-08db-7386-9ddd-6a767f727726",
@@ -1189,7 +1189,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1242,7 +1242,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:37:38"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0942-7034-bcf0-19effdd74fe3",
@@ -1258,7 +1258,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1311,7 +1311,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:37:45"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-09b4-7281-9c4f-1aac4bcaf214",
@@ -1327,7 +1327,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1380,7 +1380,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:37:56"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0a24-701e-82f3-f182a642b5df",
@@ -1396,7 +1396,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1449,7 +1449,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:38:03"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0a91-723d-a56d-e9daa065c8fc",
@@ -1465,7 +1465,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1518,7 +1518,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:38:11"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0afe-715e-aac0-1a99a4e7e393",
@@ -1534,7 +1534,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1587,7 +1587,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:42:57"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0b74-7330-86bf-429665323c3d",
@@ -1603,7 +1603,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1656,7 +1656,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:43:09"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0bde-725c-874c-4a9ee7faeb1b",
@@ -1672,7 +1672,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1725,7 +1725,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:43:20"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0c51-7086-ac6d-3dca16a173ff",
@@ -1741,7 +1741,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1794,7 +1794,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:43:32"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0ca6-7230-9e38-e78180ce26c5",
@@ -1810,7 +1810,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1863,7 +1863,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:43:43"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0d07-73f8-a302-9803abdd0487",
@@ -1879,7 +1879,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -1932,7 +1932,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:43:54"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0d6a-7219-96cd-2fb5c8509ed3",
@@ -1948,7 +1948,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2001,7 +2001,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:44:06"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0dd6-7262-864d-b68763244ffe",
@@ -2017,7 +2017,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2070,7 +2070,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:44:17"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0e36-7241-b638-bfaac006ece2",
@@ -2086,7 +2086,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2139,7 +2139,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:44:28"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0e99-72fc-9ee6-3a8091703a3e",
@@ -2155,7 +2155,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2208,7 +2208,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:44:40"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0f04-7285-98e9-04a2fe950038",
@@ -2224,7 +2224,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2277,7 +2277,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:44:52"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0f75-7131-b689-8ade571be6fa",
@@ -2293,7 +2293,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2346,7 +2346,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:45:04"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-0fe0-703b-a4cc-5c28eb2c29d3",
@@ -2362,7 +2362,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2415,7 +2415,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:45:15"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-104a-705a-bde9-40c67e10743a",
@@ -2431,7 +2431,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2484,7 +2484,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:45:27"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-10b4-7278-8a07-c024a7ce5477",
@@ -2500,7 +2500,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2553,7 +2553,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:45:38"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-110d-733e-ad29-c2fd8e827940",
@@ -2569,7 +2569,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2622,7 +2622,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:45:50"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1164-729b-b89d-35e8914c52ff",
@@ -2638,7 +2638,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2691,7 +2691,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:46:02"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-11bb-72ce-bb37-a5686c0b171c",
@@ -2707,7 +2707,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2760,7 +2760,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:46:15"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1210-71bc-b307-644f6c8d9606",
@@ -2776,7 +2776,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2829,7 +2829,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:46:27"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-126a-72e1-ac74-d31a888552d9",
@@ -2845,7 +2845,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2898,7 +2898,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:46:38"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-12c4-72db-8028-009cd3871830",
@@ -2914,7 +2914,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -2967,7 +2967,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:46:50"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1329-728c-a020-eaceb6b07b7e",
@@ -2983,7 +2983,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3036,7 +3036,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:47:02"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1386-711b-a59e-2b7eb3841f56",
@@ -3052,7 +3052,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3105,7 +3105,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:47:14"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-13f2-70be-8138-86fd7f248647",
@@ -3121,7 +3121,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3174,7 +3174,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:47:25"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1462-7136-bee8-9c52bb9adf11",
@@ -3190,7 +3190,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3243,7 +3243,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:47:37"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-14c8-71fe-b607-b68befc7de73",
@@ -3259,7 +3259,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3312,7 +3312,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:47:48"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1533-70d5-801c-ffa417af3cf0",
@@ -3328,7 +3328,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3381,7 +3381,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:48:00"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-15a5-7088-997e-af0e7e043c2b",
@@ -3397,7 +3397,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3450,7 +3450,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:48:11"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1618-71c0-8a79-56e5ca2ea5f3",
@@ -3466,7 +3466,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3519,7 +3519,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:48:23"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1687-709c-8878-c2f8322e91a2",
@@ -3535,7 +3535,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3588,7 +3588,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:48:35"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-16ee-7172-86fe-90efe69365e4",
@@ -3604,7 +3604,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3657,7 +3657,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:48:47"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-174b-72ba-949e-373ec8fefd63",
@@ -3673,7 +3673,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3726,7 +3726,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:48:58"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-17a8-72bb-b1ed-c10fec8990f7",
@@ -3742,7 +3742,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3795,7 +3795,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:49:10"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1807-7032-8797-14a6e931d6be",
@@ -3811,7 +3811,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3864,7 +3864,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:49:21"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-186b-7095-a2c6-65f2801b80f6",
@@ -3880,7 +3880,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -3933,7 +3933,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:49:33"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-18cb-70b8-9ce8-2a04c0a23066",
@@ -3949,7 +3949,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4002,7 +4002,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:49:44"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1927-7008-b997-fb4bb2720632",
@@ -4018,7 +4018,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4071,7 +4071,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:49:55"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1990-72d2-9097-37e561cad3da",
@@ -4087,7 +4087,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4140,7 +4140,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:50:07"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-19f7-7126-82ce-95f47c49c090",
@@ -4156,7 +4156,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4209,7 +4209,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:50:19"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1a5f-7017-8880-569adda2367e",
@@ -4225,7 +4225,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4278,7 +4278,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:50:31"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1aca-7260-876c-6f9ecc00b1ae",
@@ -4294,7 +4294,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4347,7 +4347,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:50:42"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1b30-7025-baa9-35fb83b1d6b0",
@@ -4363,7 +4363,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IP-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4416,7 +4416,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 09:31:49"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1ba2-724a-a697-2b1b33a46fa0",
@@ -4432,7 +4432,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IP-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4485,7 +4485,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 09:31:58"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1c10-72b1-b509-d201ef4708f3",
@@ -4501,7 +4501,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "E-3",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-23 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4554,7 +4554,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 08:12:41"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1c7f-72d7-bf0c-b78fe4a9182a",
@@ -4639,7 +4639,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IG-4",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4692,7 +4692,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:30:16"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1d63-71c0-94ff-64d8313aba27",
@@ -4708,7 +4708,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IP-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4761,7 +4761,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 09:32:09"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1dce-7055-ba4b-75b408048b1a",
@@ -4777,7 +4777,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IG-4",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4830,7 +4830,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:30:26"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1e3d-721b-b347-1d56e0a2ce31",
@@ -4846,7 +4846,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-1",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-15 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4899,7 +4899,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:51:05"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-1e9e-715f-967b-cccd0446b2c5",
@@ -4914,8 +4914,8 @@
    "breed_description": "Braford",
    "color_id": 3,
    "color_description": "Otro",
-   "origin": "IG-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "origin": "IG-6",
+   "check_in_date": "2026-05-06 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -4968,7 +4968,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:30:38"
+   "sync_at": "2026-12-04 09:07:18"
   },
   {
    "id": "01a231d2-1f13-7256-8be4-f9cea91f3559",
@@ -4983,8 +4983,8 @@
    "breed_description": "Braford",
    "color_id": 3,
    "color_description": "Otro",
-   "origin": "IG-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "origin": "IG-6",
+   "check_in_date": "2026-05-06 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -5037,7 +5037,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:30:49"
+   "sync_at": "2026-12-04 09:07:07"
   },
   {
    "id": "01a231d2-1f8b-7145-97cd-78d0300f2bea",
@@ -5053,7 +5053,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IG-5",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-29 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -5106,7 +5106,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:30:59"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-2002-7384-895e-9bf9bd999bd3",
@@ -5122,7 +5122,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IP-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -5175,7 +5175,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 09:32:19"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-205d-71b4-8242-d9aa79830fb7",
@@ -5260,7 +5260,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IP-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -5313,7 +5313,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 09:33:05"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-2113-73fe-b53e-6af83ac122d5",
@@ -5329,7 +5329,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IG-4",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -5382,7 +5382,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:31:10"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-217a-7147-bed4-f8b4fc177174",
@@ -5398,7 +5398,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "E-3",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-23 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -5451,7 +5451,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 08:13:11"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-21e2-7234-b5c7-1937f21c87ec",
@@ -5467,7 +5467,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IP-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -5520,7 +5520,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 09:33:15"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-2247-7247-8f44-3c83641a11c6",
@@ -5536,7 +5536,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "EQ-1",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -5589,7 +5589,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 09:14:39"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-22b8-7110-8c4d-5addca592bc5",
@@ -5604,8 +5604,8 @@
    "breed_description": "Braford",
    "color_id": 3,
    "color_description": "Otro",
-   "origin": "IG-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "origin": "IG-6",
+   "check_in_date": "2026-05-06 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -5658,7 +5658,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:31:21"
+   "sync_at": "2026-12-04 09:06:55"
   },
   {
    "id": "01a231d2-2337-7222-9b06-febb4f099a8b",
@@ -5674,7 +5674,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-1",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-15 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -5727,7 +5727,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:51:16"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-23ae-7129-9987-5cf31a6ab88f",
@@ -5743,7 +5743,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IG-4",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -5796,7 +5796,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:31:32"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-242d-737c-9649-00234e51d8ea",
@@ -5880,8 +5880,8 @@
    "breed_description": "Braford",
    "color_id": 3,
    "color_description": "Otro",
-   "origin": "IG-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "origin": "IG-6",
+   "check_in_date": "2026-05-06 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -5934,7 +5934,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:31:43"
+   "sync_at": "2026-12-04 09:06:44"
   },
   {
    "id": "01a231d2-24f9-7322-9ede-48c046550363",
@@ -5950,7 +5950,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IG-4",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -6003,7 +6003,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:31:54"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-255c-716a-8d71-b2d4cb45683c",
@@ -6019,7 +6019,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IG-4",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -6072,7 +6072,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:32:04"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-25c8-7391-a817-9c87453accd5",
@@ -6087,8 +6087,8 @@
    "breed_description": "Braford",
    "color_id": 3,
    "color_description": "Otro",
-   "origin": "IG-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "origin": "IG-6",
+   "check_in_date": "2026-05-06 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -6141,7 +6141,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:32:15"
+   "sync_at": "2026-12-04 09:06:33"
   },
   {
    "id": "01a231d2-262c-71cd-9a8a-69aa5481f108",
@@ -6157,7 +6157,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IG-4",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -6210,7 +6210,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:32:26"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-268e-70c8-ba87-2c12de980aa5",
@@ -6226,7 +6226,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "E-3",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-23 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -6279,7 +6279,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 08:13:31"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-26ea-7126-8186-45bb275de6af",
@@ -6295,7 +6295,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-1",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-15 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -6348,7 +6348,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:51:28"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-2748-72d2-b29a-107320752ba4",
@@ -6364,7 +6364,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IG-5",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-29 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -6417,7 +6417,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:32:37"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-27ac-715b-9d3f-a91384819550",
@@ -6433,7 +6433,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IG-5",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-29 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -6486,7 +6486,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:32:47"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-280c-71e0-8d0f-b81cf587f7d4",
@@ -6502,7 +6502,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "EQ-1",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-11-04 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -6555,7 +6555,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 09:14:49"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-2870-7096-8483-e08dbe3a2e0b",
@@ -6571,7 +6571,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IP-2",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-22 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -6624,7 +6624,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 09:33:25"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-28d9-70fb-9115-2a9d38fe29a6",
@@ -6709,7 +6709,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "Q-1",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-15 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -6762,7 +6762,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-02 14:51:40"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-2994-70ca-a5be-f9009083db00",
@@ -6778,7 +6778,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "E-3",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-23 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -6831,7 +6831,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 08:13:51"
+   "sync_at": "2026-12-03 19:03:28"
   },
   {
    "id": "01a231d2-29f3-73f5-a00a-e7caa51ed0bc",
@@ -6847,7 +6847,7 @@
    "color_id": 3,
    "color_description": "Otro",
    "origin": "IG-5",
-   "check_in_date": "2026-12-01 00:00:00",
+   "check_in_date": "2026-05-29 00:00:00",
    "check_in_type_id": 1,
    "check_in_type_description": "Compra",
    "check_out_type_id": null,
@@ -6900,7 +6900,7 @@
    "average_daily_gain_days": null,
    "average_daily_gain": null,
    "alerts": [],
-   "sync_at": "2026-12-03 11:32:58"
+   "sync_at": "2026-12-03 19:03:28"
   }
  ],
  "meta": {
