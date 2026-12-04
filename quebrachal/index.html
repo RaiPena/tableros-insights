@@ -73,26 +73,73 @@ details.glos dt{font-weight:500}
  .side{width:auto;height:auto;position:sticky;top:0;z-index:20;flex-direction:row;overflow-x:auto;padding:8px;gap:4px;border-right:0;border-bottom:1px solid var(--line)}
  .brand,.side .upd{display:none}.nav{width:auto;white-space:nowrap;padding:8px 12px}
  .hero{padding:18px 16px 64px}.wrap{padding:0 14px 24px}}
+
+.main{min-width:0}
+.hero .upd{font-size:12px;opacity:.85;margin-top:2px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:rgba(255,255,255,.18);padding:4px;border-radius:12px;margin-top:14px}
+.seg .nav{width:auto;padding:8px 14px;border-radius:9px;color:#fff;font:500 13.5px Roboto,sans-serif;background:none;border:0;cursor:pointer}
+.seg .nav:hover{background:rgba(255,255,255,.14)}
+.seg .nav[aria-current=page]{background:#fff;color:var(--blue)}
+.card h3{font-size:17px;font-weight:700}
+.kpi .lbl{font-size:13px;letter-spacing:.2px}
+.chart text{fill:#6B7280;font-size:11.5px}
+@media (max-width:900px){.seg{display:flex;flex-wrap:nowrap;overflow-x:auto}.seg .nav{white-space:nowrap}}
+
+.top{background:#fff;border-radius:14px;margin:16px 28px 0;padding:10px 12px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top .seg{margin:0;background:#F1F3F6}
+.top .seg .nav{color:#4B5563}
+.top .seg .nav:hover{background:#E7EAEE}
+.top .seg .nav[aria-current=page]{background:#fff;color:var(--blue);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.chip{font-size:12px;color:#4B5563;background:#F1F3F6;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.top .filters{margin-top:10px;padding-top:10px;border-top:1px solid #F0F2F5}
+.top .filters label{background:#F1F3F6;color:#4B5563}
+.top .filters select{background:#fff;border:1px solid #E5E7EB}
+.wrap{margin-top:16px;max-width:none}
+.g-12{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+@media (max-width:1000px){.g-12{grid-template-columns:1fr}.top{margin:10px 12px 0}}
+
+.top .seg{background:var(--blue)}
+.top .seg .nav{color:#fff}
+.top .seg .nav:hover{background:rgba(255,255,255,.16)}
+.top .seg .nav[aria-current=page]{background:#fff;color:var(--blue);box-shadow:0 1px 2px rgba(16,24,40,.15)}
+
+/* Pestañas estilo Chrome */
+.top{padding:0;overflow:hidden}
+.toprow{background:var(--blue);padding:10px 14px 0;align-items:flex-end}
+.top .seg{background:transparent;padding:0;gap:2px;border-radius:0;margin:0}
+.top .seg .nav{color:#fff;border-radius:12px 12px 0 0;padding:11px 22px;position:relative;font-weight:500}
+.top .seg .nav:hover{background:rgba(255,255,255,.14)}
+.top .seg .nav[aria-current=page]{background:#fff;color:var(--blue);box-shadow:none}
+.top .seg .nav[aria-current=page]::before,.top .seg .nav[aria-current=page]::after{content:"";position:absolute;bottom:0;width:12px;height:12px;background:transparent}
+.top .seg .nav[aria-current=page]::before{left:-12px;border-bottom-right-radius:12px;box-shadow:6px 6px 0 6px #fff}
+.top .seg .nav[aria-current=page]::after{right:-12px;border-bottom-left-radius:12px;box-shadow:-6px 6px 0 6px #fff}
+.top .seg .nav:not([aria-current=page])+.nav:not([aria-current=page])::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:1px;background:rgba(255,255,255,.35)}
+.chip{margin-bottom:10px;background:rgba(255,255,255,.18);color:#fff}
+.top .filters{border-top:0;margin:0;padding:12px 14px}
+
+/* Dona adaptable: ocupa la tarjeta y la leyenda suma % y peso promedio */
+.g-12>.card{display:flex;flex-direction:column}
+.g-12 .donut{flex:1;justify-content:center;gap:clamp(16px,4%,40px)}
+.g-12 .donut .chart{width:clamp(170px,42%,290px)}
+.lg{max-width:360px}
+.lg .row{display:grid;grid-template-columns:12px 1fr auto auto;gap:6px 12px;align-items:center;font-size:14px}
+.lg .row .dot{width:10px;height:10px;border-radius:50%}
+.lg .row .n{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.lg .row .p{color:var(--muted);text-align:right;min-width:52px;font-variant-numeric:tabular-nums}
+.lg .row .x{grid-column:2/5;font-size:12px;color:var(--muted);margin-top:-4px}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="side" aria-label="Secciones">
-  <div class="brand"><i>Q</i>El Quebrachal</div>
-  <button class="nav" data-p="campo"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Campo</button>
-  <button class="nav" data-p="socios"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.8-.2 4.8 1.6 5.5 4.4"/></svg>Socios</button>
-  <button class="nav" data-p="tropas"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Tropas</button>
-  <button class="nav" data-p="prod"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Productividad</button>
-  <button class="nav" data-p="salidas"><svg viewBox="0 0 24 24"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5"/><path d="M10 16l4-4-4-4M14 12H3"/></svg>Muertes y egresos</button>
-  <button class="nav" data-p="vacas"><svg viewBox="0 0 24 24"><ellipse cx="9" cy="12" rx="5" ry="8"/><ellipse cx="15" cy="12" rx="5" ry="8"/></svg>Vacas</button>
-  <button class="nav" data-p="control"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Datos a corregir</button>
-  <div class="upd" id="upd"></div>
-</aside>
-
 <div class="main">
-<header class="hero">
-  <h1 id="titulo">Campo</h1>
-  <p id="bajada">El Quebrachal · stock y producción</p>
+<header class="top">
+  <div class="toprow">
+    <nav class="seg" aria-label="Secciones">
+      <button class="nav" data-p="campo">Resumen</button><button class="nav" data-p="socios">Socios</button><button class="nav" data-p="tropas">Tropas</button><button class="nav" data-p="prod">Productividad</button><button class="nav" data-p="salidas">Muertes y egresos</button><button class="nav" data-p="control">Control de datos</button>
+    </nav>
+    <span class="chip" id="upd"></span>
+  </div>
   <div class="filters">
     <label>Propietario <select id="f-prop"></select></label>
     <label>Categoría <select id="f-cat"></select></label>
@@ -103,9 +150,9 @@ details.glos dt{font-weight:500}
 <main class="wrap">
 <section class="page" id="p-campo">
   <div class="kpis" id="k-campo"></div>
-  <div class="grid">
+  <div class="grid g-12">
     <div class="card"><div class="hd"><div><h3>Stock por categoría</h3><div class="sub">Animales en el campo</div></div></div><div class="donut"><div class="chart" id="ch-cat"></div><div class="lg" id="lg-cat"></div></div></div>
-    <div class="card"><div class="hd"><div><h3>Stock por propietario</h3><div class="sub">Animales en el campo, por categoría</div></div></div><div class="keys" id="keys-prop"></div><div class="chart" id="ch-prop"></div></div>
+    <div class="card"><div class="hd"><div><h3>Stock por propietario</h3><div class="sub">Animales en el campo</div></div></div><div class="chart" id="ch-prop"></div></div>
   </div>
   <div class="grid">
     <div class="card"><div class="hd"><div><h3>Ingresos por mes</h3><div class="sub">Cabezas que entraron al campo</div></div>
@@ -155,11 +202,6 @@ details.glos dt{font-weight:500}
   <div class="card"><div class="hd"><div><h3>Detalle de muertes</h3></div></div><div class="tbl-wrap"><table id="tb-mu"></table></div></div>
 </section>
 
-<section class="page" id="p-vacas" hidden>
-  <div class="kpis" id="k-vacas"></div>
-  <div class="card"><div class="hd"><div><h3>Peso de las vacas</h3><div class="sub" id="sub-vacas"></div></div></div><div class="chart" id="ch-hv"></div></div>
-</section>
-
 <section class="page" id="p-control" hidden>
   <div class="card"><div class="hd"><div><h3>Diferencias entre la tabla de tropas y Insights</h3><div class="sub">Corregir en la plataforma para que los números den bien</div></div></div><div id="ctrl"></div></div>
 </section>
@@ -176,7 +218,6 @@ details.glos dt{font-weight:500}
 </dl></details>
 <div class="foot" id="foot"></div>
 </main>
-</div>
 </div>
 
 <script>
@@ -203,21 +244,22 @@ const colCat=c=>PAL[CATS.indexOf(c)%PAL.length];
 
 function donut(id,lgId,rows,center,lbl){
   const box=$(id);box.innerHTML="";const tot=rows.reduce((s,r)=>s+r[1],0);if(!tot){empty(id,"Sin animales");$(lgId).innerHTML="";return}
-  const S=200,R=92,r0=64,c=S/2,s=el("svg",{viewBox:`0 0 ${S} ${S}`,role:"img","aria-label":lbl},box);let a=-Math.PI/2;
+  const S=200,R=94,r0=58,c=S/2,s=el("svg",{viewBox:`0 0 ${S} ${S}`,role:"img","aria-label":lbl,style:"width:100%;height:auto"},box);let a=-Math.PI/2;
   rows.forEach(row=>{const f=row[1]/tot;if(!f)return;const a2=a+f*2*Math.PI-(f<1?.012:0),L=(a2-a)>Math.PI?1:0,P=(g,rr)=>[c+rr*Math.cos(g),c+rr*Math.sin(g)];
     const[x1,y1]=P(a,R),[x2,y2]=P(a2,R),[x3,y3]=P(a2,r0),[x4,y4]=P(a,r0);
     const p=f>=1?el("circle",{cx:c,cy:c,r:(R+r0)/2,fill:"none",stroke:row[2],"stroke-width":R-r0},s):el("path",{d:`M${x1},${y1}A${R},${R} 0 ${L} 1 ${x2},${y2}L${x3},${y3}A${r0},${r0} 0 ${L} 0 ${x4},${y4}Z`,fill:row[2]},s);
     tip(p,box,`<b>${esc(row[0])}</b>: ${nf(row[1])} (${pc(100*row[1]/tot)})`);a+=f*2*Math.PI});
   tx(s,c,c+5,nf(center),{"text-anchor":"middle",style:"font-size:26px;font-weight:700;fill:#1F2933"});tx(s,c,c+24,"TOTAL",{"text-anchor":"middle",style:"font-size:10px;fill:#6B7280;letter-spacing:.5px"});
-  $(lgId).innerHTML=rows.map(r=>`<div class="it"><span class="dot" style="background:${r[2]}"></span><span>${esc(r[0])}</span><span class="n">${nf(r[1])}</span></div>`).join("")}
+  $(lgId).innerHTML=rows.map(r=>`<div class="row"><span class="dot" style="background:${r[2]}"></span><span>${esc(r[0])}</span><span class="n">${nf(r[1])}</span><span class="p">${pc(100*r[1]/tot)}</span>${r[3]?`<span class="x">${esc(r[3])}</span>`:""}</div>`).join("")}
 
 function vbars(id,rows,o={}){
   if(!rows.length)return empty(id,o.vacio||"Sin datos");
-  const H=o.h||230,{box,W,s}=svg(id,H,o.label||""),m={t:22,r:8,b:30,l:44},iw=W-m.l-m.r,ih=H-m.t-m.b,max=niceMax(Math.max(...rows.map(r=>r[1]))),bw=iw/rows.length;
+  const H=o.h||230,{box,W,s}=svg(id,H,o.label||""),m={t:22,r:8,b:o.rot?96:30,l:56},iw=W-m.l-m.r,ih=H-m.t-m.b,max=niceMax(Math.max(...rows.map(r=>r[1]))),bw=iw/rows.length;
   for(let k=0;k<=4;k++){const v=max*k/4,y=m.t+ih-ih*v/max;el("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:"#EEF0F3"},s);tx(s,m.l-8,y+4,nf(v),{"text-anchor":"end"})}
   rows.forEach((r,i)=>{const h=ih*r[1]/max,x=m.l+i*bw+bw*.16,w=bw*.68,y=m.t+ih-h,lb=o.fmt?o.fmt(r[0]):r[0];
-    tip(el("rect",{x,y,width:w,height:Math.max(h,1),rx:4,fill:o.color||PAL[0]},s),box,`<b>${esc(lb)}</b>: ${nf(r[1])}${o.unit||""}`);
-    tx(s,x+w/2,y-6,nf(r[1]),{"text-anchor":"middle",style:"font-weight:500;fill:#374151"});tx(s,x+w/2,H-m.b+16,lb,{"text-anchor":"middle"})})}
+    tip(el("rect",{x,y,width:w,height:Math.max(h,1),rx:3,fill:o.color||(o.multi?PAL[i%PAL.length]:PAL[0])},s),box,`<b>${esc(lb)}</b>: ${nf(r[1])}${o.unit||""}`);
+    if(o.labels!==false)tx(s,x+w/2,y-6,nf(r[1]),{"text-anchor":"middle",style:"font-weight:500;fill:#374151"});
+    if(o.rot)tx(s,x+w/2,H-m.b+12,lb,{"text-anchor":"end",transform:`rotate(-35 ${x+w/2} ${H-m.b+12})`});else tx(s,x+w/2,H-m.b+16,lb,{"text-anchor":"middle"})})}
 
 function hbars(id,rows,o={}){
   if(!rows.length)return empty(id,o.vacio||"Sin datos");
@@ -299,11 +341,10 @@ function kgProp(g){let k=0;Object.entries(by(g,"tropa")).forEach(([t,v])=>{const
 const PAGES={
 campo(g){
   const c=g.filter(enCampo),R=res(recria(g)),bc=by(c,"categoria"),cats=CATS.filter(k=>bc[k]);
-  kpis("k-campo",[["Stock total",nf(c.length),"Animales en el campo"],...cats.slice(0,3).map(k=>[k,nf(bc[k].length),pc(100*bc[k].length/c.length)+" del stock"]),
-    ["Kg producidos",nf(R.kg),"Recría, desde el ingreso"],["GDP recría",nf(R.gdp,3)+" kg/día",`Eficiencia ${pc(R.efi)}`]]);
-  donut("ch-cat","lg-cat",cats.map(k=>[k,bc[k].length,colCat(k)]),c.length,"Stock por categoría");
-  $("keys-prop").innerHTML=cats.map(k=>`<span><i style="background:${colCat(k)}"></i>${esc(k)}</span>`).join("");
-  const bp=by(c,"propietario");stackH("ch-prop",Object.entries(bp).sort((a,b)=>b[1].length-a[1].length).map(([p,v])=>[p,cats.map(k=>v.filter(a=>a.categoria===k).length)]),cats.map(k=>[k,colCat(k)]),{l:160,label:"Stock por propietario"});
+  kpis("k-campo",[["Stock total",nf(c.length),"Animales en el campo"],["Propietarios",nf(Object.keys(by(c,"propietario")).length),`${nf(Object.keys(by(recria(c),"tropa")).length)} tropas con animales`],
+    ["Kg producidos",nf(R.kg),"Recría, desde el ingreso"],["GDP recría",nf(R.gdp,3)+" kg/día","Promedio desde el ingreso"],["Eficiencia",pc(R.efi),"Animales con más de 600 g/día"]]);
+  donut("ch-cat","lg-cat",cats.map(k=>{const pw=avg(bc[k].map(a=>a.ultimo_peso));return[k,bc[k].length,colCat(k),pw!=null?(n=>`Peso promedio ${nf(pw,0)} kg · ${nf(n)} ${n===1?"propietario":"propietarios"}`)(Object.keys(by(bc[k],"propietario")).length):"Sin pesadas"]}),c.length,"Stock por categoría");
+  const bp=by(c,"propietario");vbars("ch-prop",Object.entries(bp).sort((a,b)=>b[1].length-a[1].length).map(([p,v])=>[p,v.length]),{multi:true,rot:true,h:320,unit:" animales",label:"Stock por propietario"});
   const im={};g.forEach(a=>{if(a.fecha_ingreso){const k=a.fecha_ingreso.slice(0,7);im[k]=(im[k]||0)+1}});vbars("ch-ing",Object.entries(im).sort(),{fmt:mesLbl,unit:" cabezas",label:"Ingresos por mes"});
   sesiones("ch-ses")},
 socios(g){
@@ -341,11 +382,6 @@ salidas(g){
   const rows=Object.entries(by(g,"tropa")).map(([t,v])=>{const r=res(v);return{t,p:TR[t]?.propietario||v[0].propietario,ing:r.ing,mu:r.mu,mort:r.ing?100*r.mu/r.ing:null,egr:r.egr,campo:r.campo,real:r.real}}).sort((a,b)=>a.p.localeCompare(b.p)||a.t.localeCompare(b.t));
   table("tb-sal",[["p","Propietario"],["t","Tropa"],["ing","Ingresados",1,nf],["mu","Muertos",1,nf],["mort","Mortandad",1,v=>pc(v)],["egr","Egresados",1,nf],["campo","En campo",1,nf],["real","Kg realizados",1,nf]],rows);
   table("tb-mu",[["muerte_fecha","Fecha",0,fecha],["propietario","Propietario"],["tropa","Tropa"],["categoria","Categoría"],["muerte_causa","Causa"],["ultimo_peso","Último peso kg",1,v=>nf(v,1)]],mu.sort((a,b)=>(b.muerte_fecha||"").localeCompare(a.muerte_fecha||"")),null,"Sin muertes registradas")},
-vacas(){
-  const v=A.filter(a=>a.tropa==="Bandera"),c=v.filter(enCampo),p=c.map(a=>a.ultimo_peso).filter(x=>x!=null),f=c.map(a=>a.fecha_ultimo_peso).filter(Boolean).sort().at(-1);
-  kpis("k-vacas",[["Vacas en campo",nf(c.length),"Origen Bandera"],["Peso promedio",p.length?nf(avg(p),1)+" kg":"—",f?"Última pesada "+fecha(f):"Sin pesadas"],["Pesadas",nf(p.length),"Vacas con al menos un peso"]]);
-  $("sub-vacas").textContent=`Último peso de cada vaca · ${nf(p.length)} vacas`;
-  if(!p.length)return empty("ch-hv","Sin pesadas");const st=25,lo=Math.floor(Math.min(...p)/st)*st,hi=Math.ceil((Math.max(...p)+.01)/st)*st,b=[];for(let x=lo;x<hi;x+=st)b.push([`${x}–${x+st}`,p.filter(y=>y>=x&&y<x+st).length]);vbars("ch-hv",b,{unit:" vacas"})},
 control(){
   const c=D.control,li=[];
   if(c.tropas_sin_animales.length)li.push(`<b>Tropas de la tabla sin animales en Insights:</b> ${esc(c.tropas_sin_animales.join(", "))}`);
@@ -355,12 +391,12 @@ control(){
   if(c.sin_pesadas)li.push(`<b>${nf(c.sin_pesadas)} animales de recría sin pesadas</b>`);
   if(c.una_sola_pesada)li.push(`<b>${nf(c.una_sola_pesada)} animales de recría con una sola pesada:</b> sin producción calculable todavía`);
   $("ctrl").innerHTML=li.length?`<ul class="ctrl">${li.map(x=>"<li>"+x+"</li>").join("")}</ul>`:'<div class="empty">Todo coincide</div>'}};
-const TIT={campo:["Campo","Stock y producción del establecimiento"],socios:["Socios","Kilos producidos por propietario y su reparto"],tropas:["Tropas","Ingreso, peso actual y ganancia de cada tropa"],prod:["Productividad","Qué se asocia a una mayor ganancia diaria"],salidas:["Muertes y egresos","Lo que salió de cada tropa"],vacas:["Vacas","Rodeo de cría propio"],control:["Datos a corregir","Diferencias a revisar en Insights"]};
+const TIT={campo:["Campo","Stock y producción del establecimiento"],socios:["Socios","Kilos producidos por propietario y su reparto"],tropas:["Tropas","Ingreso, peso actual y ganancia de cada tropa"],prod:["Productividad","Qué se asocia a una mayor ganancia diaria"],salidas:["Muertes y egresos","Lo que salió de cada tropa"],control:["Control de datos","Diferencias entre la tabla de tropas y lo cargado en Insights"]};
 let cur="campo";
 function render(){PAGES[cur](filt())}
 function go(p){cur=p;document.querySelectorAll(".nav").forEach(b=>b.dataset.p===p?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-  document.querySelectorAll(".page").forEach(s=>s.hidden=s.id!=="p-"+p);$("titulo").textContent=TIT[p][0];$("bajada").textContent=TIT[p][1];
-  document.querySelector(".filters").style.display=["vacas","control"].includes(p)?"none":"flex";history.replaceState(null,"","#"+p);render()}
+  document.querySelectorAll(".page").forEach(s=>s.hidden=s.id!=="p-"+p);
+  document.querySelector(".top .filters").style.display=["control"].includes(p)?"none":"flex";history.replaceState(null,"","#"+p);render()}
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>go(b.dataset.p));
 
 fetch("datos.json?v="+Date.now()).then(r=>r.json()).then(d=>{
@@ -369,9 +405,9 @@ fetch("datos.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   const cnt=by(A.filter(enCampo),"categoria");CATS=Object.keys(by(A,"categoria")).sort((a,b)=>(cnt[b]?.length||0)-(cnt[a]?.length||0));
   const opt=(id,vals,all,key)=>{const s=$(id);s.innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join("");s.onchange=()=>{sel[key]=s.value;render()}};
   opt("f-prop",[...new Set(A.map(a=>a.propietario))].sort(),"Todos","prop");opt("f-cat",CATS,"Todas","cat");opt("f-camp",[...new Set(A.map(a=>a.campana).filter(Boolean))].sort(),"Todas","camp");
-  $("upd").innerHTML=`Datos al ${fecha(d.datos_hasta)}<br>Actualizado ${fecha(d.generado.slice(0,10))} ${d.generado.slice(11,16)} hs`;
+  $("upd").textContent=`Actualizado ${fecha(d.generado.slice(0,10))} · ${d.generado.slice(11,16)} hs`;$("upd").title=`Última pesada registrada: ${fecha(d.datos_hasta)}`;
   $("foot").textContent=`Fuente: Insights (${d.fuente_stock==="animals"?"animales, pesadas, muertes y egresos":"pesadas"}) y tabla de tropas de El Quebrachal. Definiciones según el glosario de Insights. Los % de reparto son supuestos.`;
-  const h=location.hash.slice(1);go(PAGES[h]?h:"campo")}).catch(e=>{$("bajada").textContent="No se pudieron cargar los datos ("+e.message+")"});
+  const h=location.hash.slice(1);go(PAGES[h]?h:"campo")}).catch(e=>{$("upd").textContent="No se pudieron cargar los datos"});
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>D&&render(),200)});
 </script>
 </body>
