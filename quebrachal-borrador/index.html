@@ -103,6 +103,31 @@ details.glos dt{font-weight:500}
 .top .seg .nav{color:#fff}
 .top .seg .nav:hover{background:rgba(255,255,255,.16)}
 .top .seg .nav[aria-current=page]{background:#fff;color:var(--blue);box-shadow:0 1px 2px rgba(16,24,40,.15)}
+
+/* Pestañas estilo Chrome */
+.top{padding:0;overflow:hidden}
+.toprow{background:var(--blue);padding:10px 14px 0;align-items:flex-end}
+.top .seg{background:transparent;padding:0;gap:2px;border-radius:0;margin:0}
+.top .seg .nav{color:#fff;border-radius:12px 12px 0 0;padding:11px 22px;position:relative;font-weight:500}
+.top .seg .nav:hover{background:rgba(255,255,255,.14)}
+.top .seg .nav[aria-current=page]{background:#fff;color:var(--blue);box-shadow:none}
+.top .seg .nav[aria-current=page]::before,.top .seg .nav[aria-current=page]::after{content:"";position:absolute;bottom:0;width:12px;height:12px;background:transparent}
+.top .seg .nav[aria-current=page]::before{left:-12px;border-bottom-right-radius:12px;box-shadow:6px 6px 0 6px #fff}
+.top .seg .nav[aria-current=page]::after{right:-12px;border-bottom-left-radius:12px;box-shadow:-6px 6px 0 6px #fff}
+.top .seg .nav:not([aria-current=page])+.nav:not([aria-current=page])::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:1px;background:rgba(255,255,255,.35)}
+.chip{margin-bottom:10px;background:rgba(255,255,255,.18);color:#fff}
+.top .filters{border-top:0;margin:0;padding:12px 14px}
+
+/* Dona adaptable: ocupa la tarjeta y la leyenda suma % y peso promedio */
+.g-12>.card{display:flex;flex-direction:column}
+.g-12 .donut{flex:1;justify-content:center;gap:clamp(16px,4%,40px)}
+.g-12 .donut .chart{width:clamp(170px,42%,290px)}
+.lg{max-width:360px}
+.lg .row{display:grid;grid-template-columns:12px 1fr auto auto;gap:6px 12px;align-items:center;font-size:14px}
+.lg .row .dot{width:10px;height:10px;border-radius:50%}
+.lg .row .n{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.lg .row .p{color:var(--muted);text-align:right;min-width:52px;font-variant-numeric:tabular-nums}
+.lg .row .x{grid-column:2/5;font-size:12px;color:var(--muted);margin-top:-4px}
 </style>
 </head>
 <body>
@@ -219,13 +244,13 @@ const colCat=c=>PAL[CATS.indexOf(c)%PAL.length];
 
 function donut(id,lgId,rows,center,lbl){
   const box=$(id);box.innerHTML="";const tot=rows.reduce((s,r)=>s+r[1],0);if(!tot){empty(id,"Sin animales");$(lgId).innerHTML="";return}
-  const S=200,R=94,r0=58,c=S/2,s=el("svg",{viewBox:`0 0 ${S} ${S}`,role:"img","aria-label":lbl},box);let a=-Math.PI/2;
+  const S=200,R=94,r0=58,c=S/2,s=el("svg",{viewBox:`0 0 ${S} ${S}`,role:"img","aria-label":lbl,style:"width:100%;height:auto"},box);let a=-Math.PI/2;
   rows.forEach(row=>{const f=row[1]/tot;if(!f)return;const a2=a+f*2*Math.PI-(f<1?.012:0),L=(a2-a)>Math.PI?1:0,P=(g,rr)=>[c+rr*Math.cos(g),c+rr*Math.sin(g)];
     const[x1,y1]=P(a,R),[x2,y2]=P(a2,R),[x3,y3]=P(a2,r0),[x4,y4]=P(a,r0);
     const p=f>=1?el("circle",{cx:c,cy:c,r:(R+r0)/2,fill:"none",stroke:row[2],"stroke-width":R-r0},s):el("path",{d:`M${x1},${y1}A${R},${R} 0 ${L} 1 ${x2},${y2}L${x3},${y3}A${r0},${r0} 0 ${L} 0 ${x4},${y4}Z`,fill:row[2]},s);
     tip(p,box,`<b>${esc(row[0])}</b>: ${nf(row[1])} (${pc(100*row[1]/tot)})`);a+=f*2*Math.PI});
   tx(s,c,c+5,nf(center),{"text-anchor":"middle",style:"font-size:26px;font-weight:700;fill:#1F2933"});tx(s,c,c+24,"TOTAL",{"text-anchor":"middle",style:"font-size:10px;fill:#6B7280;letter-spacing:.5px"});
-  $(lgId).innerHTML=rows.map(r=>`<div class="it"><span class="dot" style="background:${r[2]}"></span><span>${esc(r[0])}</span><span class="n">${nf(r[1])}</span></div>`).join("")}
+  $(lgId).innerHTML=rows.map(r=>`<div class="row"><span class="dot" style="background:${r[2]}"></span><span>${esc(r[0])}</span><span class="n">${nf(r[1])}</span><span class="p">${pc(100*r[1]/tot)}</span>${r[3]?`<span class="x">${esc(r[3])}</span>`:""}</div>`).join("")}
 
 function vbars(id,rows,o={}){
   if(!rows.length)return empty(id,o.vacio||"Sin datos");
@@ -318,7 +343,7 @@ campo(g){
   const c=g.filter(enCampo),R=res(recria(g)),bc=by(c,"categoria"),cats=CATS.filter(k=>bc[k]);
   kpis("k-campo",[["Stock total",nf(c.length),"Animales en el campo"],["Propietarios",nf(Object.keys(by(c,"propietario")).length),`${nf(Object.keys(by(recria(c),"tropa")).length)} tropas con animales`],
     ["Kg producidos",nf(R.kg),"Recría, desde el ingreso"],["GDP recría",nf(R.gdp,3)+" kg/día","Promedio desde el ingreso"],["Eficiencia",pc(R.efi),"Animales con más de 600 g/día"]]);
-  donut("ch-cat","lg-cat",cats.map(k=>[k,bc[k].length,colCat(k)]),c.length,"Stock por categoría");
+  donut("ch-cat","lg-cat",cats.map(k=>{const pw=avg(bc[k].map(a=>a.ultimo_peso));return[k,bc[k].length,colCat(k),pw!=null?(n=>`Peso promedio ${nf(pw,0)} kg · ${nf(n)} ${n===1?"propietario":"propietarios"}`)(Object.keys(by(bc[k],"propietario")).length):"Sin pesadas"]}),c.length,"Stock por categoría");
   const bp=by(c,"propietario");vbars("ch-prop",Object.entries(bp).sort((a,b)=>b[1].length-a[1].length).map(([p,v])=>[p,v.length]),{multi:true,rot:true,h:320,unit:" animales",label:"Stock por propietario"});
   const im={};g.forEach(a=>{if(a.fecha_ingreso){const k=a.fecha_ingreso.slice(0,7);im[k]=(im[k]||0)+1}});vbars("ch-ing",Object.entries(im).sort(),{fmt:mesLbl,unit:" cabezas",label:"Ingresos por mes"});
   sesiones("ch-ses")},
