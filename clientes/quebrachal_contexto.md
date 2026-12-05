@@ -33,3 +33,16 @@
 - Kg producidos **en curso** (en campo, GPVital a la fecha) y **realizados** (egresados).
 - Reparto: % de lo producido por tropa (columna de `quebrachal_tropas.csv`, valores supuestos al 03/12/2026).
 - Stock sale de la API `animals`; kilos de `weighings`; muertes de `deaths`; egresos de `check-outs`.
+
+## Estado al 05/12/2026
+- Tablero real: https://raipena.github.io/tableros-insights/quebrachal/ (pestañas: Resumen, Crecimiento, Proyección, Productividad, Socios, Bajas). Borrador igual al real.
+- Peso objetivo: 360 kg (`clientes/quebrachal.json`). % de reparto por tropa: **supuestos** (50 % / 40 %, EQ-1 100 %).
+- Tropas corregidas en la plataforma el 04/12: IP-3 ya tiene sus 76 animales; IG-6 tiene 105.
+
+## Pendientes
+- IG-2: Insights 65 animales vs. tabla 170 (los 105 de IG-6 salieron de IG-2). Definir cuál está mal.
+- IP-1: Insights 97 vs. tabla 156.
+- Fila "Sin origen" (76) de la tabla de tropas: ya no corresponde (son IP-3). Rai tiene que confirmar si se borra.
+- Vacas (Bandera) con fecha de ingreso 01/12/2026.
+- Cargar los % de reparto reales y el precio por kg (para "valor de lo producido").
+- Ideas a futuro: animar las curvas de crecimiento en el tiempo; vista 3D del campo (necesita plano de potreros).
