@@ -1,16 +1,36 @@
 {
  "status": "success",
  "message": "Muertes obtenidas con éxito",
- "data": [],
+ "data": [
+  {
+   "id": "3ca5469d-34c4-41ff-bb86-c6294b0558c8",
+   "animal_id": "01a232c8-4a03-7014-b8e7-79cebf62b176",
+   "movement_id": 280380,
+   "animal_visual_tag": "PL438-E110-9",
+   "animal_electronic_tag": "982000454633434",
+   "animal_type_id": 1,
+   "animal_type_description": "Vaca",
+   "rodeo_id": "6d988c35-585f-4dca-9106-ff0ff626e61f",
+   "rodeo_description": "Vacas",
+   "death_type_id": 2,
+   "death_type_description": "Intoxicacion",
+   "read_at": "2026-12-21 09:59:35",
+   "image_url": null,
+   "rider_id": 888,
+   "rider": "Pedro Pinasco",
+   "establishment_id": 367,
+   "platform": 2
+  }
+ ],
  "meta": {
   "pagination": {
    "current_page": 1,
-   "from": null,
+   "from": 1,
    "last_page": 1,
    "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/deaths",
    "per_page": 100,
-   "to": null,
-   "total": 0
+   "to": 1,
+   "total": 1
   }
  },
  "links": {

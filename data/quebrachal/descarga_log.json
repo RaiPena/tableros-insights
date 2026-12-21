@@ -1,6 +1,6 @@
 {
  "cliente": "quebrachal",
- "bajado_utc": "2026-12-20T15:46:45.261207+00:00",
+ "bajado_utc": "2026-12-21T16:00:51.353480+00:00",
  "log": [
   {
    "tabla": "animals",
@@ -26,7 +26,7 @@
      "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/animals",
      "per_page": 100,
      "to": 100,
-     "total": 1948
+     "total": 1947
     }
    },
    "links": {
@@ -166,12 +166,12 @@
    "tabla": "animals",
    "pagina": 20,
    "status": 200,
-   "bytes": 102423,
+   "bytes": 100297,
    "content_type": "application/json"
   },
   {
    "tabla": "animals",
-   "filas_totales": 1948,
+   "filas_totales": 1947,
    "paginas": 20
   },
   {
@@ -317,7 +317,7 @@
    "tabla": "weighings",
    "pagina": 17,
    "status": 200,
-   "bytes": 148680,
+   "bytes": 148649,
    "content_type": "application/json"
   },
   {
@@ -448,7 +448,7 @@
    "tabla": "deaths",
    "pagina": 1,
    "status": 200,
-   "bytes": 363,
+   "bytes": 863,
    "content_type": "application/json"
   },
   {
@@ -463,12 +463,12 @@
    "meta": {
     "pagination": {
      "current_page": 1,
-     "from": null,
+     "from": 1,
      "last_page": 1,
      "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/deaths",
      "per_page": 100,
-     "to": null,
-     "total": 0
+     "to": 1,
+     "total": 1
     }
    },
    "links": {
@@ -480,14 +480,14 @@
   },
   {
    "tabla": "deaths",
-   "filas_totales": 0,
+   "filas_totales": 1,
    "paginas": 1
   },
   {
    "tabla": "check-outs",
    "pagina": 1,
    "status": 200,
-   "bytes": 367,
+   "bytes": 1136,
    "content_type": "application/json"
   },
   {
@@ -502,12 +502,12 @@
    "meta": {
     "pagination": {
      "current_page": 1,
-     "from": null,
+     "from": 1,
      "last_page": 1,
      "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/check-outs",
      "per_page": 100,
-     "to": null,
-     "total": 0
+     "to": 1,
+     "total": 1
     }
    },
    "links": {
@@ -519,7 +519,7 @@
   },
   {
    "tabla": "check-outs",
-   "filas_totales": 0,
+   "filas_totales": 1,
    "paginas": 1
   }
  ]

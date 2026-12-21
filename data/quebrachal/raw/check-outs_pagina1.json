@@ -1,16 +1,44 @@
 {
  "status": "success",
  "message": "Egresos obtenidos con éxito",
- "data": [],
+ "data": [
+  {
+   "id": 280380,
+   "animal_id": "01a232c8-4a03-7014-b8e7-79cebf62b176",
+   "establishment_id": 367,
+   "cattle_handling_id": null,
+   "cattle_handling_name": null,
+   "cattle_handling_date": null,
+   "order": null,
+   "historic_visual_tag": "PL438-E110-9",
+   "historic_electronic_tag": "982000454633434",
+   "current_visual_tag": null,
+   "current_electronic_tag": null,
+   "historic_animal_type": 1,
+   "historic_animal_type_description": "Vaca",
+   "historic_rodeo": "6d988c35-585f-4dca-9106-ff0ff626e61f",
+   "historic_rodeo_description": "Vacas",
+   "current_animal_type_id": 1,
+   "current_animal_type_description": "Vaca",
+   "current_rodeo_id": null,
+   "current_rodeo_description": null,
+   "read_at": "2026-12-15 00:00:00",
+   "created_at": "2026-12-01 15:05:16",
+   "updated_at": "2026-12-21 10:01:47",
+   "notes": [],
+   "movement_type_id": 3,
+   "movement_type_description": "Muerte"
+  }
+ ],
  "meta": {
   "pagination": {
    "current_page": 1,
-   "from": null,
+   "from": 1,
    "last_page": 1,
    "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/check-outs",
    "per_page": 100,
-   "to": null,
-   "total": 0
+   "to": 1,
+   "total": 1
   }
  },
  "links": {
