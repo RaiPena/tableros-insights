@@ -1,6 +1,6 @@
 {
  "cliente": "quebrachal",
- "bajado_utc": "2026-12-22T14:35:21.429814+00:00",
+ "bajado_utc": "2026-12-22T17:37:31.357177+00:00",
  "log": [
   {
    "tabla": "animals",
@@ -26,7 +26,7 @@
      "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/animals",
      "per_page": 100,
      "to": 100,
-     "total": 1947
+     "total": 1948
     }
    },
    "links": {
@@ -138,40 +138,40 @@
    "tabla": "animals",
    "pagina": 16,
    "status": 200,
-   "bytes": 213255,
+   "bytes": 213147,
    "content_type": "application/json"
   },
   {
    "tabla": "animals",
    "pagina": 17,
    "status": 200,
-   "bytes": 212980,
+   "bytes": 212494,
    "content_type": "application/json"
   },
   {
    "tabla": "animals",
    "pagina": 18,
    "status": 200,
-   "bytes": 212978,
+   "bytes": 212510,
    "content_type": "application/json"
   },
   {
    "tabla": "animals",
    "pagina": 19,
    "status": 200,
-   "bytes": 212979,
+   "bytes": 212487,
    "content_type": "application/json"
   },
   {
    "tabla": "animals",
    "pagina": 20,
    "status": 200,
-   "bytes": 100297,
+   "bytes": 102124,
    "content_type": "application/json"
   },
   {
    "tabla": "animals",
-   "filas_totales": 1947,
+   "filas_totales": 1948,
    "paginas": 20
   },
   {
@@ -345,104 +345,111 @@
    "tabla": "weighings",
    "pagina": 21,
    "status": 200,
-   "bytes": 151543,
+   "bytes": 149868,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
    "pagina": 22,
    "status": 200,
-   "bytes": 151614,
+   "bytes": 151548,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
    "pagina": 23,
    "status": 200,
-   "bytes": 151530,
+   "bytes": 151600,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
    "pagina": 24,
    "status": 200,
-   "bytes": 151632,
+   "bytes": 151547,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
    "pagina": 25,
    "status": 200,
-   "bytes": 151691,
+   "bytes": 151610,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
    "pagina": 26,
    "status": 200,
-   "bytes": 151801,
+   "bytes": 151696,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
    "pagina": 27,
    "status": 200,
-   "bytes": 151770,
+   "bytes": 151788,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
    "pagina": 28,
    "status": 200,
-   "bytes": 151618,
+   "bytes": 151783,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
    "pagina": 29,
    "status": 200,
-   "bytes": 151608,
+   "bytes": 151634,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
    "pagina": 30,
    "status": 200,
-   "bytes": 151665,
+   "bytes": 151586,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
    "pagina": 31,
    "status": 200,
-   "bytes": 151184,
+   "bytes": 151716,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
    "pagina": 32,
    "status": 200,
-   "bytes": 151145,
+   "bytes": 151191,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
    "pagina": 33,
    "status": 200,
-   "bytes": 151084,
+   "bytes": 151145,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
    "pagina": 34,
    "status": 200,
-   "bytes": 39549,
+   "bytes": 151087,
    "content_type": "application/json"
   },
   {
    "tabla": "weighings",
-   "filas_totales": 3326,
-   "paginas": 34
+   "pagina": 35,
+   "status": 200,
+   "bytes": 53111,
+   "content_type": "application/json"
+  },
+  {
+   "tabla": "weighings",
+   "filas_totales": 3435,
+   "paginas": 35
   },
   {
    "tabla": "deaths",
