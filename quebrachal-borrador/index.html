@@ -153,8 +153,14 @@ th{position:sticky;top:0;z-index:1}
 .btn.del{border:0;color:#9CA3AF;padding:4px 8px;font-size:16px}
 .cmsg{font-size:13px}
 .cmsg.ok{color:#1F7A4F}.cmsg.err{color:#D64550}
-#gh-tok{font:13px Roboto,sans-serif;border:1px solid #D7DEE7;border-radius:999px;padding:8px 14px}
+
 .aviso-nuevas{background:#FFF4E5;color:#92400E;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:10px}
+
+.modal{position:fixed;inset:0;background:rgba(17,24,39,.35);display:flex;align-items:center;justify-content:center;z-index:50}
+.modal[hidden]{display:none}
+.mbox{background:#fff;border-radius:14px;padding:20px 22px;width:min(380px,92vw);box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.mbox h3{margin:0;font-size:17px}
+#m-tok{width:100%;font:14px Roboto,sans-serif;border:1px solid #D7DEE7;border-radius:999px;padding:9px 14px}
 </style>
 </head>
 <body>
@@ -259,12 +265,13 @@ th{position:sticky;top:0;z-index:1}
       <button class="btn pri" id="btn-save">Guardar cambios</button>
     </div>
   </div>
-  <div class="card"><div class="hd"><div><h3>Clave para guardar</h3><div class="sub">Guardar cambios necesita una clave de GitHub. Se carga una sola vez y queda guardada solo en este navegador.</div></div></div>
-    <div class="carga-bar"><input id="gh-tok" type="password" placeholder="Pegá acá la clave de GitHub" autocomplete="off" style="flex:1;min-width:240px"><button class="btn" id="btn-tok">Guardar clave</button><button class="btn" id="btn-forget">Olvidar clave</button></div>
-    <div class="sub" id="tok-estado" style="margin-top:8px"></div>
-  </div>
 </section>
 
+<div class="modal" id="m-clave" hidden><div class="mbox">
+  <h3>Clave</h3><div class="sub" style="margin:4px 0 12px">Solicitar la clave a Insights.</div>
+  <input id="m-tok" type="password" autocomplete="off" placeholder="Clave">
+  <div class="carga-bar" style="justify-content:flex-end"><button class="btn" id="m-cancel">Cancelar</button><button class="btn pri" id="m-ok">Guardar</button></div>
+</div></div>
 <details class="glos" id="ctrl-box"><summary id="ctrl-sum">Control de datos</summary><div id="ctrl"></div></details>
 <details class="glos" style="margin-top:12px"><summary>Glosario</summary><dl>
 <dt>Tropa</dt><dd>Grupo de animales con el mismo propietario y origen. En Insights se carga en la columna "origen".</dd>
@@ -536,8 +543,9 @@ salidas(g){
 const GH={repo:"RaiPena/tableros-insights",path:"clientes/quebrachal_tropas.csv"},TKEY="qb_gh_token";
 const COLS=[["tropa","Tropa"],["animales_excel","Cabezas"],["propietario","Propietario"],["origen","Origen"],["estado","Estado llegada"],["vendedor","Vendedor"],["pct_producido_propietario","% propietario"]];
 let CARGA=null,CSHA=null,CHEAD=null;
-const tok=()=>{try{return localStorage.getItem(TKEY)||""}catch(e){return ""}};
-function tokEstado(){$("tok-estado").textContent=tok()?"✓ Hay una clave guardada en este navegador.":"No hay clave guardada: podés ver y editar la tabla, pero no guardar."}
+let CLAVE_TMP="";
+const tok=()=>{try{return localStorage.getItem(TKEY)||CLAVE_TMP}catch(e){return CLAVE_TMP}};
+function pedirClave(){$("m-tok").value="";$("m-clave").hidden=false;setTimeout(()=>$("m-tok").focus(),50)}
 function parseCSV(t){const L=t.replace(/\r/g,"").split("\n").filter(x=>x.trim()),h=L[0].split(",").map(x=>x.trim());return{h,rows:L.slice(1).map(l=>{const v=l.split(",");return Object.fromEntries(h.map((k,i)=>[k,(v[i]||"").trim()]))})}}
 async function cargarTabla(){
   $("carga-msg").textContent="Cargando…";$("carga-msg").className="cmsg";
@@ -570,19 +578,19 @@ function validar(mostrar){
   return errs}
 async function guardarTabla(){
   const errs=validar(true);if(errs.length){$("carga-msg").textContent=errs[0];$("carga-msg").className="cmsg err";return}
-  if(!tok()){$("carga-msg").textContent="Falta la clave de GitHub (abajo).";$("carga-msg").className="cmsg err";return}
+  if(!tok()){pedirClave();return}
   const limpio=v=>String(v||"").trim().replace(/,/g,"/").replace(/[\r\n]/g," ");
   const head=CHEAD&&CHEAD.length?CHEAD:COLS.map(c=>c[0]);
   const csv=head.join(",")+"\n"+CARGA.filter(r=>r.tropa&&r.tropa.trim()).map(r=>head.map(k=>{let v=limpio(r[k]);if(k==="pct_producido_propietario")v=v.replace("%","").replace("/",".").trim();return v}).join(",")).join("\n")+"\n";
   $("btn-save").disabled=true;$("carga-msg").textContent="Guardando…";$("carga-msg").className="cmsg";
   try{const r=await fetch(`https://api.github.com/repos/${GH.repo}/contents/${GH.path}`,{method:"PUT",headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"},
       body:JSON.stringify({message:"Tabla de tropas editada desde el tablero",content:btoa(unescape(encodeURIComponent(csv))),sha:CSHA,branch:"main"})});
-    if(r.status===401||r.status===403)throw new Error("la clave no es válida o no tiene permiso");if(r.status===409)throw new Error("alguien la modificó recién; recargá la pestaña");
+    if(r.status===401||r.status===403){try{localStorage.removeItem(TKEY)}catch(e){}throw new Error("clave incorrecta. Solicitá la clave a Insights")}if(r.status===409)throw new Error("alguien la modificó recién; recargá la pestaña");
     if(!r.ok)throw new Error("GitHub respondió "+r.status);const j=await r.json();CSHA=j.content.sha;CARGA.forEach(x=>x._n=false);dibujarCarga();
     $("carga-msg").textContent="✓ Guardado. El tablero se actualiza en 1 o 2 minutos (recargá la página).";$("carga-msg").className="cmsg ok"}
   catch(e){$("carga-msg").textContent="No se pudo guardar: "+e.message;$("carga-msg").className="cmsg err"}
   finally{$("btn-save").disabled=false}}
-PAGES.carga=()=>{tokEstado();if(!CARGA)cargarTabla()};
+PAGES.carga=()=>{if(!CARGA)cargarTabla()};
 
 function control(){
   const c=D.control,li=[];
@@ -610,8 +618,9 @@ fetch("../quebrachal/datos.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   $("f-gdp").onchange=e=>{sel.gdp=e.target.value;render()};
   $("btn-add").onclick=()=>{if(!CARGA)return;CARGA.push({tropa:"",animales_excel:"",propietario:"",origen:"",estado:"",vendedor:"",pct_producido_propietario:"",_n:true});dibujarCarga();const ins=document.querySelectorAll("#tb-carga input[data-k=tropa]");ins[ins.length-1].focus()};
   $("btn-save").onclick=guardarTabla;
-  $("btn-tok").onclick=()=>{const v=$("gh-tok").value.trim();if(!v)return;try{localStorage.setItem(TKEY,v)}catch(e){}$("gh-tok").value="";tokEstado()};
-  $("btn-forget").onclick=()=>{try{localStorage.removeItem(TKEY)}catch(e){}tokEstado()};
+  $("m-cancel").onclick=()=>{$("m-clave").hidden=true};
+  const okClave=()=>{const v=$("m-tok").value.trim();if(!v)return;CLAVE_TMP=v;try{localStorage.setItem(TKEY,v)}catch(e){}$("m-clave").hidden=true;guardarTabla()};
+  $("m-ok").onclick=okClave;$("m-tok").onkeydown=e=>{if(e.key==="Enter")okClave();if(e.key==="Escape")$("m-clave").hidden=true};
   control();const h=location.hash.slice(1);go(PAGES[h]?h:"campo")}).catch(e=>{$("upd").textContent="No se pudieron cargar los datos"});
 
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>D&&render(),200)});
