@@ -52,3 +52,4 @@
 - IG-2 (64) e IP-1 (97): se desestiman las diferencias; la tabla de tropas se igualó a Insights.
 - Fila "Sin origen" eliminada de la tabla de tropas.
 - Pendiente: vaca V991 (982000454633894) sin origen y sin pesadas, hasta que pasen el dato.
+- Desde el 23/12 la tabla de tropas la editan Rai y Mica directo en GitHub: https://github.com/RaiPena/tableros-insights/edit/main/clientes/quebrachal_tropas.csv . Al guardar, el workflow "Recalcular El Quebrachal (tabla de tropas)" actualiza el tablero en 1–2 min.

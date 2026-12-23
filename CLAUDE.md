@@ -33,7 +33,7 @@ API Insights ──(cada noche, GitHub Actions)──► data/<campo>/raw/*.json
 | Ruta | Qué es |
 |---|---|
 | `clientes/<campo>.json` | Config del campo: nombre, `establecimiento_uuid`, `tablas` a bajar, parámetros (ej. `peso_objetivo`). |
-| `clientes/<campo>_*.csv` | Tablas que da el cliente y que todavía no están en Insights (ej. tropas → propietario). Las edita Rai. |
+| `clientes/<campo>_*.csv` | Tablas que da el cliente y que todavía no están en Insights (ej. tropas → propietario). **Rai y Mica las editan directo en GitHub** (lápiz → Commit changes); el workflow `recalcular-<campo>.yml` recalcula el tablero en 1–2 min sin llamar a la API. |
 | `clientes/<campo>_contexto.md` | Contexto del negocio del campo, glosario y notas de datos. Mantenelo al día. |
 | `scripts/fetch_insights.py` | Baja tablas crudas de la API. Genérico: `python scripts/fetch_insights.py <campo>`. |
 | `scripts/procesar_<campo>.py` | Cruza y calcula → `<campo>/datos.json`. Específico de cada campo. |
