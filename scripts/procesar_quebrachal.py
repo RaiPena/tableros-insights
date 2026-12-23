@@ -101,6 +101,29 @@ def main():
             muertos[aid] = d
 
     animales = []
+    # Los animales que mueren o egresan salen de la API "animals": se suman desde egresos y muertes.
+    # "Eliminado" es una baja administrativa (carga errónea), no una salida real: se ignora.
+    en_lista = {a.get("animal_id") or a.get("id") for a in anim}
+    egresos = {}
+    for o in outs:
+        if o.get("animal_id") and (o.get("movement_type_description") or "").lower() != "eliminado":
+            egresos[o["animal_id"]] = o
+    for aid in set(egresos) | set(muertos):
+        if aid in en_lista:
+            continue
+        o, m, ws = egresos.get(aid, {}), muertos.get(aid, {}), pes.get(aid, [])
+        l, f = (ws[-1] if ws else {}), (ws[0] if ws else {})
+        anim.append({
+            "animal_id": aid,
+            "visual_tag": o.get("historic_visual_tag") or m.get("animal_visual_tag") or l.get("historic_visual_tag"),
+            "origin": l.get("origin"),
+            "breed_description": l.get("breed_description"),
+            "check_in_date": f.get("check_in_date"),
+            "check_out_date": d10(o.get("read_at") or m.get("read_at")),
+            "check_out_type_description": o.get("movement_type_description") or ("Muerte" if m else None),
+            "current_animal_type_description": o.get("historic_animal_type_description") or m.get("animal_type_description") or l.get("current_animal_type_description"),
+            "current_rodeo_description": o.get("historic_rodeo_description") or m.get("rodeo_description") or l.get("current_rodeo_description"),
+        })
     for a in anim:
         aid = a.get("animal_id") or a.get("id")
         tropa = a.get("origin") or "Sin origen"
@@ -145,7 +168,7 @@ def main():
             "gpv_ult": num(last.get("GPV")) if last and n >= 2 else None,
             "gdpv_ult": num(last.get("GDPV")) if last and n >= 2 else None,
             "dias": int(num(last.get("days_since_first_weight")) or 0) if last and n >= 2 else None,
-            "muerte_fecha": d10((muerte or {}).get("read_at") or (muerte or {}).get("date") or (egreso if es_muerto else None)),
+            "muerte_fecha": (egreso or d10((muerte or {}).get("read_at"))) if es_muerto else None,
             "muerte_causa": (muerte or {}).get("death_type_description") or (muerte or {}).get("cause") or (tipo_egr if es_muerto else None),
         })
 

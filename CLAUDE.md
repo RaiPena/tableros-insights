@@ -79,6 +79,7 @@ Antes de desplegar nada, **proponé el paso a paso y esperá la aprobación de R
 - `check_in_date` de `animals` puede venir mal; la de `weighings` suele venir bien → usar la de pesadas y si no, la primera pesada.
 - Nombres con mayúsculas distintas ("San gara" / "San Gara") → unificar en el CSV.
 - En capitalización, la columna `origin` guarda el **nombre de la tropa**.
+- **Los animales muertos o egresados desaparecen de `animals`.** Hay que sumarlos desde `deaths` y `check-outs` (ver `procesar_quebrachal.py`). En `check-outs`, `movement_type_description` dice el tipo (Muerte, Venta…, "Eliminado" = corrección de carga, ignorar).
 
 ---
 
