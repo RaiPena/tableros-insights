@@ -46,3 +46,9 @@
 - Vacas (Bandera) con fecha de ingreso 01/12/2026.
 - Cargar los % de reparto reales y el precio por kg (para "valor de lo producido").
 - Ideas a futuro: animar las curvas de crecimiento en el tiempo; vista 3D del campo (necesita plano de potreros).
+
+## Actualización 23/12/2026
+- Nuevo propietario **OPAB**, tropa **OPAB-S1** (109 an.): Nueva Pompeya, Fede Comisionista, estado Regular, 50 % de lo producido.
+- IG-2 (64) e IP-1 (97): se desestiman las diferencias; la tabla de tropas se igualó a Insights.
+- Fila "Sin origen" eliminada de la tabla de tropas.
+- Pendiente: vaca V991 (982000454633894) sin origen y sin pesadas, hasta que pasen el dato.
