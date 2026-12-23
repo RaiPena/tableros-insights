@@ -6907,16 +6907,16 @@
   "pagination": {
    "current_page": 1,
    "from": 1,
-   "last_page": 20,
+   "last_page": 21,
    "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/animals",
    "per_page": 100,
    "to": 100,
-   "total": 1948
+   "total": 2056
   }
  },
  "links": {
   "first": "page=1",
-  "last": "page=20",
+  "last": "page=21",
   "prev": null,
   "next": "page=2"
  }
