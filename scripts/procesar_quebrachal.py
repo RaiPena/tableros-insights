@@ -59,7 +59,15 @@ def quart(xs):
 
 def main():
     cfg_cli = json.load(open(f"clientes/{CLI}.json", encoding="utf-8"))
-    tropas = {r["tropa"]: r for r in csv.DictReader(open(f"clientes/{CLI}_tropas.csv", encoding="utf-8"))}
+    # tabla de tropas editable a mano: limpiar espacios, "50%" -> "50", "50,5" -> "50.5", filas vacías
+    tropas = {}
+    for r in csv.DictReader(open(f"clientes/{CLI}_tropas.csv", encoding="utf-8-sig")):
+        r = {(k or "").strip(): (v or "").strip() for k, v in r.items()}
+        if not r.get("tropa"):
+            continue
+        for k in ("pct_producido_propietario", "animales_excel"):
+            r[k] = r.get(k, "").replace("%", "").replace(",", ".").strip()
+        tropas[r["tropa"]] = r
     weig = load("weighings") or []
     anim = load("animals")
     deaths = load("deaths") or []

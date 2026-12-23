@@ -1,0 +1,42 @@
+name: Recalcular El Quebrachal (tabla de tropas)
+
+# Corre cuando alguien edita la tabla de tropas en GitHub.
+# No llama a la API: recalcula el tablero con los datos ya bajados.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "clientes/quebrachal_tropas.csv"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: datos-quebrachal
+  cancel-in-progress: false
+
+jobs:
+  recalcular:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Calcular indicadores del tablero
+        run: python scripts/procesar_quebrachal.py
+      - name: Publicar
+        run: |
+          git config user.name "insights-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch origin main
+            git reset -q origin/main
+            git add quebrachal/datos.json
+            git diff --cached --quiet && break
+            git commit -m "Recalcular El Quebrachal por cambio en la tabla de tropas"
+            git push origin HEAD:main && break
+            sleep 10
+          done
