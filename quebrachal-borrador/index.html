@@ -262,6 +262,7 @@ th{position:sticky;top:0;z-index:1}
       <button class="btn" id="btn-add">+ Agregar tropa</button>
       <span class="sp"></span>
       <span id="carga-msg" class="cmsg"></span>
+      <button class="btn" id="btn-undo">Deshacer cambios</button>
       <button class="btn pri" id="btn-save">Guardar cambios</button>
     </div>
   </div>
@@ -542,7 +543,8 @@ salidas(g){
 /* ---------- carga de tropas (edita clientes/quebrachal_tropas.csv en GitHub) ---------- */
 const GH={repo:"RaiPena/tableros-insights",path:"clientes/quebrachal_tropas.csv"},TKEY="qb_gh_token";
 const COLS=[["tropa","Tropa"],["animales_excel","Cabezas"],["propietario","Propietario"],["origen","Origen"],["estado","Estado llegada"],["vendedor","Vendedor"],["pct_producido_propietario","% propietario"]];
-let CARGA=null,CSHA=null,CHEAD=null;
+let CARGA=null,CSHA=null,CHEAD=null,ORIG="[]";
+const foto=()=>{ORIG=JSON.stringify(CARGA)};
 let CLAVE_TMP="";
 const tok=()=>{try{return localStorage.getItem(TKEY)||CLAVE_TMP}catch(e){return CLAVE_TMP}};
 function pedirClave(){$("m-tok").value="";$("m-clave").hidden=false;setTimeout(()=>$("m-tok").focus(),50)}
@@ -556,7 +558,7 @@ async function cargarTabla(){
     const nuevas=(D.control.tropas_no_en_excel||[]).filter(t=>t!=="Sin origen"&&!CARGA.some(x=>x.tropa===t));
     const cnt=by(A,"tropa");$("carga-aviso").innerHTML=nuevas.length?`<div class="aviso-nuevas">En Insights hay tropas que no están en la tabla: <b>${nuevas.map(esc).join(", ")}</b>. Se agregaron abajo en celeste para que completes sus datos.</div>`:"";
     nuevas.forEach(t=>CARGA.push({tropa:t,animales_excel:String((cnt[t]||[]).length),propietario:"",origen:"",estado:"",vendedor:"",pct_producido_propietario:"",_n:true}));
-    dibujarCarga();$("carga-msg").textContent="";}catch(e){$("carga-msg").textContent="No se pudo leer la tabla ("+e.message+")";$("carga-msg").className="cmsg err"}}
+    foto();dibujarCarga();$("carga-msg").textContent="";}catch(e){$("carga-msg").textContent="No se pudo leer la tabla ("+e.message+")";$("carga-msg").className="cmsg err"}}
 function dibujarCarga(){
   const t=$("tb-carga"),props=[...new Set(CARGA.map(r=>r.propietario).filter(Boolean))].sort();
   t.innerHTML="<thead><tr>"+COLS.map(c=>`<th>${c[1]}</th>`).join("")+"<th></th></tr></thead>";
@@ -586,7 +588,7 @@ async function guardarTabla(){
   try{const r=await fetch(`https://api.github.com/repos/${GH.repo}/contents/${GH.path}`,{method:"PUT",headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"},
       body:JSON.stringify({message:"Tabla de tropas editada desde el tablero",content:btoa(unescape(encodeURIComponent(csv))),sha:CSHA,branch:"main"})});
     if(r.status===401||r.status===403){try{localStorage.removeItem(TKEY)}catch(e){}throw new Error("clave incorrecta. Solicitá la clave a Insights")}if(r.status===409)throw new Error("alguien la modificó recién; recargá la pestaña");
-    if(!r.ok)throw new Error("GitHub respondió "+r.status);const j=await r.json();CSHA=j.content.sha;CARGA.forEach(x=>x._n=false);dibujarCarga();
+    if(!r.ok)throw new Error("GitHub respondió "+r.status);const j=await r.json();CSHA=j.content.sha;CARGA.forEach(x=>x._n=false);foto();dibujarCarga();
     $("carga-msg").textContent="✓ Guardado. El tablero se actualiza en 1 o 2 minutos (recargá la página).";$("carga-msg").className="cmsg ok"}
   catch(e){$("carga-msg").textContent="No se pudo guardar: "+e.message;$("carga-msg").className="cmsg err"}
   finally{$("btn-save").disabled=false}}
@@ -618,6 +620,7 @@ fetch("../quebrachal/datos.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   $("f-gdp").onchange=e=>{sel.gdp=e.target.value;render()};
   $("btn-add").onclick=()=>{if(!CARGA)return;CARGA.push({tropa:"",animales_excel:"",propietario:"",origen:"",estado:"",vendedor:"",pct_producido_propietario:"",_n:true});dibujarCarga();const ins=document.querySelectorAll("#tb-carga input[data-k=tropa]");ins[ins.length-1].focus()};
   $("btn-save").onclick=guardarTabla;
+  $("btn-undo").onclick=()=>{if(!CARGA)return;CARGA=JSON.parse(ORIG);dibujarCarga();$("carga-msg").textContent="Se deshicieron los cambios sin guardar.";$("carga-msg").className="cmsg"};
   $("m-cancel").onclick=()=>{$("m-clave").hidden=true};
   const okClave=()=>{const v=$("m-tok").value.trim();if(!v)return;CLAVE_TMP=v;try{localStorage.setItem(TKEY,v)}catch(e){}$("m-clave").hidden=true;guardarTabla()};
   $("m-ok").onclick=okClave;$("m-tok").onkeydown=e=>{if(e.key==="Enter")okClave();if(e.key==="Escape")$("m-clave").hidden=true};
