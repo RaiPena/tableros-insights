@@ -233,6 +233,9 @@ th{position:sticky;top:0;z-index:1}
 </section>
 
 <details class="glos" id="ctrl-box"><summary id="ctrl-sum">Control de datos</summary><div id="ctrl"></div></details>
+<details class="glos" style="margin-top:12px"><summary>Tabla de tropas y propietarios</summary>
+<div class="sub" style="margin:8px 0 10px">La tabla que relaciona cada tropa con su propietario, origen, vendedor y % de lo producido. Tocá un encabezado para ordenar.</div>
+<div class="tbl-wrap"><table id="tb-ref"></table></div></details>
 <details class="glos" style="margin-top:12px"><summary>Glosario</summary><dl>
 <dt>Tropa</dt><dd>Grupo de animales con el mismo propietario y origen. En Insights se carga en la columna "origen".</dd>
 <dt>Kg producidos (GPVital)</dt><dd>Último peso − primer peso registrado, por animal.</dd>
@@ -522,6 +525,7 @@ fetch("../quebrachal/datos.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   $("upd").textContent=`Actualizado ${fecha(d.generado.slice(0,10))} · ${d.generado.slice(11,16)} hs`;$("upd").title=`Última pesada registrada: ${fecha(d.datos_hasta)}`;
   $("foot").textContent=`Fuente: Insights (animales, pesadas, muertes y egresos) y tabla de tropas de El Quebrachal. Definiciones según el glosario de Insights. Los % de reparto son supuestos. Peso objetivo: ${d.peso_objetivo} kg.`;
   $("f-gdp").onchange=e=>{sel.gdp=e.target.value;render()};
+  const nAn=by(A,"tropa");table("tb-ref",[["tropa","Tropa"],["propietario","Propietario"],["origen","Origen"],["vendedor","Vendedor"],["estado_llegada","Estado llegada"],["cabezas_excel","Cabezas",1,nf],["ins","En Insights",1,nf],["pct_propietario","% propietario",1,v=>v==null?"—":v+" %"]],d.tropas.map(t=>({...t,ins:(nAn[t.tropa]||[]).length})).sort((a,b)=>a.propietario.localeCompare(b.propietario)||a.tropa.localeCompare(b.tropa)));
   control();const h=location.hash.slice(1);go(PAGES[h]?h:"campo")}).catch(e=>{$("upd").textContent="No se pudieron cargar los datos"});
 
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>D&&render(),200)});
