@@ -82,6 +82,33 @@
    "notes": [],
    "movement_type_id": 3,
    "movement_type_description": "Muerte"
+  },
+  {
+   "id": 298939,
+   "animal_id": "bbb40fdb-354b-4627-aba7-3c77c4fc1dea",
+   "establishment_id": 367,
+   "cattle_handling_id": null,
+   "cattle_handling_name": null,
+   "cattle_handling_date": null,
+   "order": null,
+   "historic_visual_tag": "084359",
+   "historic_electronic_tag": "032010032084359",
+   "current_visual_tag": null,
+   "current_electronic_tag": null,
+   "historic_animal_type": 11,
+   "historic_animal_type_description": "Nov Recría",
+   "historic_rodeo": "ead01ca6-6dec-46a7-8bca-398069646c52",
+   "historic_rodeo_description": "Rodeo 1",
+   "current_animal_type_id": 11,
+   "current_animal_type_description": "Nov Recría",
+   "current_rodeo_id": null,
+   "current_rodeo_description": null,
+   "read_at": "2026-12-23 00:00:00",
+   "created_at": "2026-12-22 19:25:16",
+   "updated_at": "2026-12-23 12:29:59",
+   "notes": [],
+   "movement_type_id": 9,
+   "movement_type_description": "Eliminado"
   }
  ],
  "meta": {
@@ -91,8 +118,8 @@
    "last_page": 1,
    "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/check-outs",
    "per_page": 100,
-   "to": 3,
-   "total": 3
+   "to": 4,
+   "total": 4
   }
  },
  "links": {

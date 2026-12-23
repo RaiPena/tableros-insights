@@ -1,6 +1,6 @@
 {
  "cliente": "quebrachal",
- "bajado_utc": "2026-12-23T14:22:30.512130+00:00",
+ "bajado_utc": "2026-12-23T17:17:31.234236+00:00",
  "log": [
   {
    "tabla": "animals",
@@ -26,7 +26,7 @@
      "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/animals",
      "per_page": 100,
      "to": 100,
-     "total": 2056
+     "total": 2055
     }
    },
    "links": {
@@ -173,12 +173,12 @@
    "tabla": "animals",
    "pagina": 21,
    "status": 200,
-   "bytes": 119343,
+   "bytes": 117305,
    "content_type": "application/json"
   },
   {
    "tabla": "animals",
-   "filas_totales": 2056,
+   "filas_totales": 2055,
    "paginas": 21
   },
   {
@@ -501,7 +501,7 @@
    "tabla": "check-outs",
    "pagina": 1,
    "status": 200,
-   "bytes": 2710,
+   "bytes": 3509,
    "content_type": "application/json"
   },
   {
@@ -520,8 +520,8 @@
      "last_page": 1,
      "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/check-outs",
      "per_page": 100,
-     "to": 3,
-     "total": 3
+     "to": 4,
+     "total": 4
     }
    },
    "links": {
@@ -533,7 +533,7 @@
   },
   {
    "tabla": "check-outs",
-   "filas_totales": 3,
+   "filas_totales": 4,
    "paginas": 1
   }
  ]
