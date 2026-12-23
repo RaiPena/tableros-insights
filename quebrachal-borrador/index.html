@@ -161,6 +161,12 @@ th{position:sticky;top:0;z-index:1}
 .mbox{background:#fff;border-radius:14px;padding:20px 22px;width:min(380px,92vw);box-shadow:0 12px 40px rgba(0,0,0,.2)}
 .mbox h3{margin:0;font-size:17px}
 #m-tok{width:100%;font:14px Roboto,sans-serif;border:1px solid #D7DEE7;border-radius:999px;padding:9px 14px}
+
+.updbox{display:flex;gap:6px;align-items:center;margin-bottom:10px}
+.updbox .chip{margin-bottom:0}
+.btn-upd{border:0;cursor:pointer;font:500 12px Roboto,sans-serif}
+.btn-upd:hover{background:rgba(255,255,255,.32)}
+.btn-upd:disabled{cursor:default;opacity:.85}
 </style>
 </head>
 <body>
@@ -171,7 +177,7 @@ th{position:sticky;top:0;z-index:1}
     <nav class="seg" aria-label="Secciones">
       <button class="nav" data-p="campo">Resumen</button><button class="nav" data-p="tropas">Crecimiento</button><button class="nav" data-p="proy">Proyección</button><button class="nav" data-p="prod">Productividad</button><button class="nav" data-p="socios">Socios</button><button class="nav" data-p="salidas">Bajas</button><button class="nav" data-p="carga">Cargar tropas</button>
     </nav>
-    <span class="chip" id="upd"></span>
+    <span class="updbox"><span class="chip" id="upd"></span><button class="chip btn-upd" id="btn-upd" title="Bajar ahora los datos de Insights">↻ Actualizar</button></span>
   </div>
   <div class="filters">
     <label>Propietario <select id="f-prop"></select></label>
@@ -547,7 +553,8 @@ let CARGA=null,CSHA=null,CHEAD=null,ORIG="[]";
 const foto=()=>{ORIG=JSON.stringify(CARGA)};
 let CLAVE_TMP="";
 const tok=()=>{try{return localStorage.getItem(TKEY)||CLAVE_TMP}catch(e){return CLAVE_TMP}};
-function pedirClave(){$("m-tok").value="";$("m-clave").hidden=false;setTimeout(()=>$("m-tok").focus(),50)}
+let TRAS_CLAVE=null;
+function pedirClave(fn){TRAS_CLAVE=fn||guardarTabla;$("m-tok").value="";$("m-clave").hidden=false;setTimeout(()=>$("m-tok").focus(),50)}
 function parseCSV(t){const L=t.replace(/\r/g,"").split("\n").filter(x=>x.trim()),h=L[0].split(",").map(x=>x.trim());return{h,rows:L.slice(1).map(l=>{const v=l.split(",");return Object.fromEntries(h.map((k,i)=>[k,(v[i]||"").trim()]))})}}
 async function cargarTabla(){
   $("carga-msg").textContent="Cargando…";$("carga-msg").className="cmsg";
@@ -594,6 +601,29 @@ async function guardarTabla(){
   finally{$("btn-save").disabled=false}}
 PAGES.carga=()=>{if(!CARGA)cargarTabla()};
 
+
+/* ---------- botón Actualizar: dispara la bajada de datos en GitHub ---------- */
+const WF="datos-quebrachal.yml";let POLL=null;
+function updMsg(t,dis){const b=$("btn-upd");b.textContent=t;b.disabled=!!dis}
+async function ghGet(u){const r=await fetch("https://api.github.com/repos/"+GH.repo+u,{headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"},cache:"no-store"});return r}
+async function ultimaCorrida(){const r=await ghGet(`/actions/workflows/${WF}/runs?per_page=1`);if(!r.ok)return null;const j=await r.json();return j.workflow_runs&&j.workflow_runs[0]}
+function seguir(desde){clearInterval(POLL);updMsg("⏳ Actualizando… (unos 15 min)",true);
+  POLL=setInterval(async()=>{try{const c=await ultimaCorrida();if(!c||c.created_at<desde)return;
+    if(c.status==="completed"){clearInterval(POLL);
+      if(c.conclusion==="success"){updMsg("✓ Listo · recargando",true);setTimeout(()=>location.reload(),2500)}
+      else{updMsg("⚠ No se pudo actualizar · reintentar",false)}}}catch(e){}},20000)}
+async function actualizarAhora(){
+  if(!tok()){pedirClave(actualizarAhora);return}
+  updMsg("Iniciando…",true);
+  try{const c=await ultimaCorrida();
+    if(c&&(c.status==="queued"||c.status==="in_progress")){seguir(c.created_at);return}
+    const desde=new Date(Date.now()-60000).toISOString();
+    const r=await fetch(`https://api.github.com/repos/${GH.repo}/actions/workflows/${WF}/dispatches`,{method:"POST",headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"},body:JSON.stringify({ref:"main"})});
+    if(r.status===401){try{localStorage.removeItem(TKEY)}catch(e){}CLAVE_TMP="";updMsg("Clave incorrecta · solicitala a Insights",false);return}
+    if(r.status===403||r.status===404){updMsg("La clave no tiene permiso para actualizar",false);return}
+    if(!r.ok){updMsg("⚠ No se pudo iniciar · reintentar",false);return}
+    seguir(desde)}catch(e){updMsg("⚠ Sin conexión · reintentar",false)}}
+
 function control(){
   const c=D.control,li=[];
   if(c.tropas_sin_animales.length)li.push(`<b>Tropas de la tabla sin animales en Insights:</b> ${esc(c.tropas_sin_animales.join(", "))}`);
@@ -622,8 +652,9 @@ fetch("../quebrachal/datos.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   $("btn-save").onclick=guardarTabla;
   $("btn-undo").onclick=()=>{if(!CARGA)return;CARGA=JSON.parse(ORIG);dibujarCarga();$("carga-msg").textContent="Se deshicieron los cambios sin guardar.";$("carga-msg").className="cmsg"};
   $("m-cancel").onclick=()=>{$("m-clave").hidden=true};
-  const okClave=()=>{const v=$("m-tok").value.trim();if(!v)return;CLAVE_TMP=v;try{localStorage.setItem(TKEY,v)}catch(e){}$("m-clave").hidden=true;guardarTabla()};
+  const okClave=()=>{const v=$("m-tok").value.trim();if(!v)return;CLAVE_TMP=v;try{localStorage.setItem(TKEY,v)}catch(e){}$("m-clave").hidden=true;(TRAS_CLAVE||guardarTabla)()};
   $("m-ok").onclick=okClave;$("m-tok").onkeydown=e=>{if(e.key==="Enter")okClave();if(e.key==="Escape")$("m-clave").hidden=true};
+  $("btn-upd").onclick=actualizarAhora;
   control();const h=location.hash.slice(1);go(PAGES[h]?h:"campo")}).catch(e=>{$("upd").textContent="No se pudieron cargar los datos"});
 
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>D&&render(),200)});
