@@ -140,6 +140,27 @@ th{position:sticky;top:0;z-index:1}
 
 .vcenter{flex:1;display:flex;align-items:center}
 .vcenter .chart{width:100%}
+
+#tb-carga input,#tb-carga select{font:13px Roboto,sans-serif;border:1px solid #D7DEE7;border-radius:6px;padding:5px 7px;width:100%;min-width:70px;background:#fff}
+#tb-carga input.err{border-color:#D64550;background:#FFF1F2}
+#tb-carga td{padding:4px 6px}
+#tb-carga tr.nueva td{background:#F2F8FF}
+.carga-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.carga-bar .sp{flex:1}
+.btn{font:500 13.5px Roboto,sans-serif;border:1px solid #C9DDFB;background:#fff;color:#1E5FBF;border-radius:999px;padding:8px 16px;cursor:pointer}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.del{border:0;color:#9CA3AF;padding:4px 8px;font-size:16px}
+.cmsg{font-size:13px}
+.cmsg.ok{color:#1F7A4F}.cmsg.err{color:#D64550}
+
+.aviso-nuevas{background:#FFF4E5;color:#92400E;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:10px}
+
+.modal{position:fixed;inset:0;background:rgba(17,24,39,.35);display:flex;align-items:center;justify-content:center;z-index:50}
+.modal[hidden]{display:none}
+.mbox{background:#fff;border-radius:14px;padding:20px 22px;width:min(380px,92vw);box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.mbox h3{margin:0;font-size:17px}
+#m-tok{width:100%;font:14px Roboto,sans-serif;border:1px solid #D7DEE7;border-radius:999px;padding:9px 14px}
 </style>
 </head>
 <body>
@@ -148,7 +169,7 @@ th{position:sticky;top:0;z-index:1}
 <header class="top">
   <div class="toprow">
     <nav class="seg" aria-label="Secciones">
-      <button class="nav" data-p="campo">Resumen</button><button class="nav" data-p="tropas">Crecimiento</button><button class="nav" data-p="proy">Proyección</button><button class="nav" data-p="prod">Productividad</button><button class="nav" data-p="socios">Socios</button><button class="nav" data-p="salidas">Bajas</button>
+      <button class="nav" data-p="campo">Resumen</button><button class="nav" data-p="tropas">Crecimiento</button><button class="nav" data-p="proy">Proyección</button><button class="nav" data-p="prod">Productividad</button><button class="nav" data-p="socios">Socios</button><button class="nav" data-p="salidas">Bajas</button><button class="nav" data-p="carga">Cargar tropas</button>
     </nav>
     <span class="chip" id="upd"></span>
   </div>
@@ -232,6 +253,26 @@ th{position:sticky;top:0;z-index:1}
   <div class="card"><div class="hd"><div><h3>Detalle de muertes</h3></div></div><div class="tbl-wrap"><table id="tb-mu"></table></div></div>
 </section>
 
+
+<section class="page" id="p-carga" hidden>
+  <div class="card"><div class="hd"><div><h3>Tabla de tropas</h3><div class="sub">Relaciona cada tropa con su propietario. La tropa tiene que estar escrita igual que el "origen" en Insights. Al guardar, el tablero se recalcula en 1 o 2 minutos.</div></div></div>
+    <div id="carga-aviso"></div>
+    <div class="tbl-wrap" style="max-height:none"><table id="tb-carga"></table></div>
+    <div class="carga-bar">
+      <button class="btn" id="btn-add">+ Agregar tropa</button>
+      <span class="sp"></span>
+      <span id="carga-msg" class="cmsg"></span>
+      <button class="btn" id="btn-undo">Deshacer cambios</button>
+      <button class="btn pri" id="btn-save">Guardar cambios</button>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="m-clave" hidden><div class="mbox">
+  <h3>Clave</h3><div class="sub" style="margin:4px 0 12px">Solicitar la clave a Insights.</div>
+  <input id="m-tok" type="password" autocomplete="off" placeholder="Clave">
+  <div class="carga-bar" style="justify-content:flex-end"><button class="btn" id="m-cancel">Cancelar</button><button class="btn pri" id="m-ok">Guardar</button></div>
+</div></div>
 <details class="glos" id="ctrl-box"><summary id="ctrl-sum">Control de datos</summary><div id="ctrl"></div></details>
 <details class="glos" style="margin-top:12px"><summary>Glosario</summary><dl>
 <dt>Tropa</dt><dd>Grupo de animales con el mismo propietario y origen. En Insights se carga en la columna "origen".</dd>
@@ -498,6 +539,61 @@ salidas(g){
   const rows=Object.entries(by(g,"tropa")).map(([t,v])=>{const r=res(v);return{t,p:TR[t]?.propietario||v[0].propietario,ing:r.ing,mu:r.mu,mort:r.ing?100*r.mu/r.ing:null,egr:r.egr,campo:r.campo,real:r.real}}).sort((a,b)=>a.p.localeCompare(b.p)||a.t.localeCompare(b.t));
   table("tb-sal",[["p","Propietario"],["t","Tropa"],["ing","Ingresados",1,nf],["mu","Muertos",1,nf],["mort","Mortandad",1,v=>pc(v)],["egr","Egresados",1,nf],["campo","En campo",1,nf],["real","Kg realizados",1,nf]],rows);
   table("tb-mu",[["muerte_fecha","Fecha",0,fecha],["propietario","Propietario"],["tropa","Tropa"],["categoria","Categoría"],["muerte_causa","Causa"],["ultimo_peso","Último peso kg",1,v=>nf(v,1)]],mu.sort((a,b)=>(b.muerte_fecha||"").localeCompare(a.muerte_fecha||"")),null,"Sin muertes registradas")}};
+
+/* ---------- carga de tropas (edita clientes/quebrachal_tropas.csv en GitHub) ---------- */
+const GH={repo:"RaiPena/tableros-insights",path:"clientes/quebrachal_tropas.csv"},TKEY="qb_gh_token";
+const COLS=[["tropa","Tropa"],["animales_excel","Cabezas"],["propietario","Propietario"],["origen","Origen"],["estado","Estado llegada"],["vendedor","Vendedor"],["pct_producido_propietario","% propietario"]];
+let CARGA=null,CSHA=null,CHEAD=null,ORIG="[]";
+const foto=()=>{ORIG=JSON.stringify(CARGA)};
+let CLAVE_TMP="";
+const tok=()=>{try{return localStorage.getItem(TKEY)||CLAVE_TMP}catch(e){return CLAVE_TMP}};
+function pedirClave(){$("m-tok").value="";$("m-clave").hidden=false;setTimeout(()=>$("m-tok").focus(),50)}
+function parseCSV(t){const L=t.replace(/\r/g,"").split("\n").filter(x=>x.trim()),h=L[0].split(",").map(x=>x.trim());return{h,rows:L.slice(1).map(l=>{const v=l.split(",");return Object.fromEntries(h.map((k,i)=>[k,(v[i]||"").trim()]))})}}
+async function cargarTabla(){
+  $("carga-msg").textContent="Cargando…";$("carga-msg").className="cmsg";
+  try{const h=tok()?{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"}:{Accept:"application/vnd.github+json"};
+    const r=await fetch(`https://api.github.com/repos/${GH.repo}/contents/${GH.path}?ref=main&t=${Date.now()}`,{headers:h,cache:"no-store"});
+    if(!r.ok)throw new Error("GitHub respondió "+r.status);const j=await r.json();CSHA=j.sha;
+    const txt=decodeURIComponent(escape(atob(j.content.replace(/\n/g,""))));const p=parseCSV(txt);CHEAD=p.h;CARGA=p.rows.map(x=>({...x,_n:false}));
+    const nuevas=(D.control.tropas_no_en_excel||[]).filter(t=>t!=="Sin origen"&&!CARGA.some(x=>x.tropa===t));
+    const cnt=by(A,"tropa");$("carga-aviso").innerHTML=nuevas.length?`<div class="aviso-nuevas">En Insights hay tropas que no están en la tabla: <b>${nuevas.map(esc).join(", ")}</b>. Se agregaron abajo en celeste para que completes sus datos.</div>`:"";
+    nuevas.forEach(t=>CARGA.push({tropa:t,animales_excel:String((cnt[t]||[]).length),propietario:"",origen:"",estado:"",vendedor:"",pct_producido_propietario:"",_n:true}));
+    foto();dibujarCarga();$("carga-msg").textContent="";}catch(e){$("carga-msg").textContent="No se pudo leer la tabla ("+e.message+")";$("carga-msg").className="cmsg err"}}
+function dibujarCarga(){
+  const t=$("tb-carga"),props=[...new Set(CARGA.map(r=>r.propietario).filter(Boolean))].sort();
+  t.innerHTML="<thead><tr>"+COLS.map(c=>`<th>${c[1]}</th>`).join("")+"<th></th></tr></thead>";
+  const tb=t.createTBody();
+  CARGA.forEach((r,i)=>{const tr=tb.insertRow();if(r._n)tr.className="nueva";
+    COLS.forEach(([k])=>{const td=tr.insertCell(),inp=document.createElement("input");inp.value=r[k]||"";inp.dataset.k=k;inp.dataset.i=i;
+      if(k==="propietario")inp.setAttribute("list","dl-prop");if(k==="animales_excel"||k==="pct_producido_propietario")inp.inputMode="decimal";
+      inp.oninput=()=>{CARGA[i][k]=inp.value;validar(false)};td.appendChild(inp)});
+    const td=tr.insertCell(),b=document.createElement("button");b.className="btn del";b.title="Quitar fila";b.textContent="✕";b.onclick=()=>{CARGA.splice(i,1);dibujarCarga()};td.appendChild(b)});
+  let dl=$("dl-prop");if(!dl){dl=document.createElement("datalist");dl.id="dl-prop";document.body.appendChild(dl)}dl.innerHTML=props.map(p=>`<option value="${esc(p)}">`).join("");validar(false)}
+function validar(mostrar){
+  const errs=[],vistos={};document.querySelectorAll("#tb-carga input").forEach(inp=>{const k=inp.dataset.k,v=inp.value.trim();let bad=false;
+    if(k==="tropa"){if(!v)bad=true;else if(vistos[v.toLowerCase()]){bad=true;errs.push(`Tropa repetida: ${v}`)}vistos[v.toLowerCase()]=1}
+    if(k==="propietario"&&!v&&CARGA[inp.dataset.i]?.tropa)bad=true;
+    if(k==="animales_excel"&&v&&!/^\d+$/.test(v))bad=true;
+    if(k==="pct_producido_propietario"&&v){const n=+v.replace("%","").replace(",",".");if(isNaN(n)||n<0||n>100)bad=true}
+    if(bad&&!errs.length)errs.push("Revisá los campos marcados en rojo (tropa y propietario son obligatorios; cabezas número entero; % entre 0 y 100).");
+    inp.classList.toggle("err",bad&&(mostrar||v!==""))});
+  return errs}
+async function guardarTabla(){
+  const errs=validar(true);if(errs.length){$("carga-msg").textContent=errs[0];$("carga-msg").className="cmsg err";return}
+  if(!tok()){pedirClave();return}
+  const limpio=v=>String(v||"").trim().replace(/,/g,"/").replace(/[\r\n]/g," ");
+  const head=CHEAD&&CHEAD.length?CHEAD:COLS.map(c=>c[0]);
+  const csv=head.join(",")+"\n"+CARGA.filter(r=>r.tropa&&r.tropa.trim()).map(r=>head.map(k=>{let v=limpio(r[k]);if(k==="pct_producido_propietario")v=v.replace("%","").replace("/",".").trim();return v}).join(",")).join("\n")+"\n";
+  $("btn-save").disabled=true;$("carga-msg").textContent="Guardando…";$("carga-msg").className="cmsg";
+  try{const r=await fetch(`https://api.github.com/repos/${GH.repo}/contents/${GH.path}`,{method:"PUT",headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"},
+      body:JSON.stringify({message:"Tabla de tropas editada desde el tablero",content:btoa(unescape(encodeURIComponent(csv))),sha:CSHA,branch:"main"})});
+    if(r.status===401||r.status===403){try{localStorage.removeItem(TKEY)}catch(e){}throw new Error("clave incorrecta. Solicitá la clave a Insights")}if(r.status===409)throw new Error("alguien la modificó recién; recargá la pestaña");
+    if(!r.ok)throw new Error("GitHub respondió "+r.status);const j=await r.json();CSHA=j.content.sha;CARGA.forEach(x=>x._n=false);foto();dibujarCarga();
+    $("carga-msg").textContent="✓ Guardado. El tablero se actualiza en 1 o 2 minutos (recargá la página).";$("carga-msg").className="cmsg ok"}
+  catch(e){$("carga-msg").textContent="No se pudo guardar: "+e.message;$("carga-msg").className="cmsg err"}
+  finally{$("btn-save").disabled=false}}
+PAGES.carga=()=>{if(!CARGA)cargarTabla()};
+
 function control(){
   const c=D.control,li=[];
   if(c.tropas_sin_animales.length)li.push(`<b>Tropas de la tabla sin animales en Insights:</b> ${esc(c.tropas_sin_animales.join(", "))}`);
@@ -510,7 +606,7 @@ function control(){
 let cur="campo";
 function render(){PAGES[cur](filt())}
 function go(p){cur=p;document.querySelectorAll(".nav").forEach(b=>b.dataset.p===p?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-  document.querySelectorAll(".page").forEach(s=>s.hidden=s.id!=="p-"+p);history.replaceState(null,"","#"+p);render()}
+  document.querySelectorAll(".page").forEach(s=>s.hidden=s.id!=="p-"+p);history.replaceState(null,"","#"+p);const fl=document.querySelector(".top .filters");if(fl)fl.style.display=p==="carga"?"none":"";render()}
 document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>go(b.dataset.p));
 
 fetch("datos.json?v="+Date.now()).then(r=>r.json()).then(d=>{
@@ -522,6 +618,12 @@ fetch("datos.json?v="+Date.now()).then(r=>r.json()).then(d=>{
   $("upd").textContent=`Actualizado ${fecha(d.generado.slice(0,10))} · ${d.generado.slice(11,16)} hs`;$("upd").title=`Última pesada registrada: ${fecha(d.datos_hasta)}`;
   $("foot").textContent=`Fuente: Insights (animales, pesadas, muertes y egresos) y tabla de tropas de El Quebrachal. Definiciones según el glosario de Insights. Los % de reparto son supuestos. Peso objetivo: ${d.peso_objetivo} kg.`;
   $("f-gdp").onchange=e=>{sel.gdp=e.target.value;render()};
+  $("btn-add").onclick=()=>{if(!CARGA)return;CARGA.push({tropa:"",animales_excel:"",propietario:"",origen:"",estado:"",vendedor:"",pct_producido_propietario:"",_n:true});dibujarCarga();const ins=document.querySelectorAll("#tb-carga input[data-k=tropa]");ins[ins.length-1].focus()};
+  $("btn-save").onclick=guardarTabla;
+  $("btn-undo").onclick=()=>{if(!CARGA)return;CARGA=JSON.parse(ORIG);dibujarCarga();$("carga-msg").textContent="Se deshicieron los cambios sin guardar.";$("carga-msg").className="cmsg"};
+  $("m-cancel").onclick=()=>{$("m-clave").hidden=true};
+  const okClave=()=>{const v=$("m-tok").value.trim();if(!v)return;CLAVE_TMP=v;try{localStorage.setItem(TKEY,v)}catch(e){}$("m-clave").hidden=true;guardarTabla()};
+  $("m-ok").onclick=okClave;$("m-tok").onkeydown=e=>{if(e.key==="Enter")okClave();if(e.key==="Escape")$("m-clave").hidden=true};
   control();const h=location.hash.slice(1);go(PAGES[h]?h:"campo")}).catch(e=>{$("upd").textContent="No se pudieron cargar los datos"});
 
 let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>D&&render(),200)});
