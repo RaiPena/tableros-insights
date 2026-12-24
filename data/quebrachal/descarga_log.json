@@ -1,6 +1,6 @@
 {
  "cliente": "quebrachal",
- "bajado_utc": "2026-12-24T14:27:27.665955+00:00",
+ "bajado_utc": "2026-12-24T17:17:16.089234+00:00",
  "log": [
   {
    "tabla": "animals",
@@ -166,7 +166,7 @@
    "tabla": "animals",
    "pagina": 20,
    "status": 200,
-   "bytes": 212419,
+   "bytes": 212424,
    "content_type": "application/json"
   },
   {
