@@ -607,7 +607,7 @@ const WF="datos-quebrachal.yml";let POLL=null;
 function updMsg(t,dis){const b=$("btn-upd");b.textContent=t;b.disabled=!!dis}
 async function ghGet(u){const r=await fetch("https://api.github.com/repos/"+GH.repo+u,{headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"},cache:"no-store"});return r}
 async function ultimaCorrida(){const r=await ghGet(`/actions/workflows/${WF}/runs?per_page=1`);if(!r.ok)return null;const j=await r.json();return j.workflow_runs&&j.workflow_runs[0]}
-function seguir(desde){clearInterval(POLL);updMsg("⏳ Actualizando… (unos 15 min)",true);
+function seguir(desde){clearInterval(POLL);updMsg("⏳ Actualizando… (20 a 30 min)",true);
   POLL=setInterval(async()=>{try{const c=await ultimaCorrida();if(!c||c.created_at<desde)return;
     if(c.status==="completed"){clearInterval(POLL);
       if(c.conclusion==="success"){updMsg("✓ Listo · recargando",true);setTimeout(()=>location.reload(),2500)}
@@ -615,9 +615,7 @@ function seguir(desde){clearInterval(POLL);updMsg("⏳ Actualizando… (unos 15 
 async function actualizarAhora(){
   if(!tok()){pedirClave(actualizarAhora);return}
   updMsg("Iniciando…",true);
-  try{const c=await ultimaCorrida();
-    if(c&&(c.status==="queued"||c.status==="in_progress")){seguir(c.created_at);return}
-    const desde=new Date(Date.now()-60000).toISOString();
+  try{const desde=new Date(Date.now()-60000).toISOString();
     const r=await fetch(`https://api.github.com/repos/${GH.repo}/actions/workflows/${WF}/dispatches`,{method:"POST",headers:{Authorization:"Bearer "+tok(),Accept:"application/vnd.github+json"},body:JSON.stringify({ref:"main"})});
     if(r.status===401){try{localStorage.removeItem(TKEY)}catch(e){}CLAVE_TMP="";updMsg("Clave incorrecta · solicitala a Insights",false);return}
     if(r.status===403||r.status===404){updMsg("La clave no tiene permiso para actualizar",false);return}
