@@ -1,6 +1,6 @@
 {
  "cliente": "quebrachal",
- "bajado_utc": "2026-12-30T14:56:56.252497+00:00",
+ "bajado_utc": "2026-12-30T17:43:38.993847+00:00",
  "log": [
   {
    "tabla": "animals",
@@ -449,27 +449,52 @@
   {
    "tabla": "weighings",
    "pagina": 35,
-   "status": 429,
-   "bytes": 79,
-   "content_type": "application/json",
-   "error": "{\"message\":\"Too Many Attempts.\",\"error_code\":\"TOO_MANY_ATTEMPTS.\",\"status\":429}"
+   "status": 200,
+   "bytes": 53111,
+   "content_type": "application/json"
   },
   {
    "tabla": "weighings",
-   "filas_totales": 3400,
+   "filas_totales": 3435,
    "paginas": 35
   },
   {
    "tabla": "deaths",
    "pagina": 1,
-   "status": 429,
-   "bytes": 79,
-   "content_type": "application/json",
-   "error": "{\"message\":\"Too Many Attempts.\",\"error_code\":\"TOO_MANY_ATTEMPTS.\",\"status\":429}"
+   "status": 200,
+   "bytes": 3183,
+   "content_type": "application/json"
   },
   {
    "tabla": "deaths",
-   "filas_totales": 0,
+   "claves_respuesta": [
+    "status",
+    "message",
+    "data",
+    "meta",
+    "links"
+   ],
+   "meta": {
+    "pagination": {
+     "current_page": 1,
+     "from": 1,
+     "last_page": 1,
+     "path": "https://api.insightsit.com/api/external/v1/establishments/01a22d2d-0e08-728b-863f-effe3ce6776b/deaths",
+     "per_page": 100,
+     "to": 5,
+     "total": 5
+    }
+   },
+   "links": {
+    "first": "page=1",
+    "last": "page=1",
+    "prev": null,
+    "next": null
+   }
+  },
+  {
+   "tabla": "deaths",
+   "filas_totales": 5,
    "paginas": 1
   },
   {
